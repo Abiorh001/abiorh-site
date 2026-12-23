@@ -91,7 +91,7 @@ export default function ResumePage() {
               </p>
               <ul className="mt-0.5 list-none space-y-0.5 pl-0 text-[9.8px] leading-[1.32] text-[#334155]">
                 <li>
-                  • Completed 1,000+ technical benchmark reviews and maintained a 70–80% acceptance rate across 150–200 authored LLM evaluation tasks covering Terminal-Bench, PaperBench, and complex engineering benchmarks.
+                  • Completed 1,000+ technical benchmark reviews and maintained a 70–80% acceptance rate across 150–200 authored LLM evaluation tasks covering terminal-based software engineering (Terminal-Bench), ML research reproduction, STEM, and physical engineering (manufacturing &amp; structural).
                 </li>
                 <li>
                   • Built pinned Docker environments, reference solutions, and deterministic executable verifiers (pytest, Bash) for Harbor-compatible reinforcement learning / post-training (RLVR) rollouts across Python, Rust, Go, C/C++, TypeScript, and Bash, eliminating grader flakiness and reward-hacking shortcuts across repeated runs.

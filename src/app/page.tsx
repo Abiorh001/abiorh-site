@@ -391,7 +391,7 @@ export default function HomePage() {
                     I build the infrastructure around AI agents: crash-resilient execution loops, write-ahead recovery logs, isolated microVM checkers, policy boundaries, and executable evaluation harnesses. My foundation comes from real-time backend and distributed systems engineering across remote teams in the US and Hong Kong.
                   </p>
                   <p>
-                    At Snorkel AI, I author and audit containerized coding and engineering benchmarks across Terminal-Bench and frontier research reproduction suites. Completing more than 1,000 technical task reviews taught me how quickly weak verifiers and messy environments corrupt post-training RL signals.
+                    At Snorkel AI, I author and audit containerized benchmarks across terminal-based software engineering, ML research reproduction, STEM, and physical engineering. Completing more than 1,000 technical task reviews taught me how quickly weak verifiers and messy environments corrupt post-training RL signals.
                   </p>
                   <p>
                     That discipline shapes OmniCoreAgent and Workstream. Every system I ship treats crash recovery, explicit authority, and inspectable evidence as core runtime invariants rather than afterthoughts.

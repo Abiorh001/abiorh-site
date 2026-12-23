@@ -306,7 +306,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     domain: "Frontier LLM Evaluation & Post-Training (RLVR)",
     headline: "Authoring and hardening executable benchmarks for frontier coding and engineering agents.",
     summary:
-      "Design and audit multi-step, containerized evaluation tasks spanning Terminal-Bench, PaperBench, and complex engineering benchmarks for post-training RLVR pipelines. Focused on solvability, pinned environment reproducibility, grader robustness, and eliminating reward hacking.",
+      "Design and audit multi-step, containerized evaluation tasks spanning terminal-based software engineering (including Terminal-Bench), long-horizon coding, ML research reproduction, STEM, and physical engineering (manufacturing and structural analysis) for post-training RLVR pipelines. Focused on solvability, pinned environment reproducibility, grader robustness, and eliminating reward hacking.",
     highlights: [
       {
         lead: "1,000+ technical benchmark reviews:",
