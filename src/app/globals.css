@@ -1,46 +1,88 @@
 @import "tailwindcss";
 
-:root {
-  --ground: #f7f8fa;
+:root,
+[data-theme="dark"] {
+  --ground: #080b10;
+  --surface: #0e131b;
+  --surface-elevated: #141b27;
+  --surface-subtle: #111722;
+  --code-bg: #070a0f;
+  --ink: #f3f6fb;
+  --ink-secondary: #a1b0c4;
+  --ink-muted: #6e7f96;
+  --rule: rgba(255, 255, 255, 0.085);
+  --rule-strong: rgba(255, 255, 255, 0.16);
+  --accent: #3b82f6;
+  --accent-ink: #60a5fa;
+  --accent-hover: #2563eb;
+  --accent-soft: rgba(59, 130, 246, 0.13);
+  --verified: #10b981;
+  --verified-soft: rgba(16, 185, 129, 0.13);
+  --danger: #f43f5e;
+  --danger-soft: rgba(244, 63, 94, 0.14);
+  --warn: #f59e0b;
+  --warn-soft: rgba(245, 158, 11, 0.14);
+  --hero-glow: radial-gradient(62% 48% at 72% 10%, rgba(59, 130, 246, 0.15) 0%, rgba(16, 185, 129, 0.05) 45%, transparent 100%);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --ground: #f5f4ef;
   --surface: #ffffff;
-  --surface-subtle: #f0f3f7;
-  --ink: #111827;
-  --ink-secondary: #475569;
-  --ink-muted: #64748b;
-  --rule: #dce1ea;
-  --rule-strong: #c3cbd8;
+  --surface-elevated: #ffffff;
+  --surface-subtle: #eceae2;
+  --code-bg: #f1efe8;
+  --ink: #111419;
+  --ink-secondary: #434d5b;
+  --ink-muted: #687385;
+  --rule: rgba(17, 20, 25, 0.1);
+  --rule-strong: rgba(17, 20, 25, 0.2);
   --accent: #1d4ed8;
+  --accent-ink: #1d4ed8;
   --accent-hover: #1e40af;
-  --accent-soft: #eff6ff;
-  --verified: #0f766e;
-  --verified-soft: #f0fdfa;
+  --accent-soft: rgba(29, 78, 216, 0.09);
+  --verified: #047857;
+  --verified-soft: rgba(4, 120, 87, 0.1);
+  --danger: #e11d48;
+  --danger-soft: rgba(225, 29, 72, 0.1);
+  --warn: #b45309;
+  --warn-soft: rgba(180, 83, 9, 0.11);
+  --hero-glow: radial-gradient(60% 45% at 72% 8%, rgba(29, 78, 216, 0.08) 0%, rgba(4, 120, 87, 0.03) 48%, transparent 100%);
+  color-scheme: light;
 }
 
 @theme inline {
   --color-ground: var(--ground);
   --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
   --color-surface-subtle: var(--surface-subtle);
+  --color-code-bg: var(--code-bg);
   --color-ink: var(--ink);
   --color-ink-secondary: var(--ink-secondary);
   --color-ink-muted: var(--ink-muted);
   --color-rule: var(--rule);
   --color-rule-strong: var(--rule-strong);
   --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
   --color-accent-hover: var(--accent-hover);
   --color-accent-soft: var(--accent-soft);
   --color-verified: var(--verified);
   --color-verified-soft: var(--verified-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
   html {
     background-color: var(--ground);
     color: var(--ink);
-    color-scheme: light;
     scroll-behavior: smooth;
-    -webkit-tap-highlight-color: rgba(29, 78, 216, 0.14);
+    -webkit-tap-highlight-color: rgba(59, 130, 246, 0.18);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -61,18 +103,19 @@
     background-color: var(--ground);
     color: var(--ink);
     font-family: var(--font-sans);
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     text-rendering: optimizeLegibility;
+    transition: background-color 180ms ease, color 180ms ease;
   }
 
   ::selection {
-    background-color: rgba(29, 78, 216, 0.16);
+    background-color: var(--accent-soft);
     color: var(--ink);
   }
 
   h1,
   h2,
   h3 {
+    font-family: var(--font-display);
     text-wrap: balance;
     letter-spacing: -0.025em;
   }
@@ -89,8 +132,12 @@
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
-    border-radius: 4px;
+    border-radius: 6px;
   }
+}
+
+.hero-atmosphere {
+  background-image: var(--hero-glow);
 }
 
 .tabular-nums {
