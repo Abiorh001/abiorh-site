@@ -112,7 +112,7 @@ export default function HomePage() {
                       Workstream Lead
                     </dd>
                     <p className="mt-0.5 text-xs text-ink-secondary">
-                      Policy &amp; SHA-256 evidence
+                      Smol microVM · 164-cmd CLI &amp; MCP
                     </p>
                   </div>
                 </dl>
@@ -133,7 +133,7 @@ export default function HomePage() {
                   Open-source systems
                 </h2>
                 <p className="mt-3 max-w-[64ch] text-base leading-relaxed text-ink-secondary">
-                  Four infrastructure layers covering crash-safe execution, governed work records, process supervision, and isolated memory. Select a system to inspect its invariants, benchmark proof, and artifacts.
+                  Two active production-grade systems spanning crash-resilient agent execution and policy-governed verification. Select either system to inspect its invariants, architecture metrics, and live artifacts.
                 </p>
               </div>
               <a
@@ -175,7 +175,8 @@ export default function HomePage() {
                     </p>
                     <h3 className="mt-1.5 text-2xl font-bold text-ink">{item.org}</h3>
                     <p className="mt-0.5 text-sm font-semibold text-accent-ink">{item.role}</p>
-                    <p className="mt-2 text-xs text-ink-muted">{item.domain}</p>
+                    <p className="mt-1.5 font-mono text-[11px] text-ink-muted">{item.location}</p>
+                    <p className="mt-1 text-xs text-ink-muted">{item.domain}</p>
                     {item.href && item.hrefLabel && (
                       <a
                         href={item.href}
@@ -269,10 +270,10 @@ export default function HomePage() {
           <section id="writing" className="border-t border-rule py-16 sm:py-24">
             <div className="max-w-[64ch]">
               <h2 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-                Writing, research, and ecosystem work
+                Talks, writing, and research
               </h2>
               <p className="mt-3 text-base leading-relaxed text-ink-secondary">
-                Production crash audits, formal architecture papers, hackathon wins, and upstream open-source contributions.
+                Conference talks, production crash audits, formal architecture papers, hackathon wins, and upstream open-source contributions.
               </p>
             </div>
 
@@ -343,7 +344,7 @@ export default function HomePage() {
 
                 <div className="mt-5 max-w-[66ch] space-y-4 text-base leading-relaxed text-ink-secondary">
                   <p>
-                    I build the infrastructure around AI agents: execution loops, write-ahead recovery logs, scoped memory, policy boundaries, and executable evaluation harnesses. My foundation comes from real-time backend and distributed systems engineering.
+                    I build the infrastructure around AI agents: crash-resilient execution loops, write-ahead recovery logs, isolated microVM checkers, policy boundaries, and executable evaluation harnesses. My foundation comes from real-time backend and distributed systems engineering.
                   </p>
                   <p>
                     At Snorkel AI, I author and audit containerized coding and engineering benchmarks across Terminal-Bench (2.0, 2.1, 3.0), PaperBench+, and Physical Engineering. Completing more than 1,000 technical task reviews taught me how quickly weak verifiers and messy environments corrupt model training signals.

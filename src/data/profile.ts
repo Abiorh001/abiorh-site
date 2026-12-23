@@ -36,6 +36,7 @@ export interface ExperienceItem {
   org: string;
   role: string;
   period: string;
+  location: string;
   domain: string;
   headline: string;
   summary: string;
@@ -64,7 +65,8 @@ export const PROFILE = {
   name: "Abiola Adeshina",
   fullName: "Abiola Adedayo Adeshina",
   role: "AI Agent Infrastructure & Evaluation Engineer",
-  location: "Nigeria (UTC+1)",
+  location: "Lagos, Nigeria (UTC+1)",
+  phone: "+234 902 447 1634",
   availability:
     "Open to Staff / Senior AI Infrastructure or Evaluation Engineering roles: Global / EMEA remote (EOR) or relocation with visa sponsorship (UK, US, EU).",
   email: "abiolaadeshinaadedayo@gmail.com",
@@ -75,6 +77,7 @@ export const PROFILE = {
     orgGithub: "https://github.com/omnirexflora-labs",
     linkedin: "https://www.linkedin.com/in/abiola-a-06b66a1a4/",
     x: "https://x.com/abiorhmangana",
+    sysconfTalk: "https://youtu.be/1Y1q_zqmRu4",
     substack:
       "https://abiorhtech.substack.com/p/what-happens-when-you-kill-9-a-persistent",
     medium:
@@ -82,12 +85,12 @@ export const PROFILE = {
   },
   heroHeadline: "I build the systems AI agents run on.",
   heroSubheadline:
-    "Crash-resilient agent runtimes, governed execution policies, ATIF v2.0 trajectory pipelines, and verifier-backed benchmarks. My focus is what survives a failure, what authority bounds an action, and what evidence proves the result.",
+    "Crash-resilient agent runtimes, isolated microVM verification, ATIF v2.0 trajectory pipelines, and verifier-backed benchmarks. My focus is what survives a failure, what authority bounds an action, and what evidence proves the result.",
   snapshot: [
     {
       org: "OmniRexflora Labs",
       role: "Creator, OmniCoreAgent v0.8.0",
-      proof: "Per-tool WAL · Native ATIF v2.0 · Harbor 0.31+",
+      proof: "800+ GitHub stars · WAL · Native ATIF v2.0 · Harbor 0.31+",
       href: "#systems",
     },
     {
@@ -98,9 +101,9 @@ export const PROFILE = {
     },
     {
       org: "Flow Research",
-      role: "Workstream Lead",
-      proof: "Governed contributions · Policy & immutable evidence",
-      href: "#experience",
+      role: "Engineering Lead, Workstream",
+      proof: "Rust Smol microVM · 164-cmd Go CLI · 164-tool MCP",
+      href: "#systems",
     },
   ],
 } as const;
@@ -109,7 +112,7 @@ export const SYSTEMS: SystemSpec[] = [
   {
     id: "omnicoreagent",
     name: "OmniCoreAgent",
-    category: "Governed Agent Runtime",
+    category: "Governed Agent Runtime · OmniRexflora Labs (800+ GitHub stars)",
     status: "v0.8.0 · PyPI",
     summary:
       "An open-source Python agent runtime built for long-running production execution and RL trajectory capture. It combines a per-tool Write-Ahead Log (WAL) for SIGKILL crash recovery, atomic cost/token budgets, policy approvals, sandboxed code execution (Monty), Redis Streams telemetry, and native ATIF v2.0 / Harbor 0.31+ output.",
@@ -186,56 +189,63 @@ export const SYSTEMS: SystemSpec[] = [
   {
     id: "workstream",
     name: "Workstream",
-    category: "Governed Work & Contribution Ledger",
-    status: "v0.1 · Active Build",
+    category: "Governed Work Protocol & Platform",
+    status: "Flow Research · AGPLv3",
     summary:
-      "Infrastructure built at Flow Research for coordinating, verifying, and recognizing work performed by humans, AI agents, or both. Versioned project policy defines acceptance requirements; immutable submissions, check runs, and authorized decisions remain permanently bound to the exact artifact version.",
+      "A shared protocol and multi-language platform enforcing governed work for humans, AI agents, or both. Workstream turns locked project rules, immutable ZIP submissions in S3/MinIO, isolated Rust Smol microVM checks, and policy-governed review into permanent ContributionRecord facts consumed by downstream finance and reputation systems.",
     invariants: [
-      "A submission, a passing automated check, and an accepted contribution are separate domain facts; the ledger never collapses them.",
-      "Every submission receives server-computed SHA-256 content identity and byte count so reviews and approvals bind to exact bytes.",
-      "Role-scoped authorization separates who can submit artifacts, who can execute verifiers, and who holds merge/acceptance authority.",
+      "Pinned PRE-submission intake checks gate safety and structure before any Submission is committed; failing PRE gives actionable feedback without polluting immutable history.",
+      "Durable Celery workers dispatch project-owned POST checker images into an isolated Rust Smol microVM runner against locked policy versions that cannot drift mid-task.",
+      "Both humans and AI agents operate through the same protocol via a 164-command Go CLI/TUI and an authenticated 164-tool MCP server with 500 MiB single-use upload authorizations.",
     ],
     metrics: [
       {
-        label: "Content Identity",
-        value: "SHA-256",
-        detail: "Server-computed immutable digest per submission version",
+        label: "Go CLI + TUI",
+        value: "164 cmds",
+        detail: "Cross-platform binaries + interactive workstream tui",
         verified: true,
       },
       {
-        label: "Policy Model",
-        value: "Versioned",
-        detail: "Acceptance checks bound to exact policy revision",
+        label: "MCP Server",
+        value: "164 tools",
+        detail: "17 modules + 500 MiB single-use ZIP upload grants",
+        verified: true,
       },
       {
-        label: "Actors",
-        value: "Human + Agent",
-        detail: "Unified attribution and review lifecycle",
+        label: "Checker Engine",
+        value: "Smol microVM",
+        detail: "Isolated Rust runner executing pinned PRE/POST images",
+        verified: true,
+      },
+      {
+        label: "Artifact Store",
+        value: "S3 / MinIO",
+        detail: "Immutable ZIP + permanent ContributionRecord facts",
       },
     ],
-    artifactTitle: "Acceptance lifecycle — policy-governed evidence chain",
+    artifactTitle: "Governed lifecycle — locked policy to ContributionRecord",
     artifactCaption:
-      "Sequential state transitions enforced by project policy before a contribution record is minted.",
+      "Enforced end-to-end across FastAPI backend, Celery workers, Rust Smol microVM runner, Go CLI, and MCP server.",
     lifecycleStages: [
       {
         step: 1,
-        name: "Submitted",
-        detail: "Exact artifact bytes persisted with server-computed SHA-256 identity.",
+        name: "PRE Intake Gate",
+        detail: "Pinned PRE image checks ZIP safety and bounds; failed packages never create a Submission.",
       },
       {
         step: 2,
-        name: "Checked",
-        detail: "Required automated verifiers execute and attach signed check records.",
+        name: "Immutable Submission",
+        detail: "Validated ZIP artifact and lineage committed permanently to ArtifactStore (S3 / MinIO).",
       },
       {
         step: 3,
-        name: "Reviewed",
-        detail: "Authorized reviewer decision bound strictly to the immutable version.",
+        name: "Smol microVM POST",
+        detail: "Celery workers run project POST checker images inside an isolated Rust Smol microVM.",
       },
       {
         step: 4,
-        name: "Accepted",
-        detail: "Contribution record created with full provenance to policy and checks.",
+        name: "Accepted Record",
+        detail: "Human review lease or FinalAcceptance mints a permanent ContributionRecord.",
       },
     ],
     links: [
@@ -244,99 +254,12 @@ export const SYSTEMS: SystemSpec[] = [
         href: "https://github.com/Flow-Research/workstream",
       },
       {
-        label: "Jarvis Protocol",
-        href: "https://github.com/Flow-Research/jarvis",
-      },
-    ],
-  },
-  {
-    id: "omnidaemon",
-    name: "OmniDaemon",
-    category: "Event-Driven Agent Supervisor",
-    status: "Open Source",
-    summary:
-      "A framework-agnostic runtime that executes AI agents as supervised background services. It isolates process supervision, Redis Streams event routing, health checks, retry backoff, and dead-letter queues from the agent framework itself.",
-    invariants: [
-      "Agents run as isolated workers consuming typed event envelopes through consumer groups rather than fragile request-scoped threads.",
-      "Automatic crash supervision, bounded exponential retries, and dead-letter queues preserve failed payloads for deterministic replay.",
-      "Framework-independent adapter interface works with OmniCoreAgent or custom Python agent runtimes.",
-    ],
-    metrics: [
-      {
-        label: "Transport",
-        value: "Redis Streams",
-        detail: "Consumer groups with explicit acknowledgment semantics",
+        label: "SysConf 2026 Talk",
+        href: "https://youtu.be/1Y1q_zqmRu4",
       },
       {
-        label: "Failure Path",
-        value: "Retry + DLQ",
-        detail: "Bounded backoff with dead-letter inspection and replay",
-      },
-      {
-        label: "Coupling",
-        value: "Zero lock-in",
-        detail: "Decoupled process supervision for any Python agent loop",
-      },
-    ],
-    artifactTitle: "Supervision topology — decoupled worker execution",
-    artifactCaption:
-      "Event ingress, consumer-group dispatch, bounded retries, and dead-letter isolation.",
-    artifactCode: `event.ingress (Redis Stream)
-  └─> consumer-group worker (OmniDaemon supervisor)
-        ├─ heartbeat & health probe (active)
-        ├─ success ──> XACK + emit outcome event
-        └─ failure ──> exponential retry (attempt <= max_retries)
-                         └─ exhausted ──> dead-letter stream (DLQ) for replay`,
-    links: [
-      {
-        label: "GitHub Repository",
-        href: "https://github.com/omnirexflora-labs/OmniDaemon",
-      },
-    ],
-  },
-  {
-    id: "omnimemory",
-    name: "OmniMemory",
-    category: "Scoped Agent Memory Engine",
-    status: "Open Source",
-    summary:
-      "A dedicated memory framework for retaining, reconciling, and retrieving context across long-lived agent sessions. Designed around strict multi-tenant boundaries so user-level and session-level memory never bleed across contexts.",
-    invariants: [
-      "Hierarchical tenant isolation across application, user, and session scopes enforced at storage and retrieval boundaries.",
-      "Memory synthesis and conflict resolution reconcile contradictory facts instead of appending unbounded duplicate text.",
-      "Composite retrieval scoring weights semantic relevance, recency, and confidence before injecting context into prompts.",
-    ],
-    metrics: [
-      {
-        label: "Isolation",
-        value: "3-Tier Scope",
-        detail: "Application, user, and session namespace boundaries",
-      },
-      {
-        label: "Reconciliation",
-        value: "Conflict-aware",
-        detail: "Synthesizes updates rather than naive append-only bloat",
-      },
-      {
-        label: "Retrieval",
-        value: "Scored",
-        detail: "Weighted semantic similarity, recency, and decay",
-      },
-    ],
-    artifactTitle: "Namespace boundary — multi-tenant retrieval contract",
-    artifactCaption:
-      "Explicit scoping prevents cross-user leakage while keeping synthesis deterministic.",
-    artifactCode: `scope = MemoryScope(
-    app_id="billing-ops",
-    user_id="usr_4921",
-    session_id="sess_2026_12",
-)
-# Synthesis reconciles conflicting facts inside (app_id, user_id)
-results = await memory.retrieve(query, scope=scope, top_k=6)`,
-    links: [
-      {
-        label: "GitHub Repository",
-        href: "https://github.com/omnirexflora-labs/omnimemory",
+        label: "CLI & MCP Docs",
+        href: "https://github.com/Flow-Research/workstream/blob/main/docs/cli_command_reference.md",
       },
     ],
   },
@@ -345,25 +268,37 @@ results = await memory.retrieve(query, scope=scope, top_k=6)`,
 export const EXPERIENCE: ExperienceItem[] = [
   {
     org: "Flow Research",
-    role: "Workstream Lead",
-    period: "2026 – Present",
-    domain: "Governed Work & Evaluation Infrastructure",
-    headline: "Leading the architecture of verifiable human and agent contribution systems.",
+    role: "Engineering Lead, Workstream",
+    period: "Feb 2026 – Present",
+    location: "Lagos, Nigeria / Remote",
+    domain: "Governed Work Protocol · Distributed Systems",
+    headline: "Leading the protocol and platform behind verifiable human and agent contributions.",
     summary:
-      "Own the end-to-end engineering design of Workstream: versioned project policy, identity and authorization boundaries, immutable content-addressed submissions, review and revision lifecycles, and auditable contribution records.",
+      "Lead engineering across Workstream's multi-language stack: FastAPI + SQLAlchemy 2.x async API, durable Celery workers, isolated Rust Smol microVM checker runner, Finance fulfillment module, 164-command Go CLI/TUI, and 164-tool authenticated MCP server.",
     highlights: [
-      "Designed content-addressed submission records (server-computed SHA-256 + byte count) binding automated check results and human/agent reviews to exact artifact versions.",
-      "Architected role-scoped authorization and versioned policy evaluation separating submission, verification, and acceptance authority.",
-      "Authored Jarvis Protocol specifications for durable multi-party work sessions and attributable contributions.",
+      "Architected locked project-policy phases and two-stage PRE/POST checking: pinned PRE intake blocks invalid ZIP packages before commit, while Celery workers execute POST checker images inside isolated Rust Smol microVMs.",
+      "Designed immutable S3/MinIO ArtifactStore submissions and unified FinalAcceptance flows (human review lease or policy-configured auto-accept) emitting permanent ContributionRecord facts without letting Finance mutate lifecycle truth.",
+      "Shipped full agent and operator ergonomics: a 164-command cross-platform Go CLI (`workstream tui` + device login) and an authenticated MCP server exposing 164 tools across 17 modules with 500 MiB single-use upload authorizations.",
     ],
-    stack: ["Python", "FastAPI", "PostgreSQL", "Policy Engines", "SHA-256 Provenance"],
+    stack: [
+      "Python",
+      "FastAPI",
+      "Rust",
+      "Smol microVM",
+      "Go CLI",
+      "MCP Server",
+      "Celery",
+      "PostgreSQL",
+      "S3 / MinIO",
+    ],
     href: "https://github.com/Flow-Research/workstream",
-    hrefLabel: "View Workstream repository",
+    hrefLabel: "Explore Workstream on GitHub",
   },
   {
     org: "Snorkel AI",
-    role: "AI Expert Contributor & Reviewer",
+    role: "AI Expert Contributor & Technical Reviewer",
     period: "Sep 2025 – Present",
+    location: "Redwood City, CA / Remote",
     domain: "Frontier Agent Evaluation & RLVR Benchmarks",
     headline: "Designing and reviewing executable evaluations for frontier coding and engineering agents.",
     summary:
@@ -383,17 +318,57 @@ export const EXPERIENCE: ExperienceItem[] = [
     ],
   },
   {
+    org: "Santry Technologies",
+    role: "AI Engineer (Contract)",
+    period: "Aug 2025 – Mar 2026",
+    location: "Hong Kong / Remote",
+    domain: "Multimodal AI & Production Backend Services",
+    headline: "Built multimodal vision/NLP pipelines and monitored production backend services.",
+    summary:
+      "Engineered end-to-end food recognition, inventory extraction, and recommendation backends running on Django, FastAPI, Celery, Redis, PostgreSQL, Docker, Nginx, and Prometheus/Grafana.",
+    highlights: [
+      "Built multimodal vision and NLP pipelines for food recognition and inventory extraction achieving 90% recognition accuracy in production.",
+      "Shipped asynchronous background-processing and recommendation workflows that lifted user engagement by 20%.",
+    ],
+    stack: [
+      "Python",
+      "FastAPI",
+      "Django",
+      "Celery",
+      "Redis",
+      "PostgreSQL",
+      "Prometheus",
+      "Grafana",
+    ],
+  },
+  {
+    org: "Contraview",
+    role: "Backend AI Systems Engineer",
+    period: "Feb 2024 – Apr 2025",
+    location: "Boston, MA / Remote",
+    domain: "Healthcare & Biotech AI Infrastructure",
+    headline: "Led backend development for a multi-model biotech analyst and claims automation platform.",
+    summary:
+      "Architected model routing, curated biomedical RAG workflows, and containerized AWS infrastructure supporting high-precision clinical and biotech analyst pipelines.",
+    highlights: [
+      "Led backend engineering for multi-model biotech analysis and asynchronous claims automation, cutting manual review time by 30%.",
+      "Built retrieval and routing pipelines over SNOMED, ICD-10, and curated biomedical corpora; managed Dockerized AWS infrastructure (VPC, IAM, autoscaling) with GitHub Actions CI/CD.",
+    ],
+    stack: ["Python", "AWS (VPC / IAM)", "RAG", "SNOMED / ICD-10", "Docker", "GitHub Actions"],
+  },
+  {
     org: "GridFlow",
     role: "Backend Infrastructure Engineer",
     period: "Nov 2023 – Jun 2025",
+    location: "Kowloon, Hong Kong / Remote",
     domain: "Real-Time EV Charging Control Plane",
     headline: "Built the backend control plane for connected OCPP electric-vehicle charging stations.",
     summary:
       "Owned backend architecture and production operations for transaction-heavy, real-time charging infrastructure balancing concurrent WebSocket protocol traffic, durable state transitions, and zero-downtime deployments.",
     highlights: [
       "Built Python control-plane services in FastAPI and Django REST Framework using persistent WebSockets for OCPP hardware communication and RabbitMQ/Celery for asynchronous workloads.",
+      "Migrated deployments from Docker Compose to Docker Swarm with automated GitHub Actions CI/CD pipelines, enabling zero-downtime rolling updates and 40% faster releases.",
       "Optimized relational schemas and query plans for high-throughput metering and billing transactions under concurrent station load.",
-      "Migrated deployment topology from Docker Compose to Docker Swarm with automated GitHub Actions CI/CD pipelines, enabling rolling updates across environments.",
     ],
     stack: [
       "Python",
@@ -437,7 +412,21 @@ export const EVALUATION_PRINCIPLES: EvaluationPrinciple[] = [
 
 export const WRITING_AND_RESEARCH: WritingItem[] = [
   {
-    year: "2026",
+    year: "Oct 2026",
+    kind: "Conference Talk · SysConf 2026",
+    title: "Governed Contribution Infrastructure for Human Agent Work",
+    summary:
+      "Walked through Workstream's end-to-end architecture by tracing a single task from locked project rules and claim through PRE/POST checks, reviewer revision cycles, and final acceptance into permanent ContributionRecord facts.",
+    meta: "SysDsgn Institute · SysConf 2026",
+    links: [
+      {
+        label: "Watch Talk on YouTube",
+        href: "https://youtu.be/1Y1q_zqmRu4",
+      },
+    ],
+  },
+  {
+    year: "Dec 2026",
     kind: "Technical Deep Dive",
     title: "What happens when you kill -9 a persistent AI agent mid-action",
     summary:
@@ -469,12 +458,12 @@ export const WRITING_AND_RESEARCH: WritingItem[] = [
     ],
   },
   {
-    year: "2026",
+    year: "Jan 2026",
     kind: "1st Place · Google Gemini Challenge",
     title: "OmniAgentPay -> OmniClaw (Policy-Controlled Agent Payments)",
     summary:
       "Won 1st place in the Google Gemini Challenge at the Agentic Commerce on Arc Hackathon. Evolved into OmniClaw Core (buyer-side payment intents, policy gates, idempotent execution) and a hosted x402 seller settlement facilitator.",
-    meta: "Agentic Commerce on Arc Hackathon · Jan 2026",
+    meta: "Agentic Commerce on Arc Hackathon · Also Idea Award, CRISP Challenge (Dec 2025)",
     links: [
       {
         label: "OmniClaw Core",
@@ -487,7 +476,7 @@ export const WRITING_AND_RESEARCH: WritingItem[] = [
     ],
   },
   {
-    year: "2026",
+    year: "Dec 2026",
     kind: "Open-Source Ecosystem",
     title: "Native ATIF v2.0 & Harbor 0.31+ Integration for OmniCoreAgent",
     summary:
@@ -513,14 +502,14 @@ export const STACK_GROUPS = [
   },
   {
     category: "Agent & Eval Systems",
-    items: "ATIF v2.0, Harbor 0.31+, MCP (Streamable HTTP/SSE), Monty Sandbox, RLVR Verifiers",
+    items: "ATIF v2.0, Harbor 0.31+, MCP (Streamable HTTP/SSE), Monty Sandbox, Smol microVM, RLVR Verifiers",
   },
   {
     category: "Backend & Data",
-    items: "FastAPI, asyncio, AnyIO, Django REST, PostgreSQL, SQLite, Redis Streams, MongoDB, RabbitMQ, Celery",
+    items: "FastAPI, SQLAlchemy 2.x, asyncio, Django REST, PostgreSQL, SQLite, Redis Streams, MongoDB, RabbitMQ, Celery, S3 / MinIO",
   },
   {
     category: "Infrastructure",
-    items: "Docker, Docker Swarm, Linux, Modal, GitHub Actions, REST / SSE, WebSockets, OCPP",
+    items: "Docker, Docker Swarm, Kubernetes, AWS (VPC / IAM), Terraform, Linux, Modal, Prometheus, Grafana, GitHub Actions, OCPP",
   },
 ] as const;

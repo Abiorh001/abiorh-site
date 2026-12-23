@@ -131,9 +131,9 @@ export function CommandPalette() {
       {
         id: "nav-experience",
         group: "Navigation",
-        label: "Experience (Snorkel AI, Flow Research, GridFlow)",
+        label: "Experience (Flow Research, Snorkel AI, Santry, Contraview, GridFlow)",
         hint: "Section",
-        keywords: "experience snorkel flow research gridflow reviews terminal-bench",
+        keywords: "experience snorkel flow research santry contraview gridflow reviews terminal-bench",
         icon: <ArrowUpRight className="h-4 w-4 text-ink-muted" strokeWidth={1.75} aria-hidden="true" />,
         run: () => {
           document.getElementById("experience")?.scrollIntoView({ behavior: "smooth" });
@@ -143,9 +143,9 @@ export function CommandPalette() {
       {
         id: "nav-writing",
         group: "Navigation",
-        label: "Writing, Research & Papers",
+        label: "Talks (SysConf 2026), Writing & Research",
         hint: "Section",
-        keywords: "writing blog substack medium paper zenodo gemini omniclaw",
+        keywords: "sysconf talk youtube writing blog substack medium paper zenodo gemini omniclaw",
         icon: <ArrowUpRight className="h-4 w-4 text-ink-muted" strokeWidth={1.75} aria-hidden="true" />,
         run: () => {
           document.getElementById("writing")?.scrollIntoView({ behavior: "smooth" });

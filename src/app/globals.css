@@ -150,9 +150,19 @@
     margin: 0.36in 0.48in;
   }
 
+  :root,
+  [data-theme="dark"],
+  [data-theme="light"] {
+    --ground: #ffffff !important;
+    --surface: #ffffff !important;
+    --ink: #111827 !important;
+    color-scheme: light !important;
+  }
+
   html,
   body {
     background: #ffffff !important;
+    background-color: #ffffff !important;
     color: #111827 !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
