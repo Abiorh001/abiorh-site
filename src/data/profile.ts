@@ -107,14 +107,14 @@ export const SYSTEMS: SystemSpec[] = [
   {
     id: "omnicoreagent",
     name: "OmniCoreAgent",
-    category: "Durable AI Agent Runtime · PyPI · 255 Organic GitHub Stars",
+    category: "Durable AI Agent Runtime · PyPI · Open Source",
     status: "v0.8.0 · PyPI",
     summary:
       "An open-source Python agent runtime engineered for long-running production execution and RLVR trajectory capture. Combines a per-tool Write-Ahead Log (WAL) for mid-action SIGKILL recovery, atomic cost/token budgets, policy approvals, sandboxed code execution (Monty, Docker, E2B, Modal), Redis Streams tracing, and native ATIF v2.0 / Harbor 0.31+ output.",
     invariants: [
       "Per-tool WAL writes started and completed transitions across PostgreSQL, SQLite, Redis, or MongoDB; interrupted non-idempotent tools fail closed as unknown so the agent checks external state instead of double-executing.",
       "Native ATIF v2.0 exporter built directly on the official atif SDK reconciles WAL side effects into continuation trajectories (parent_reason='continuation') and appends delayed record_outcome() rows without mutating the log.",
-      "Static mediation guard (test_complete_mediation.py) audits every subprocess spawn and socket open across 2,158 tests, backed by a live unattended Hetzner repo steward that uncovered and fixed 40+ chaos defects.",
+      "Static mediation guard (test_complete_mediation.py) audits every subprocess spawn and socket open in CI, backed by a live unattended Hetzner repo steward that uncovered and fixed 40+ chaos defects.",
     ],
     metrics: [
       {
@@ -125,10 +125,10 @@ export const SYSTEMS: SystemSpec[] = [
         verified: true,
       },
       {
-        label: "Test Suite",
-        value: "2,158 tests",
-        detail: "315 test files + static subprocess/socket mediation guard",
-        href: "https://github.com/omnirexflora-labs/omnicoreagent/tree/main/tests",
+        label: "Postgres CAS Stress",
+        value: "600 charges",
+        detail: "Concurrent 2-process budget holds: 0 lost or double charges",
+        href: "https://github.com/omnirexflora-labs/omnicoreagent/blob/main/engineering/validation/production-proving.md",
         verified: true,
       },
       {
@@ -170,7 +170,7 @@ export const SYSTEMS: SystemSpec[] = [
     ],
     links: [
       {
-        label: "GitHub (255 stars)",
+        label: "GitHub Repository",
         href: "https://github.com/omnirexflora-labs/omnicoreagent",
       },
       {

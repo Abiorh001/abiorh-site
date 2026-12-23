@@ -48,7 +48,7 @@ export default function ResumePage() {
         {/* Summary */}
         <section className="mt-2">
           <p className="text-[10px] leading-[1.35] text-[#334155]">
-            Systems-focused Software Engineer (3+ years production Python, Go, Rust) building <strong className="font-semibold text-[#111827]">durable AI agent runtimes</strong>, <strong className="font-semibold text-[#111827]">containerized microVM sandboxes</strong>, and <strong className="font-semibold text-[#111827]">executable LLM evaluation benchmarks</strong> for <strong className="font-semibold text-[#111827]">post-training / RLVR</strong>. Creator of <strong className="font-semibold text-[#111827]">OmniCoreAgent</strong> (v0.8.0 on PyPI; 2,158 tests; native ATIF v2.0 &amp; Harbor 0.31+), Engineering Lead for <strong className="font-semibold text-[#111827]">Workstream</strong> at Flow Research, and Expert Reviewer at <strong className="font-semibold text-[#111827]">Snorkel AI</strong> (1,000+ reviews; 70–80% acceptance on 150–200 tasks).
+            Systems-focused Software Engineer (3+ years production Python, Go, Rust) building <strong className="font-semibold text-[#111827]">durable AI agent runtimes</strong>, <strong className="font-semibold text-[#111827]">containerized microVM sandboxes</strong>, and <strong className="font-semibold text-[#111827]">executable LLM evaluation benchmarks</strong> for <strong className="font-semibold text-[#111827]">post-training / RLVR</strong>. Creator of <strong className="font-semibold text-[#111827]">OmniCoreAgent</strong> (v0.8.0 on PyPI; native ATIF v2.0 &amp; Harbor 0.31+), Engineering Lead for <strong className="font-semibold text-[#111827]">Workstream</strong> at Flow Research, and Expert Reviewer at <strong className="font-semibold text-[#111827]">Snorkel AI</strong> (1,000+ reviews; 70–80% acceptance on 150–200 tasks).
           </p>
         </section>
 
@@ -154,7 +154,7 @@ export default function ResumePage() {
               Creator &amp; Maintainer, OmniCoreAgent (v0.8.0) — OmniRexflora Labs
             </h3>
             <p className="font-mono text-[9.2px] text-[#475569]">
-              Jan 2025 – Present | PyPI · 255 Organic GitHub Stars ·{" "}
+              Jan 2025 – Present | PyPI · Open Source ·{" "}
               <a href="https://github.com/omnirexflora-labs/omnicoreagent" className="hover:underline">
                 github.com/omnirexflora-labs/omnicoreagent
               </a>
@@ -164,7 +164,7 @@ export default function ResumePage() {
                 • Built durable execution and crash recovery for AI agent tool use / function calling: per-tool Write-Ahead Log (PostgreSQL, SQLite, Redis, MongoDB) achieving zero duplicate side effects under forced mid-action SIGKILL replay, atomic token/cost budgets (600 concurrent Postgres CAS charges, 0 double-charges), and 10/10 vs 2/10 Governed Ops (0 policy/secret violations, 2.9× lower spend).
               </li>
               <li>
-                • Shipped native ATIF v2.0 trajectory export on the official atif SDK with WAL continuation lineage, delayed record_outcome() scoring, Redis Streams telemetry/tracing, and Harbor 0.31+ &amp; Google Agent Command Center integration (9/10 vs 9/10 Terminus-2 parity); hardened via 2,158 pytest tests, a live Hetzner steward (40+ chaos bugs fixed), and Monty/Docker/E2B/Modal sandboxes (20x lower cost: $0.0064 vs $0.1283 on 300 KB JSON).
+                • Shipped native ATIF v2.0 trajectory export on the official atif SDK with WAL continuation lineage, delayed record_outcome() scoring, Redis Streams telemetry/tracing, and Harbor 0.31+ &amp; Google Agent Command Center integration (9/10 vs 9/10 Terminus-2 parity); hardened via static subprocess/socket mediation guards in pytest CI, a live Hetzner steward (40+ chaos bugs fixed), and Monty/Docker/E2B/Modal sandboxes (20x lower cost: $0.0064 vs $0.1283 on 300 KB JSON).
               </li>
             </ul>
           </div>

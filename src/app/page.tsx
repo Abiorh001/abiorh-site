@@ -103,10 +103,10 @@ export default function HomePage() {
                   <div>
                     <dt className="font-mono text-[11px] text-ink-muted sm:text-xs">OmniCoreAgent</dt>
                     <dd className="mt-1 font-display text-base font-bold text-ink tabular-nums sm:text-lg">
-                      2,158 tests
+                      40+ chaos fixes
                     </dd>
                     <dd className="mt-0.5 text-[11px] text-ink-secondary tabular-nums sm:text-xs">
-                      40+ chaos fixes
+                      WAL · ATIF v2.0 · PyPI
                     </dd>
                   </div>
                   <div>
