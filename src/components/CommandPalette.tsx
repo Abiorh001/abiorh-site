@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowUpRight,
-  Copy,
   Download,
   FileText,
   Layers,
@@ -35,6 +34,8 @@ export function CommandPalette() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [feedback, setFeedback] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
   const router = useRouter();
   const { theme, toggleTheme } = useTheme();
 
@@ -44,22 +45,63 @@ export function CommandPalette() {
     setActiveIndex(0);
   }, []);
 
+  const openPalette = useCallback(() => {
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    setOpen(true);
+  }, []);
+
   const flashFeedback = useCallback((message: string) => {
     setFeedback(message);
-    window.setTimeout(() => setFeedback(null), 1800);
   }, []);
+
+  useEffect(() => {
+    if (!feedback) return;
+    const timer = window.setTimeout(() => setFeedback(null), 1800);
+    return () => window.clearTimeout(timer);
+  }, [feedback]);
+
+  useEffect(() => {
+    if (open) {
+      const timer = window.setTimeout(() => inputRef.current?.focus(), 20);
+      return () => window.clearTimeout(timer);
+    }
+    if (previousFocusRef.current) {
+      previousFocusRef.current.focus();
+      previousFocusRef.current = null;
+    }
+  }, [open]);
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
-        setOpen((prev) => !prev);
-      } else if (event.key === "Escape") {
-        setOpen(false);
+        if (open) {
+          closePalette();
+        } else {
+          openPalette();
+        }
+      } else if (event.key === "Escape" && open) {
+        event.preventDefault();
+        closePalette();
+      } else if (event.key === "Tab" && open && dialogRef.current) {
+        const focusable = dialogRef.current.querySelectorAll<HTMLElement>(
+          'input, button, [href], [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     }
+
     function onExternalOpen() {
-      setOpen(true);
+      openPalette();
     }
 
     window.addEventListener("keydown", onKeyDown);
@@ -68,13 +110,7 @@ export function CommandPalette() {
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("abiorh-open-palette", onExternalOpen);
     };
-  }, []);
-
-  useEffect(() => {
-    if (open) {
-      window.setTimeout(() => inputRef.current?.focus(), 20);
-    }
-  }, [open]);
+  }, [closePalette, open, openPalette]);
 
   const items = useMemo<PaletteItem[]>(() => {
     const systemItems: PaletteItem[] = SYSTEMS.map((sys) => ({
@@ -120,9 +156,11 @@ export function CommandPalette() {
         label: "Trigger kill -9 in WAL Simulator",
         hint: "Live Demo",
         keywords: "sigkill kill -9 crash wal simulator demo",
-        icon: <Zap className="h-4 w-4 text-danger" strokeWidth={1.75} aria-hidden="true" />,
+        icon: <Zap className="h-4 w-4 text-danger-ink" strokeWidth={1.75} aria-hidden="true" />,
         run: () => {
-          document.getElementById("wal-simulator")?.scrollIntoView({ behavior: "smooth", block: "center" });
+          document
+            .getElementById("wal-simulator")
+            ?.scrollIntoView({ behavior: "smooth", block: "center" });
           window.dispatchEvent(new Event("abiorh-trigger-sigkill"));
           closePalette();
         },
@@ -131,12 +169,24 @@ export function CommandPalette() {
       {
         id: "nav-experience",
         group: "Navigation",
-        label: "Experience (Flow Research, Snorkel AI, Santry, Contraview, GridFlow)",
+        label: "Experience (Flow Research, Snorkel AI & Prior)",
         hint: "Section",
         keywords: "experience snorkel flow research santry contraview gridflow reviews terminal-bench",
         icon: <ArrowUpRight className="h-4 w-4 text-ink-muted" strokeWidth={1.75} aria-hidden="true" />,
         run: () => {
           document.getElementById("experience")?.scrollIntoView({ behavior: "smooth" });
+          closePalette();
+        },
+      },
+      {
+        id: "nav-evaluation",
+        group: "Navigation",
+        label: "Evaluation Principles & Failure-Mode Ledger",
+        hint: "Section",
+        keywords: "evaluation principles grader verifier benchmark rlvr",
+        icon: <ArrowUpRight className="h-4 w-4 text-ink-muted" strokeWidth={1.75} aria-hidden="true" />,
+        run: () => {
+          document.getElementById("evaluation")?.scrollIntoView({ behavior: "smooth" });
           closePalette();
         },
       },
@@ -149,6 +199,18 @@ export function CommandPalette() {
         icon: <ArrowUpRight className="h-4 w-4 text-ink-muted" strokeWidth={1.75} aria-hidden="true" />,
         run: () => {
           document.getElementById("writing")?.scrollIntoView({ behavior: "smooth" });
+          closePalette();
+        },
+      },
+      {
+        id: "nav-about",
+        group: "Navigation",
+        label: "About & Technical Skills",
+        hint: "Section",
+        keywords: "about bio portrait skills languages stack contact",
+        icon: <ArrowUpRight className="h-4 w-4 text-ink-muted" strokeWidth={1.75} aria-hidden="true" />,
+        run: () => {
+          document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
           closePalette();
         },
       },
@@ -167,9 +229,9 @@ export function CommandPalette() {
       {
         id: "action-download-pdf",
         group: "Resume & Contact",
-        label: "Download Resume PDF",
+        label: "Download ATS 1-Page Resume PDF",
         hint: "PDF",
-        keywords: "download pdf resume cv hire",
+        keywords: "download pdf resume cv hire ats",
         icon: <Download className="h-4 w-4 text-verified" strokeWidth={1.75} aria-hidden="true" />,
         run: () => {
           const link = document.createElement("a");
@@ -187,8 +249,12 @@ export function CommandPalette() {
         keywords: "email contact copy mail",
         icon: <Mail className="h-4 w-4 text-ink-muted" strokeWidth={1.75} aria-hidden="true" />,
         run: async () => {
-          await navigator.clipboard?.writeText(PROFILE.email);
-          flashFeedback("Copied email address");
+          try {
+            await navigator.clipboard.writeText(PROFILE.email);
+            flashFeedback("Copied email address");
+          } catch {
+            flashFeedback("Unable to access clipboard");
+          }
           closePalette();
         },
       },
@@ -200,8 +266,12 @@ export function CommandPalette() {
         keywords: "pip install omnicoreagent harbor atif",
         icon: <Terminal className="h-4 w-4 text-verified" strokeWidth={1.75} aria-hidden="true" />,
         run: async () => {
-          await navigator.clipboard?.writeText('pip install "omnicoreagent[harbor]==0.8.0"');
-          flashFeedback("Copied install command");
+          try {
+            await navigator.clipboard.writeText('pip install "omnicoreagent[harbor]==0.8.0"');
+            flashFeedback("Copied install command");
+          } catch {
+            flashFeedback("Unable to access clipboard");
+          }
           closePalette();
         },
       },
@@ -211,7 +281,7 @@ export function CommandPalette() {
         label: "Open GitHub (@Abiorh001)",
         hint: "External",
         keywords: "github repos code open source",
-        icon: <Copy className="h-4 w-4 text-ink-muted" strokeWidth={1.75} aria-hidden="true" />,
+        icon: <ArrowUpRight className="h-4 w-4 text-ink-muted" strokeWidth={1.75} aria-hidden="true" />,
         run: () => {
           window.open(PROFILE.social.github, "_blank", "noopener,noreferrer");
           closePalette();
@@ -244,6 +314,22 @@ export function CommandPalette() {
   }, [items, query]);
 
   const safeIndex = filtered.length > 0 ? Math.min(activeIndex, filtered.length - 1) : 0;
+  const activeOptionId = filtered[safeIndex] ? `palette-opt-${filtered[safeIndex].id}` : undefined;
+
+  useEffect(() => {
+    if (!open || !activeOptionId) return;
+    document.getElementById(activeOptionId)?.scrollIntoView({ block: "nearest" });
+  }, [activeOptionId, open]);
+
+  const grouped = useMemo(() => {
+    const map = new Map<string, { item: PaletteItem; flatIndex: number }[]>();
+    filtered.forEach((item, flatIndex) => {
+      const existing = map.get(item.group) ?? [];
+      existing.push({ item, flatIndex });
+      map.set(item.group, existing);
+    });
+    return Array.from(map.entries());
+  }, [filtered]);
 
   function handleInputKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
     if (event.key === "ArrowDown") {
@@ -276,18 +362,24 @@ export function CommandPalette() {
             aria-label="Command palette"
           >
             <motion.div
+              ref={dialogRef}
               initial={{ opacity: 0, scale: 0.97, y: -8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.98, y: -6 }}
               transition={{ duration: 0.16, ease: "easeOut" }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-xl overflow-hidden rounded-2xl border border-rule-strong bg-surface shadow-[0_28px_80px_-20px_rgba(0,0,0,0.65)]"
+              className="w-full max-w-xl overflow-hidden rounded-2xl border border-rule-strong bg-surface"
             >
-              <div className="flex items-center gap-3 border-b border-rule px-4 py-3.5">
+              <div className="flex items-center gap-3 border-b border-rule px-4 py-3.5 transition-shadow focus-within:ring-2 focus-within:ring-inset focus-within:ring-accent-ink/70">
                 <Search className="h-4 w-4 shrink-0 text-ink-muted" strokeWidth={1.75} aria-hidden="true" />
                 <input
                   ref={inputRef}
+                  name="command-search"
                   type="text"
+                  role="combobox"
+                  aria-expanded={open}
+                  aria-controls="command-palette-listbox"
+                  aria-activedescendant={activeOptionId}
                   value={query}
                   onChange={(e) => {
                     setQuery(e.target.value);
@@ -305,44 +397,59 @@ export function CommandPalette() {
                 </kbd>
               </div>
 
-              <div className="max-h-[360px] overflow-y-auto overscroll-contain p-2">
-                {filtered.length === 0 ? (
+              <div
+                id="command-palette-listbox"
+                role="listbox"
+                aria-label="Commands"
+                className="max-h-[360px] overflow-y-auto overscroll-contain p-2"
+              >
+                {grouped.length === 0 ? (
                   <p className="px-3 py-8 text-center text-sm text-ink-muted">
                     No matching commands for “{query}”.
                   </p>
                 ) : (
-                  filtered.map((item, idx) => {
-                    const selected = idx === safeIndex;
-                    return (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onMouseEnter={() => setActiveIndex(idx)}
-                        onClick={item.run}
-                        className={`flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition-colors ${
-                          selected
-                            ? "bg-accent-soft text-ink"
-                            : "text-ink-secondary hover:bg-surface-subtle hover:text-ink"
-                        }`}
-                      >
-                        <span className="flex min-w-0 items-center gap-3">
-                          {item.icon}
-                          <span className="truncate text-sm font-medium">{item.label}</span>
-                        </span>
-                        {item.hint && (
-                          <span className="shrink-0 font-mono text-[11px] text-ink-muted">
-                            {item.hint}
-                          </span>
-                        )}
-                      </button>
-                    );
-                  })
+                  grouped.map(([groupName, entries]) => (
+                    <div key={groupName} className="mb-2 last:mb-0">
+                      <p className="px-3 py-1.5 font-mono text-[10.5px] font-semibold tracking-wider text-ink-muted uppercase">
+                        {groupName}
+                      </p>
+                      {entries.map(({ item, flatIndex }) => {
+                        const selected = flatIndex === safeIndex;
+                        return (
+                          <button
+                            key={item.id}
+                            id={`palette-opt-${item.id}`}
+                            type="button"
+                            role="option"
+                            aria-selected={selected}
+                            onMouseEnter={() => setActiveIndex(flatIndex)}
+                            onClick={item.run}
+                            className={`flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2 text-left transition-colors ${
+                              selected
+                                ? "bg-accent-soft text-ink"
+                                : "text-ink-secondary hover:bg-surface-subtle hover:text-ink"
+                            }`}
+                          >
+                            <span className="flex min-w-0 items-center gap-3">
+                              {item.icon}
+                              <span className="truncate text-sm font-medium">{item.label}</span>
+                            </span>
+                            {item.hint && (
+                              <span className="shrink-0 font-mono text-[11px] text-ink-muted">
+                                {item.hint}
+                              </span>
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  ))
                 )}
               </div>
 
               <div className="flex items-center justify-between border-t border-rule bg-surface-subtle/60 px-4 py-2 font-mono text-[11px] text-ink-muted">
                 <span>↑↓ navigate · ↵ select</span>
-                <span>⌘K / Ctrl+K</span>
+                <span>⌘&nbsp;K / Ctrl+K</span>
               </div>
             </motion.div>
           </motion.div>
@@ -358,7 +465,7 @@ export function CommandPalette() {
             exit={{ opacity: 0, y: 8 }}
             role="status"
             aria-live="polite"
-            className="fixed right-5 bottom-5 z-50 rounded-xl border border-rule-strong bg-surface px-4 py-2.5 font-mono text-xs font-medium text-ink shadow-lg"
+            className="fixed right-5 bottom-5 z-50 rounded-xl border border-rule-strong bg-surface-elevated px-4 py-2.5 font-mono text-xs font-medium text-ink"
           >
             {feedback}
           </motion.div>

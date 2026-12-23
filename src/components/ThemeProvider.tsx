@@ -4,6 +4,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useSyncExternalStore,
 } from "react";
 
@@ -47,6 +48,17 @@ function getServerTheme(): Theme {
   return "dark";
 }
 
+function syncThemeColorMeta(theme: Theme) {
+  const color = theme === "dark" ? "#080B10" : "#F5F4EF";
+  let meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]:not([media])');
+  if (!meta) {
+    meta = document.createElement("meta");
+    meta.name = "theme-color";
+    document.head.appendChild(meta);
+  }
+  meta.content = color;
+}
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const theme = useSyncExternalStore(
     subscribeTheme,
@@ -54,8 +66,13 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     getServerTheme
   );
 
+  useEffect(() => {
+    syncThemeColorMeta(theme);
+  }, [theme]);
+
   const setTheme = useCallback((next: Theme) => {
     document.documentElement.dataset.theme = next;
+    syncThemeColorMeta(next);
     try {
       window.localStorage.setItem(THEME_STORAGE_KEY, next);
     } catch {

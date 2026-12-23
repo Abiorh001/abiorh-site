@@ -8,33 +8,40 @@
   --surface-subtle: #111722;
   --code-bg: #070a0f;
   --ink: #f3f6fb;
-  --ink-secondary: #a1b0c4;
-  --ink-muted: #6e7f96;
+  --ink-secondary: #a7b6ca;
+  --ink-muted: #8a9bb3;
   --rule: rgba(255, 255, 255, 0.085);
   --rule-strong: rgba(255, 255, 255, 0.16);
-  --accent: #3b82f6;
+  --accent: #2563eb;
   --accent-ink: #60a5fa;
-  --accent-hover: #2563eb;
-  --accent-soft: rgba(59, 130, 246, 0.13);
-  --verified: #10b981;
-  --verified-soft: rgba(16, 185, 129, 0.13);
-  --danger: #f43f5e;
-  --danger-soft: rgba(244, 63, 94, 0.14);
-  --warn: #f59e0b;
-  --warn-soft: rgba(245, 158, 11, 0.14);
-  --hero-glow: radial-gradient(62% 48% at 72% 10%, rgba(59, 130, 246, 0.15) 0%, rgba(16, 185, 129, 0.05) 45%, transparent 100%);
+  --accent-hover: #1d4ed8;
+  --accent-soft: rgba(59, 130, 246, 0.14);
+  --verified: #34d399;
+  --verified-soft: rgba(16, 185, 129, 0.14);
+  --danger: #be123c;
+  --danger-hover: #9f1239;
+  --danger-ink: #fb7185;
+  --danger-soft: rgba(244, 63, 94, 0.15);
+  --warn: #fbbf24;
+  --warn-soft: rgba(245, 158, 11, 0.15);
+  --hero-glow: radial-gradient(
+    62% 48% at 72% 10%,
+    rgba(37, 99, 235, 0.16) 0%,
+    rgba(16, 185, 129, 0.05) 45%,
+    transparent 100%
+  );
   color-scheme: dark;
 }
 
 [data-theme="light"] {
   --ground: #f5f4ef;
-  --surface: #ffffff;
+  --surface: #fcfbf8;
   --surface-elevated: #ffffff;
-  --surface-subtle: #eceae2;
+  --surface-subtle: #ebe8de;
   --code-bg: #f1efe8;
   --ink: #111419;
-  --ink-secondary: #434d5b;
-  --ink-muted: #687385;
+  --ink-secondary: #3f4a59;
+  --ink-muted: #535e6e;
   --rule: rgba(17, 20, 25, 0.1);
   --rule-strong: rgba(17, 20, 25, 0.2);
   --accent: #1d4ed8;
@@ -43,11 +50,18 @@
   --accent-soft: rgba(29, 78, 216, 0.09);
   --verified: #047857;
   --verified-soft: rgba(4, 120, 87, 0.1);
-  --danger: #e11d48;
-  --danger-soft: rgba(225, 29, 72, 0.1);
-  --warn: #b45309;
-  --warn-soft: rgba(180, 83, 9, 0.11);
-  --hero-glow: radial-gradient(60% 45% at 72% 8%, rgba(29, 78, 216, 0.08) 0%, rgba(4, 120, 87, 0.03) 48%, transparent 100%);
+  --danger: #be123c;
+  --danger-hover: #9f1239;
+  --danger-ink: #be123c;
+  --danger-soft: rgba(190, 18, 60, 0.1);
+  --warn: #92400e;
+  --warn-soft: rgba(146, 64, 14, 0.11);
+  --hero-glow: radial-gradient(
+    60% 45% at 72% 8%,
+    rgba(29, 78, 216, 0.07) 0%,
+    rgba(4, 120, 87, 0.03) 48%,
+    transparent 100%
+  );
   color-scheme: light;
 }
 
@@ -69,6 +83,8 @@
   --color-verified: var(--verified);
   --color-verified-soft: var(--verified-soft);
   --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --color-danger-ink: var(--danger-ink);
   --color-danger-soft: var(--danger-soft);
   --color-warn: var(--warn);
   --color-warn-soft: var(--warn-soft);
@@ -82,7 +98,11 @@
     background-color: var(--ground);
     color: var(--ink);
     scroll-behavior: smooth;
-    -webkit-tap-highlight-color: rgba(59, 130, 246, 0.18);
+    scroll-padding-top: 5.5rem;
+    caret-color: var(--accent-ink);
+    scrollbar-color: var(--rule-strong) transparent;
+    scrollbar-width: thin;
+    -webkit-tap-highlight-color: rgba(37, 99, 235, 0.18);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -120,6 +140,10 @@
     letter-spacing: -0.025em;
   }
 
+  a {
+    text-underline-offset: 3px;
+  }
+
   section[id] {
     scroll-margin-top: 5.5rem;
   }
@@ -130,7 +154,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--accent-ink);
     outline-offset: 2px;
     border-radius: 6px;
   }
@@ -147,7 +171,7 @@
 @media print {
   @page {
     size: letter;
-    margin: 0.36in 0.48in;
+    margin: 0.28in 0.44in;
   }
 
   :root,
@@ -160,12 +184,26 @@
   }
 
   html,
-  body {
+  body,
+  .resume-sheet,
+  .resume-sheet h1,
+  .resume-sheet h2,
+  .resume-sheet h3,
+  .resume-sheet p,
+  .resume-sheet li,
+  .resume-sheet span,
+  .resume-sheet a {
     background: #ffffff !important;
     background-color: #ffffff !important;
-    color: #111827 !important;
+    font-family: "Liberation Sans", Arial, Helvetica, sans-serif !important;
+    letter-spacing: normal !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+  }
+
+  .resume-sheet code,
+  .resume-sheet .font-mono {
+    font-family: "Liberation Mono", "DejaVu Sans Mono", monospace !important;
   }
 
   .no-print {
