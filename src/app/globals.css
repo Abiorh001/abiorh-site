@@ -1,19 +1,22 @@
 /*
- * The colours come from the portrait: the studio grey behind Abiola, the black
- * of the jacket and the pink of the shirt. Red means one thing only, a crash or
- * a wrong result.
+ * The studio grey and the black come from the portrait. Everything light is one
+ * warm off-white. Red is the only strong colour, and it means one thing: a crash
+ * or a wrong result.
  */
 :root {
   --grey: #454545;
-  --pink: #f2cfe8;
   --black: #161416;
-  --white: #ffffff;
-  --red: #b00020;
+  --light: #f2f0eb;
+  --red: #c8102e;
+  /* The same red, bright enough to read on black. */
+  --spark: #ff6a5e;
+  --quiet-line: #9d9891;
 
   --poster: var(--font-poster), "Arial Narrow", Impact, sans-serif;
   --text: var(--font-text), Arial, sans-serif;
   --code: var(--font-code), ui-monospace, Menlo, monospace;
 
+  --gap: clamp(32px, 6vw, 88px);
   --side: max(20px, calc((100vw - 1240px) / 2), env(safe-area-inset-left));
   color-scheme: light;
 }
@@ -53,7 +56,7 @@ html {
 }
 body {
   margin: 0;
-  background: var(--white);
+  background: var(--light);
   color: var(--black);
   font: 400 1.0625rem/1.55 var(--text);
   overflow-x: clip;
@@ -92,14 +95,15 @@ button {
 }
 code {
   font-family: var(--code);
+  font-variant-ligatures: none;
 }
 :focus-visible {
   outline: 3px solid currentColor;
   outline-offset: 4px;
 }
 ::selection {
-  background: var(--black);
-  color: var(--pink);
+  background: var(--red);
+  color: #fff;
 }
 
 /* Shared pieces */
@@ -111,7 +115,7 @@ code {
   z-index: 10;
   padding: 12px 18px;
   background: var(--black);
-  color: var(--white);
+  color: var(--light);
 }
 .skip:focus {
   top: 12px;
@@ -120,25 +124,16 @@ code {
 .band {
   padding: clamp(56px, 8vw, 112px) var(--side);
 }
-.pink {
-  background: var(--pink);
-}
-.white {
-  background: var(--white);
+.light {
+  background: var(--light);
 }
 .black {
   background: var(--black);
-  color: var(--white);
-}
-.black h2 {
-  color: var(--pink);
+  color: var(--light);
 }
 .grey {
   background: var(--grey);
-  color: var(--white);
-}
-.grey h2 {
-  color: var(--pink);
+  color: var(--light);
 }
 .joined {
   padding-top: 0;
@@ -146,7 +141,7 @@ code {
 
 .intro {
   display: grid;
-  gap: 20px clamp(24px, 5vw, 72px);
+  gap: 20px var(--gap);
   align-items: end;
   margin-bottom: clamp(32px, 5vw, 64px);
 }
@@ -158,7 +153,7 @@ code {
 }
 .halves {
   display: grid;
-  gap: 48px clamp(32px, 6vw, 88px);
+  gap: 48px var(--gap);
 }
 .halves > div {
   min-width: 0;
@@ -191,45 +186,44 @@ code {
   align-items: center;
   min-height: 48px;
   padding: 8px 20px;
-  border: 2px solid var(--black);
-  background: var(--black);
-  color: var(--white);
+  border: 2px solid var(--front, var(--black));
+  background: var(--front, var(--black));
+  color: var(--back, var(--light));
   font-weight: 650;
   text-decoration: none;
 }
-.button:hover {
-  background: var(--white);
-  color: var(--black);
-}
+.button:hover,
 .button-quiet {
   background: transparent;
-  color: var(--black);
+  color: var(--front, var(--black));
+}
+.button-quiet:hover {
+  background: var(--front, var(--black));
+  color: var(--back, var(--light));
+}
+.hero,
+.black,
+.grey,
+.lost {
+  --front: var(--light);
+  --back: var(--black);
 }
 .button-kill {
   border-color: var(--red);
   background: var(--red);
+  color: #fff;
   font-family: var(--code);
   font-weight: 400;
 }
 .button-kill:hover {
-  border-color: var(--red);
-  color: var(--red);
+  border-color: var(--spark);
+  color: var(--spark);
 }
 .button-kill[aria-disabled="true"] {
-  border-color: var(--black);
+  border-color: var(--quiet-line);
   background: transparent;
-  color: var(--black);
+  color: var(--quiet-line);
   cursor: default;
-}
-.hero .button,
-.grey .button {
-  border-color: var(--pink);
-  background: var(--pink);
-  color: var(--black);
-}
-.hero .button:hover {
-  background: transparent;
-  color: var(--pink);
 }
 .copy {
   min-height: 44px;
@@ -243,7 +237,7 @@ code {
 
 .hero {
   background: var(--grey);
-  color: var(--white);
+  color: var(--light);
 }
 .top {
   display: flex;
@@ -278,7 +272,6 @@ code {
 }
 .hero h1 {
   margin-bottom: 28px;
-  color: var(--pink);
   font-size: clamp(3.5rem, 15.5vw, 7rem);
   line-height: 0.9;
 }
@@ -310,7 +303,7 @@ code {
     bottom: 0.1em;
     padding: 0.35em 0.6em;
     background: var(--red);
-    color: var(--white);
+    color: var(--light);
     font: 400 1.125rem/1.2 var(--code);
     visibility: hidden;
     animation: killed 1.5s 0.4s step-end;
@@ -318,7 +311,7 @@ code {
 }
 @keyframes resume {
   from {
-    visibility: hidden;
+    opacity: 0;
   }
 }
 @keyframes killed {
@@ -332,7 +325,7 @@ code {
 
 .crash {
   padding-top: 24px;
-  border-top: 3px solid var(--black);
+  border-top: 3px solid var(--light);
 }
 .versions {
   display: flex;
@@ -358,7 +351,7 @@ code {
 .versions input {
   width: 20px;
   height: 20px;
-  accent-color: var(--black);
+  accent-color: var(--light);
 }
 .versions input:checked + span {
   font-weight: 650;
@@ -375,7 +368,7 @@ code {
   position: absolute;
   left: 0;
   height: 18px;
-  background: var(--black);
+  background: var(--light);
 }
 .lane-1 {
   top: 42px;
@@ -388,8 +381,8 @@ code {
   top: 0;
   bottom: 0;
   width: 2px;
-  background: var(--black);
-  opacity: 0.35;
+  background: var(--quiet-line);
+  opacity: 0.7;
 }
 .burst {
   position: absolute;
@@ -398,13 +391,13 @@ code {
   z-index: 1;
 }
 .burst svg {
-  fill: var(--red);
+  fill: var(--spark);
 }
 .burst em {
   position: absolute;
   left: 64px;
   top: 17px;
-  color: var(--red);
+  color: var(--spark);
   font: 400 1.125rem/1.4 var(--code);
   white-space: nowrap;
 }
@@ -443,7 +436,7 @@ code {
 }
 .crash-foot {
   display: grid;
-  gap: 28px clamp(24px, 5vw, 72px);
+  gap: 28px var(--gap);
   margin-top: 20px;
 }
 .say p {
@@ -467,14 +460,14 @@ code {
   transform-origin: left center;
 }
 .bank-wrong {
-  color: var(--red);
+  color: var(--spark);
 }
 .proof {
   display: grid;
-  gap: 24px clamp(24px, 5vw, 72px);
+  gap: 24px var(--gap);
   margin-top: clamp(40px, 6vw, 72px);
   padding-top: 24px;
-  border-top: 3px solid var(--black);
+  border-top: 3px solid var(--light);
 }
 .proof p {
   max-width: 36em;
@@ -487,7 +480,7 @@ table {
 th,
 td {
   padding: 10px 12px 10px 0;
-  border-bottom: 1px solid var(--black);
+  border-bottom: 1px solid var(--light);
   text-align: left;
   vertical-align: baseline;
 }
@@ -498,8 +491,12 @@ thead th {
 tbody th {
   font-weight: 650;
 }
+td,
+thead th + th {
+  min-width: 4.5em;
+}
 td.wrong {
-  color: var(--red);
+  color: var(--spark);
   font-weight: 650;
 }
 
@@ -522,7 +519,7 @@ td.wrong {
   margin-top: 12px;
   padding: 10px 8px 10px 18px;
   background: var(--black);
-  color: var(--white);
+  color: var(--light);
 }
 .install code {
   overflow-wrap: anywhere;
@@ -542,16 +539,15 @@ td.wrong {
 
 /* Workstream */
 
-.black .halves h2 {
+.halves h2 {
   margin-bottom: 24px;
 }
 .talk-frame {
+  display: block;
   position: relative;
   aspect-ratio: 16 / 9;
   background: #000;
 }
-.talk-frame button,
-.talk-frame iframe,
 .talk-frame img {
   display: block;
   width: 100%;
@@ -563,12 +559,12 @@ td.wrong {
   left: 0;
   bottom: 0;
   padding: 12px 20px;
-  background: var(--pink);
+  background: var(--light);
   color: var(--black);
   font-weight: 650;
 }
-.talk-frame button:hover .talk-play {
-  background: var(--white);
+.talk-frame:hover .talk-play {
+  text-decoration: underline;
 }
 .halves .caption {
   margin-top: 14px;
@@ -588,32 +584,36 @@ td.wrong {
 .flow-tall {
   max-width: 420px;
 }
+.flow-note {
+  max-width: 22em;
+  color: var(--light);
+}
 .flow path {
   fill: none;
 }
 .flow-line {
-  stroke: #6d676c;
+  stroke: #6b6b6b;
   stroke-width: 6;
 }
 .flow-done {
-  stroke: var(--pink);
+  stroke: var(--light);
   stroke-width: 6;
   stroke-dasharray: 1;
 }
 .flow-back {
-  stroke: #6d676c;
+  stroke: var(--quiet-line);
   stroke-width: 3;
   stroke-dasharray: 7 7;
 }
 .flow-stop {
-  fill: var(--pink);
+  fill: var(--light);
 }
 .flow-name {
-  fill: var(--white);
+  fill: var(--light);
   font: 650 20px var(--text);
 }
 .flow-text {
-  fill: #d9d2d7;
+  fill: var(--light);
   font: 400 16px var(--text);
 }
 .flow-pack {
@@ -623,10 +623,10 @@ td.wrong {
   stroke-width: 3;
 }
 .flow-pack-good {
-  fill: var(--white);
+  fill: var(--light);
 }
 .flow-pack-bad {
-  fill: #ff8095;
+  fill: var(--spark);
 }
 .replay {
   min-height: 44px;
@@ -669,7 +669,7 @@ td.wrong {
   from { opacity: 0; }
 }
 @keyframes light {
-  from { fill: #6d676c; }
+  from { fill: var(--quiet-line); }
 }
 /* Moves, waits at each stage, moves on. */
 @keyframes stages {
@@ -694,7 +694,7 @@ td.wrong {
 .questions,
 .tools {
   display: grid;
-  gap: 32px clamp(32px, 6vw, 88px);
+  gap: 32px var(--gap);
 }
 .questions dt {
   margin-bottom: 8px;
@@ -742,7 +742,6 @@ td.wrong {
   align-items: center;
   gap: 0 12px;
   margin-bottom: 20px;
-  color: var(--pink);
 }
 .mail a {
   overflow-wrap: anywhere;
@@ -755,7 +754,8 @@ td.wrong {
 .lost {
   min-height: 100vh;
   padding: 12vh var(--side) 40px;
-  background: var(--pink);
+  background: var(--black);
+  color: var(--light);
 }
 .lost svg {
   display: block;
@@ -764,11 +764,11 @@ td.wrong {
 }
 .lost-line {
   fill: none;
-  stroke: var(--black);
+  stroke: var(--light);
   stroke-width: 18;
 }
 .lost-burst {
-  fill: var(--red);
+  fill: var(--spark);
 }
 .lost h1 {
   margin-bottom: 20px;
@@ -794,20 +794,16 @@ td.wrong {
 }
 @media (min-width: 900px) {
   .hero-body {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 46vw);
+    grid-template-columns: minmax(0, 1fr) min(44vw, 640px);
     align-items: end;
+    padding-top: 0;
   }
   .hero-words {
     align-self: center;
-    padding: 0 0 56px var(--side);
+    padding: 24px 32px 56px var(--side);
   }
   .hero h1 {
     font-size: clamp(4rem, 7.4vw, 7.25rem);
-  }
-  .portrait {
-    max-width: 640px;
-    justify-self: end;
-    margin-right: calc(var(--side) - 20px);
   }
   .intro,
   .halves,
@@ -829,8 +825,12 @@ td.wrong {
   .flow-wide {
     display: block;
   }
-  .flow-tall {
+  .flow-tall,
+  .flow-note {
     display: none;
+  }
+  .say p {
+    min-height: 5em;
   }
 }
 
@@ -859,6 +859,9 @@ td.wrong {
   margin: 10px 0 14px;
   font-size: 1.25rem;
   font-weight: 650;
+}
+.resume .resume-contact li {
+  margin: 0;
 }
 .resume-contact {
   display: flex;
@@ -904,8 +907,9 @@ td.wrong {
   margin: 0.38in 0.5in 0.34in;
 }
 @media print {
-  html {
-    background: var(--white);
+  html,
+  body {
+    background: #fff;
   }
   .resume-bar {
     display: none;
@@ -929,9 +933,6 @@ td.wrong {
   .resume-contact {
     gap: 0 11pt;
     margin-bottom: 1pt;
-  }
-  .resume-contact li {
-    margin: 0;
   }
   .resume a {
     text-decoration: none;

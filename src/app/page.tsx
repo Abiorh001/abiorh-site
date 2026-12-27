@@ -72,7 +72,7 @@ export default function HomePage() {
       </div>
 
       <main id="main">
-        <section className="band pink" aria-labelledby="crash-title">
+        <section className="band black" aria-labelledby="crash-title">
           <div className="intro">
             <h2 id="crash-title">Go on, kill it</h2>
             <p>
@@ -114,7 +114,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="projects" className="band white" aria-labelledby="oca-title">
+        <section id="projects" className="band light" aria-labelledby="oca-title">
           <div className="intro">
             <h2 id="oca-title">OmniCoreAgent</h2>
             <p>
@@ -168,7 +168,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="workstream" className="band black" aria-labelledby="ws-title">
+        <section id="workstream" className="band grey" aria-labelledby="ws-title">
           <div className="halves">
             <div>
               <h2 id="ws-title">Workstream</h2>
@@ -197,15 +197,14 @@ export default function HomePage() {
             <div>
               <TalkVideo />
               <p className="caption">
-                I walked through the whole design at SysConf 2026, in October.{" "}
-                <a href={WORKSTREAM.talk}>Watch it on YouTube</a>
+                I walked through the whole design at SysConf 2026, in October.
               </p>
             </div>
           </div>
           <WorkFlow />
         </section>
 
-        <section className="band pink" aria-labelledby="eval-title">
+        <section className="band black" aria-labelledby="eval-title">
           <div className="intro">
             <h2 id="eval-title">Testing the tests</h2>
             <p>
@@ -226,7 +225,7 @@ export default function HomePage() {
           </dl>
         </section>
 
-        <section id="writing" className="band white" aria-labelledby="writing-title">
+        <section id="writing" className="band light" aria-labelledby="writing-title">
           <h2 id="writing-title">Writing and a win</h2>
           <ul className="rows">
             {WRITING.map((w) => (
@@ -256,7 +255,7 @@ export default function HomePage() {
 
         <section
           id="experience"
-          className="band white joined"
+          className="band light joined"
           aria-labelledby="experience-title"
         >
           <h2 id="experience-title">Where I’ve worked</h2>

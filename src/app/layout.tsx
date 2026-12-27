@@ -61,6 +61,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${poster.variable} ${text.variable} ${code.variable}`}
     >
       <body>{children}</body>
