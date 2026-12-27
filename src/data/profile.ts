@@ -79,7 +79,7 @@ export const PROFILE = {
   name: "Abiola Adeshina",
   fullName: "Abiola Adedayo Adeshina",
   role: "AI Agent Infrastructure & Evaluation Engineer",
-  location: "Lagos, Nigeria (UTC+1)",
+  location: "Nigeria (UTC+1)",
   timezoneLabel: "EMEA, UK & Global Remote (UTC+1)",
   phone: "+234 902 447 1634",
   availability:
@@ -100,7 +100,7 @@ export const PROFILE = {
   },
   heroHeadline: "I build the systems AI agents run on.",
   heroSubheadline:
-    "Durable execution runtimes, isolated microVM sandboxes, ATIF v2.0 trajectory pipelines, and verifier-backed LLM evaluation harnesses. Focused on what survives a crash, what authority bounds a tool call, and what evidence proves the outcome.",
+    "A Python runtime that keeps agent runs recoverable, microVM-isolated checks for submitted work, ATIF v2.0 trajectories, and executable LLM evaluations. Focused on what survives a crash, what authority bounds a tool call, and what evidence proves the outcome.",
 } as const;
 
 export const SYSTEMS: SystemSpec[] = [
@@ -110,62 +110,62 @@ export const SYSTEMS: SystemSpec[] = [
     category: "Durable AI Agent Runtime · PyPI · Open Source",
     status: "v0.8.0 · PyPI",
     summary:
-      "An open-source Python agent runtime engineered for long-running production execution and RLVR trajectory capture. Combines a per-tool Write-Ahead Log (WAL) for mid-action SIGKILL recovery, atomic cost/token budgets, policy approvals, sandboxed code execution (Monty, Docker, E2B, Modal), Redis Streams tracing, and native ATIF v2.0 / Harbor 0.31+ output.",
+      "An open-source Python agent runtime for long-running work and trajectory capture. It combines a per-tool Write-Ahead Log (WAL) for recovery after a mid-action SIGKILL, cost and token budgets held before each model call, policy approvals, sandboxed code execution (Monty, Docker, E2B, Modal), Redis Streams events, and native ATIF v2.0 output for Harbor 0.31+.",
     invariants: [
-      "Per-tool WAL writes started and completed transitions across PostgreSQL, SQLite, Redis, or MongoDB; interrupted non-idempotent tools fail closed as unknown so the agent checks external state instead of double-executing.",
-      "Native ATIF v2.0 exporter built directly on the official atif SDK reconciles WAL side effects into continuation trajectories (parent_reason='continuation') and appends delayed record_outcome() rows without mutating the log.",
-      "Static mediation guard (test_complete_mediation.py) audits every subprocess spawn and socket open in CI, backed by a live unattended Hetzner repo steward that uncovered and fixed 40+ chaos defects.",
+      "Each tool call is logged before it runs (PostgreSQL, SQLite, Redis, or MongoDB). After a crash the runtime never re-runs an interrupted non-idempotent call on its own: it tells the model the outcome is unknown and to check first. An approval rule or an idempotency key is what stops a second payment if the model asks again.",
+      "The ATIF v2.0 exporter is built on the official atif SDK. It links a resumed run to the crashed one (parent_reason='continuation'), adds tool calls that only the WAL recorded, and appends delayed record_outcome() rows without changing the original trajectory.",
+      "A test that runs in CI (test_complete_mediation.py) fails if the library starts a process or opens a raw socket anywhere outside a reviewed list.",
     ],
     metrics: [
       {
-        label: "Chaos Proving",
-        value: "40+ bugs fixed",
-        detail: "Live Hetzner steward; 600 concurrent Postgres CAS charges, 0 dupes",
+        label: "Failure Testing",
+        value: "69 findings",
+        detail: "Each logged with its cause and fix, from a live repo steward, a load-tested support desk, and Harbor trials",
         href: "https://github.com/omnirexflora-labs/omnicoreagent/blob/main/engineering/validation/production-proving.md",
         verified: true,
       },
       {
-        label: "Postgres CAS Stress",
+        label: "Budget Under Contention",
         value: "600 charges",
-        detail: "Concurrent 2-process budget holds: 0 lost or double charges",
+        detail: "Two processes on one Postgres budget; every charge recorded exactly once",
         href: "https://github.com/omnirexflora-labs/omnicoreagent/blob/main/engineering/validation/production-proving.md",
         verified: true,
       },
       {
-        label: "Governed Ops",
-        value: "10 / 10 pass",
-        detail: "vs. 2 / 10 ungoverned (0 violations, 2.9× lower spend, 0 SIGKILL dupes)",
-        href: "https://github.com/omnirexflora-labs/omnicoreagent/tree/main/benchmarks/governed_ops",
+        label: "Crash After Approved Payment",
+        value: "Paid once, 20 / 20",
+        detail: "With an approval rule. With no rule, a model that asks again pays twice (10 / 10)",
+        href: "https://github.com/omnirexflora-labs/omnicoreagent/blob/main/benchmarks/crash_after_approval.py",
         verified: true,
       },
       {
-        label: "Monty & Harbor",
-        value: "20x cheaper",
-        detail: "$0.0064 vs $0.1283 on 300 KB JSON; 9/10 vs 9/10 Terminus-2 parity (+1.2¢/task)",
-        href: "https://github.com/omnirexflora-labs/omnicoreagent/blob/main/docs/benchmarks.mdx",
+        label: "Terminal-Bench 2.0",
+        value: "9 / 10 tasks",
+        detail: "On a 10-task subset, same score as Harbor's Terminus-2 with the same model, at about 1.2¢ more per task",
+        href: "https://github.com/omnirexflora-labs/omnicoreagent/tree/main/benchmarks/terminal-bench",
         verified: true,
       },
     ],
     installCommand: 'pip install "omnicoreagent[harbor]==0.8.0"',
-    artifactTitle: "Production proving ledger — Hetzner steward chaos audit",
+    artifactTitle: "Proving log: what the Hetzner steward broke",
     artifactCaption:
       "Real defects exposed against live Postgres, Redis, E2B, and GitHub MCP (apps/steward/).",
     provingHighlights: [
       {
         incident: "Stale lease fencing under event-loop stall",
-        fix: "Added heartbeat lease cancellation so an unfenced worker halts before issuing side effects.",
+        fix: "The heartbeat that finds the lease gone now stops the agent, so a worker that lost its lease no longer runs on to completion.",
       },
       {
         incident: "Dead-process Redis lock bricking container restarts",
-        fix: "Replaced 5-min orphan lock stall with owner-fenced lease recovery and clean restart reclamation.",
+        fix: "Cut the lock lease from 5 minutes to 30 seconds, then rewrote the task store so that it needs no store-wide lock.",
       },
       {
-        incident: "Concurrent Postgres budget CAS contention",
-        fix: "Hardened atomic pre-call holds; stress-verified 600 concurrent charges across 2 processes (0 double-charges).",
+        incident: "Budget charges lost when two processes raced",
+        fix: "A charge that loses the race now waits its turn; 600 charges from 2 processes on one Postgres budget each landed once.",
       },
       {
         incident: "Killed E2B sandbox misreported as slow command",
-        fix: "Live liveness probe opens fresh sandbox, tells the model, and marks lost: true in ATIF v2.0 trace.",
+        fix: "The runtime now asks whether the sandbox is alive, opens a fresh one, tells the model, and records lost: true in the trace.",
       },
     ],
     links: [
@@ -187,33 +187,33 @@ export const SYSTEMS: SystemSpec[] = [
     id: "workstream",
     name: "Workstream",
     category: "Governed Work Protocol & Multi-Language Platform",
-    status: "Flow Research · AGPLv3",
+    status: "MVP · AGPLv3",
     summary:
-      "A shared protocol and multi-language platform enforcing governed work for humans, AI agents, or both. Workstream turns locked project policies, immutable ZIP submissions in S3/MinIO, isolated Rust Smol microVM checks, and authorized review into permanent ContributionRecord facts consumed by downstream finance and reputation systems.",
+      "A shared protocol for governed work by humans, AI agents, or both, and the software that enforces it, built at Flow Research. Workstream turns locked project policies, immutable ZIP submissions in S3/MinIO, checks run in Smol microVMs, and authorized review into permanent ContributionRecord facts. It is an MVP: full end-to-end testing is planned for January 2027.",
     invariants: [
       "Two-stage PRE/POST checking: pinned PRE intake gates validate ZIP safety and bounds before commit; failed packages return actionable errors without creating an immutable Submission.",
-      "Durable Celery workers dispatch project-owned POST checker images inside an isolated Rust Smol microVM runner bound to locked policy phases that cannot drift mid-task.",
-      "Unified human + agent interface: a 164-command Go CLI/TUI and an authenticated MCP server partitioned across 17 domain-scoped modules (164 tools total, scoped per role to prevent LLM context rot) with 500 MiB single-use upload grants.",
+      "Durable Celery workers send project-owned POST checker images to a Rust service that runs them in Smol microVMs. Policies are locked, so later changes don't alter work in progress; a task can pick up the current policy only when it goes back for revision.",
+      "One interface for people and agents: a 164-command Go CLI with a TUI, and an authenticated MCP server with 164 tools in 17 modules and single-use upload authorizations of up to 500 MiB.",
     ],
     metrics: [
       {
         label: "Checker Engine",
         value: "Smol microVM",
-        detail: "Isolated Rust runner executing digest-pinned PRE/POST images",
+        detail: "Rust service that runs digest-pinned PRE and POST images in microVMs",
         href: "https://github.com/Flow-Research/workstream/tree/main/external_checkers",
         verified: true,
       },
       {
         label: "Go CLI + TUI",
         value: "164 cmds",
-        detail: "Cross-platform native binaries + interactive workstream tui",
+        detail: "Released for Linux, macOS, and Windows, with an interactive TUI",
         href: "https://github.com/Flow-Research/workstream/tree/main/cli",
         verified: true,
       },
       {
-        label: "Scoped MCP",
+        label: "MCP Server",
         value: "17 modules",
-        detail: "164 role-partitioned tools + 500 MiB single-use upload grants",
+        detail: "164 tools + single-use upload authorizations of up to 500 MiB",
         href: "https://github.com/Flow-Research/workstream/tree/main/mcp_server",
         verified: true,
       },
@@ -226,7 +226,7 @@ export const SYSTEMS: SystemSpec[] = [
     ],
     artifactTitle: "Governed lifecycle — locked policy to ContributionRecord",
     artifactCaption:
-      "Enforced across FastAPI, Celery workers, Rust Smol microVM runner, Go CLI, and MCP server.",
+      "Enforced by the FastAPI backend, Celery workers, and Rust checker service; used through the API, Go CLI, or MCP server.",
     lifecycleStages: [
       {
         step: 1,
@@ -241,12 +241,12 @@ export const SYSTEMS: SystemSpec[] = [
       {
         step: 3,
         name: "Smol microVM POST",
-        detail: "Celery workers run project POST checker images inside an isolated Rust Smol microVM.",
+        detail: "Celery workers send project POST checker images to the Rust service, which runs them in Smol microVMs.",
       },
       {
         step: 4,
         name: "Accepted Record",
-        detail: "Human review lease or FinalAcceptance mints a permanent ContributionRecord for Finance & apps.",
+        detail: "Reviewer acceptance, or automatic acceptance where the policy allows it, writes a permanent ContributionRecord.",
       },
     ],
     links: [
@@ -270,30 +270,30 @@ export const EXPERIENCE: ExperienceItem[] = [
   {
     org: "Flow Research",
     role: "Engineering Lead, Workstream",
-    engagement: "Open-Source Lead · Remote",
-    period: "Feb 2026 – Present",
+    engagement: "Volunteer Open-Source Lead",
+    period: "Jun 2026 – Present",
     location: "Remote (Global)",
     domain: "Governed Work Protocol · Distributed Systems",
-    headline: "Leading the protocol and platform behind verifiable human and agent contributions.",
+    headline: "Designed and lead the protocol and platform for governed human and agent contributions.",
     summary:
-      "Lead architecture and backend delivery across Workstream's FastAPI + SQLAlchemy 2.x async API, durable Celery workers, isolated Rust Smol microVM checker runner, Finance fulfillment module, 164-command Go CLI/TUI, and 17-module authenticated MCP server.",
+      "I own the architecture, review, and merges, and direct coding agents for the implementation, including the Go and Rust parts. The system covers a FastAPI + SQLAlchemy 2.x async API, Celery workers, a Rust checker service, a Finance module (payouts in test mode), a Go CLI, and an MCP server. It is an MVP, with full end-to-end testing planned for January 2027.",
     highlights: [
       {
-        lead: "Two-stage PRE/POST microVM verification:",
-        text: "Pinned PRE intake blocks malformed ZIP artifacts before commit, while Celery workers execute project POST checker images inside isolated Rust Smol microVMs bound to locked policy phases.",
+        lead: "Two-stage verification:",
+        text: "Pinned PRE checks reject malformed ZIP packages before a submission exists, then Celery workers have project POST checker images run in Smol microVMs under the locked policy.",
       },
       {
         lead: "Immutable artifact and verdict separation:",
-        text: "Built S3/MinIO content-addressed submissions and unified FinalAcceptance flows (human review lease or policy-configured auto-accept) emitting permanent ContributionRecord facts without letting Finance mutate lifecycle truth.",
+        text: "Designed content-addressed submissions in S3/MinIO and one FinalAcceptance step (human review or policy-configured automatic acceptance) that writes permanent ContributionRecord facts, which Finance can read but not change.",
       },
       {
-        lead: "Agent + operator ergonomics:",
-        text: "Shipped cross-platform Go CLI binaries (interactive workstream tui + device login) and a role-scoped MCP server (164 tools across 17 domain modules with 500 MiB single-use upload grants).",
+        lead: "One interface for people and agents:",
+        text: "A 164-command Go CLI released for Linux, macOS, and Windows, and an MCP server with 164 tools in 17 modules, both built with coding agents.",
       },
     ],
-    stack: ["Python", "FastAPI", "Rust / Smol microVM", "Go CLI", "MCP", "Celery", "PostgreSQL"],
+    stack: ["Python", "FastAPI", "Celery", "PostgreSQL", "MCP", "Go and Rust (with coding agents)"],
     featured: true,
-    compactOutcome: "Led multi-language governed contribution platform (FastAPI, Rust Smol microVM, Go CLI, MCP).",
+    compactOutcome: "Designed and lead a governed contribution platform (FastAPI, Celery, MCP; Go and Rust parts built with coding agents).",
     href: "https://github.com/Flow-Research/workstream",
     hrefLabel: "Explore Workstream on GitHub",
   },
@@ -306,7 +306,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     domain: "Frontier LLM Evaluation & Post-Training (RLVR)",
     headline: "Authoring and hardening executable benchmarks for frontier coding and engineering agents.",
     summary:
-      "Design and audit multi-step, containerized evaluation tasks spanning terminal-based software engineering (including Terminal-Bench), long-horizon coding, ML research reproduction, STEM, and physical engineering (manufacturing and structural analysis) for post-training RLVR pipelines. Focused on solvability, pinned environment reproducibility, grader robustness, and eliminating reward hacking.",
+      "Design and audit multi-step, containerized evaluation tasks spanning terminal-based software engineering (including Terminal-Bench), long-horizon coding, ML research reproduction, STEM, and physical engineering (manufacturing and structural analysis) for post-training RLVR pipelines. Focused on solvability, pinned environments, grader robustness, and resistance to reward hacking.",
     highlights: [
       {
         lead: "1,000+ technical benchmark reviews:",
@@ -314,7 +314,7 @@ export const EXPERIENCE: ExperienceItem[] = [
       },
       {
         lead: "70–80% acceptance across 150–200 authored tasks:",
-        text: "Delivered reproducible Docker environments and deterministic executable verifiers for Harbor-compatible RLVR rollouts.",
+        text: "Built pinned Docker environments and deterministic executable verifiers for Harbor-compatible RLVR rollouts.",
       },
       {
         lead: "Multi-turn trajectory analysis:",
@@ -358,7 +358,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     domain: "Real-Time EV Charging Control Plane",
     headline: "Built the real-time OCPP backend control plane for connected EV charging stations.",
     summary:
-      "Owned backend microservices, persistent WebSocket protocol handling, transaction-heavy metering schemas, and containerized production releases for EV charging infrastructure.",
+      "Owned backend microservices, persistent WebSocket protocol handling, transaction-heavy metering schemas, and containerized releases for an EV charging platform.",
     highlights: [
       {
         lead: "Real-time OCPP microservices:",
@@ -413,7 +413,7 @@ export const EVALUATION_PRINCIPLES: EvaluationPrinciple[] = [
     title: "Evaluator integrity",
     question: "Does the verifier assert real system state or only surface output an agent can fake?",
     detail:
-      "Grader hardening tests behavioral side effects, boundary conditions, and negative cases so reward-hacking models cannot pass.",
+      "Hardened graders test real side effects, boundary conditions, and negative cases, so faking the output is not enough to pass.",
     caughtInPractice: "stdout-only grader bypass · timing-dependent flaky tests",
   },
   {
@@ -421,7 +421,7 @@ export const EVALUATION_PRINCIPLES: EvaluationPrinciple[] = [
     title: "Long-horizon evidence",
     question: "Can every tool call, crash recovery, and policy decision be traced across the run?",
     detail:
-      "A final text answer hides partial failures and duplicate mutations. ATIF v2.0 trajectories paired with WAL state preserve ground truth.",
+      "A final text answer hides partial failures and duplicate mutations. ATIF v2.0 trajectories paired with WAL state show what ran and what is still unknown.",
     caughtInPractice: "silent double-writes after exit 137 · lost tool-call context",
   },
   {
@@ -438,11 +438,11 @@ export const WRITING_AND_RESEARCH: WritingItem[] = [
   {
     date: "Dec 2026",
     kind: "Technical Deep Dive",
-    badge: "Reposted by Harrison Chase",
-    title: "What happens when you kill -9 a persistent AI agent mid-action",
+    badge: "X post reposted by Harrison Chase",
+    title: "What Happens When You kill -9 a Persistent Agent Mid-Action",
     summary:
-      "An engineering audit of sibling tool crashes, per-tool Write-Ahead Logging (WAL), why no runtime can fake distributed 2PC across third-party APIs, and live crash testing against PostgreSQL, Redis, and external MCP servers.",
-    meta: "Substack & Medium · Reposted by Harrison Chase (LangChain)",
+      "How a crash in the middle of a batch of tool calls charged a test card twice, how per-tool Write-Ahead Logging (WAL) fixed it, and why no agent runtime can do a distributed two-phase commit across third-party APIs.",
+    meta: "Substack & Medium · My X post on persistent agents was reposted by Harrison Chase (LangChain)",
     primaryHref:
       "https://abiorhtech.substack.com/p/what-happens-when-you-kill-9-a-persistent",
     primaryLabel: "Read on Substack",
@@ -452,7 +452,7 @@ export const WRITING_AND_RESEARCH: WritingItem[] = [
         href: "https://medium.com/@abiolaadedayo1993/what-happens-when-you-kill-9-a-persistent-agent-mid-action-bbde497a2ae4",
       },
       {
-        label: "ATIF v2.0 Ecosystem PR #49 (open)",
+        label: "ATIF docs PR #49 (open)",
         href: "https://github.com/harbor-framework/atif/pull/49",
       },
     ],
@@ -463,18 +463,18 @@ export const WRITING_AND_RESEARCH: WritingItem[] = [
     badge: "SysConf 2026",
     title: "Governed Contribution Infrastructure for Human Agent Work",
     summary:
-      "Walked through Workstream's end-to-end architecture by tracing a single task from locked project rules and claim through PRE/POST microVM checks, reviewer revision cycles, and acceptance into permanent ContributionRecord facts.",
+      "Walked through Workstream's end-to-end architecture by tracing a single task from locked project rules and claim through pre- and post-submission checks, review and revision, and acceptance into permanent ContributionRecord facts.",
     meta: "SysDsgn Institute · SysConf 2026",
     primaryHref: "https://youtu.be/1Y1q_zqmRu4",
     primaryLabel: "Watch talk",
   },
   {
-    date: "2026",
-    kind: "Research Paper",
+    date: "Jun 2026",
+    kind: "Preprint",
     badge: "Zenodo DOI",
     title: "Policy-Constrained Financial Execution for Autonomous Agents",
     summary:
-      "A formal architecture for separating an autonomous agent's ability to request payment from the authority to move money, enforced through deterministic policy checks, simulation, idempotent execution, and immutable evidence.",
+      "A buyer-side control model that separates an agent's ability to request a payment from the authority to make it, using operator-defined policy checks, budget reservation, deterministic retry identity, and local audit reconstruction. OmniClaw is the implementation.",
     meta: "DOI 10.5281/zenodo.20487323",
     primaryHref: "https://doi.org/10.5281/zenodo.20487323",
     primaryLabel: "Read paper",
@@ -482,14 +482,18 @@ export const WRITING_AND_RESEARCH: WritingItem[] = [
   {
     date: "Jan 2026",
     kind: "Hackathon Win",
-    badge: "1st Place · Google Gemini Challenge",
+    badge: "1st Place · Google Track",
     title: "OmniAgentPay → OmniClaw (Policy-Controlled Agent Payments)",
     summary:
-      "Won 1st place in the Google Gemini Challenge at the Agentic Commerce on Arc Hackathon with OmniAgentPay, later evolved into OmniClaw Core (buyer-side payment intents, policy gates, idempotent execution) and a hosted x402 seller settlement facilitator.",
+      "OmniAgentPay took 1st place in the Google track of the Agentic Commerce on Arc hackathon. It later became OmniClaw Core (buyer-side payment intents, policy checks, idempotency) and a hosted x402 settlement service for sellers, now in private alpha.",
     meta: "Agentic Commerce on Arc · Also Idea Award, CRISP Challenge (Dec 2025)",
     primaryHref: "https://github.com/omnuron/omniclaw",
     primaryLabel: "OmniClaw Core",
     secondaryLinks: [
+      {
+        label: "Winners recap",
+        href: "https://community.arc.io/public/clubs/arc-studio-dofua/blogs/the-new-era-of-agentic-commerce-highlights-from-the-arc-hackathon",
+      },
       {
         label: "Hosted Facilitator",
         href: "https://github.com/omnuron/omniclaw-hosted-facilitator",
@@ -500,12 +504,16 @@ export const WRITING_AND_RESEARCH: WritingItem[] = [
 
 export const STACK_GROUPS = [
   {
-    category: "Primary (Production)",
-    items: "Python, Go, Rust, SQL, Bash",
+    category: "Production",
+    items: "Python (3+ years)",
+  },
+  {
+    category: "Also used, with coding agents",
+    items: "Go, Rust, TypeScript, SQL, Bash",
   },
   {
     category: "Evaluation & Auditing",
-    items: "TypeScript, C, C++, pytest, Harbor 0.31+, RLVR Executable Verifiers",
+    items: "pytest, Harbor 0.31+, RLVR Executable Verifiers; task reviews that include C and C++",
   },
   {
     category: "AI Agents & Sandboxing",

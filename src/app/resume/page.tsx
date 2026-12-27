@@ -5,7 +5,7 @@ import { PROFILE } from "@/data/profile";
 export const metadata: Metadata = {
   title: "Resume",
   description:
-    "ATS-optimized 1-page Systems & Evaluation Engineering Resume for Abiola Adeshina: AI Agent Infrastructure, OmniCoreAgent (ATIF v2.0 / WAL / Harbor), Workstream (Rust Smol microVM / Go CLI / MCP), Snorkel AI (1,000+ eval reviews), SysConf 2026 speaker.",
+    "ATS-optimized 1-page Systems & Evaluation Engineering Resume for Abiola Adeshina: AI Agent Infrastructure, OmniCoreAgent (ATIF v2.0 / WAL / Harbor), Workstream (FastAPI / Celery / MCP), Snorkel AI (1,000+ eval reviews), SysConf 2026 speaker.",
 };
 
 export default function ResumePage() {
@@ -41,15 +41,48 @@ export default function ResumePage() {
             </a>
           </p>
           <p className="mt-0.5 text-[9.8px] font-medium text-[#1E293B]">
-            Lagos, Nigeria (UTC+1 · UK/EU/US-ET Overlap) | EMEA &amp; Global Remote (EOR / Contractor) | Open to Relocation
+            Nigeria (UTC+1 · UK/EU/US-ET Overlap) | EMEA &amp; Global Remote (EOR / Contractor) | Open to Relocation
           </p>
         </header>
 
         {/* Summary */}
         <section className="mt-2">
           <p className="text-[10px] leading-[1.35] text-[#334155]">
-            Systems-focused Software Engineer (3+ years production Python, Go, Rust) building <strong className="font-semibold text-[#111827]">durable AI agent runtimes</strong>, <strong className="font-semibold text-[#111827]">containerized microVM sandboxes</strong>, and <strong className="font-semibold text-[#111827]">executable LLM evaluation benchmarks</strong> for <strong className="font-semibold text-[#111827]">post-training / RLVR</strong>. Creator of <strong className="font-semibold text-[#111827]">OmniCoreAgent</strong> (v0.8.0 on PyPI; native ATIF v2.0 &amp; Harbor 0.31+), Engineering Lead for <strong className="font-semibold text-[#111827]">Workstream</strong> at Flow Research, and Expert Reviewer at <strong className="font-semibold text-[#111827]">Snorkel AI</strong> (1,000+ reviews; 70–80% acceptance on 150–200 tasks).
+            Python backend engineer with 3+ years in production, building <strong className="font-semibold text-[#111827]">a durable AI agent runtime</strong>, <strong className="font-semibold text-[#111827]">isolated checks for submitted work</strong>, and <strong className="font-semibold text-[#111827]">executable LLM evaluation benchmarks</strong> for <strong className="font-semibold text-[#111827]">post-training / RLVR</strong>. Creator of <strong className="font-semibold text-[#111827]">OmniCoreAgent</strong> (v0.8.0 on PyPI; native ATIF v2.0 &amp; Harbor 0.31+), volunteer Engineering Lead for <strong className="font-semibold text-[#111827]">Workstream</strong> at Flow Research, and contract evaluation contributor and reviewer at <strong className="font-semibold text-[#111827]">Snorkel AI</strong> (1,000+ reviews; 70–80% acceptance on 150–200 tasks).
           </p>
+        </section>
+
+        {/* OPEN-SOURCE SYSTEMS */}
+        <section className="mt-2">
+          <h2 className="border-b border-[#CBD5E1] pb-0.5 text-[10px] font-bold tracking-wide text-[#1D4ED8] uppercase">
+            Open-Source Systems
+          </h2>
+
+          <div className="mt-1">
+            <h3 className="text-[10.8px] font-bold text-[#111827]">
+              Creator &amp; Maintainer, OmniCoreAgent (v0.8.0) — OmniRexflora Labs
+            </h3>
+            <p className="font-mono text-[9.2px] text-[#475569]">
+              Mar 2025 – Present | PyPI · Open Source ·{" "}
+              <a href="https://github.com/omnirexflora-labs/omnicoreagent" className="hover:underline">
+                github.com/omnirexflora-labs/omnicoreagent
+              </a>
+            </p>
+            <ul className="mt-0.5 list-none space-y-0.5 pl-0 text-[9.8px] leading-[1.32] text-[#334155]">
+              <li>
+                • Built crash recovery for agent tool calls with a per-tool Write-Ahead Log (PostgreSQL, SQLite, Redis, MongoDB). The runtime never re-runs an interrupted payment on its own; with an approval rule, the payment went out once in 20 of 20 forced SIGKILL crashes.
+              </li>
+              <li>
+                • Built token and cost budgets that are held before each model call (600 charges from two processes on one Postgres budget, each recorded once), plus allow/ask/deny policies and sandboxed execution (Monty, Docker, E2B, Modal).
+              </li>
+              <li>
+                • Shipped native ATIF v2.0 trajectory export on the official atif SDK, with crash-resume lineage, delayed outcome scoring, Redis Streams events, and an adapter for Harbor 0.31+. On a 10-task Terminal-Bench 2.0 subset it passed 9 of 10, the same as Harbor&apos;s Terminus-2 on the same model, at about 1.2¢ more per task.
+              </li>
+              <li>
+                • Tested it under failure with a live repository steward, a support desk load-tested at 100 concurrent users, and Harbor trials; published 69 findings, each with its cause and fix.
+              </li>
+            </ul>
+          </div>
         </section>
 
         {/* WORK EXPERIENCE */}
@@ -61,23 +94,23 @@ export default function ResumePage() {
           <div className="mt-1 space-y-1.5">
             <div>
               <h3 className="text-[10.8px] font-bold text-[#111827]">
-                Engineering Lead, Workstream (Open-Source Lead) — Flow Research
+                Engineering Lead, Workstream (Volunteer, Open Source) — Flow Research
               </h3>
               <p className="font-mono text-[9.2px] text-[#475569]">
-                Feb 2026 – Present | Remote (Global) |{" "}
+                Jun 2026 – Present | Remote (Global) |{" "}
                 <a href="https://github.com/Flow-Research/workstream" className="hover:underline">
                   github.com/Flow-Research/workstream
                 </a>
               </p>
               <ul className="mt-0.5 list-none space-y-0.5 pl-0 text-[9.8px] leading-[1.32] text-[#334155]">
                 <li>
-                  • Lead distributed backend and protocol architecture (FastAPI, SQLAlchemy 2.x async, Celery, PostgreSQL, S3/MinIO immutable artifact store) converting locked project rules and verified submissions into tamper-evident audit records.
+                  • Designed and lead an open-source platform that takes work by people and AI agents through locked project rules, checks, review, and a permanent contribution record (FastAPI, SQLAlchemy 2.x async, Celery, PostgreSQL, S3/MinIO). MVP; full end-to-end testing planned for January 2027.
                 </li>
                 <li>
-                  • Architected a two-stage containerized verification pipeline: pinned pre-commit intake gates reject malformed ZIP packages before commit, while async Celery workers run post-commit verifiers inside an isolated Rust Smol microVM sandbox driving human review leases or deterministic auto-acceptance.
+                  • Architected two-stage verification: pre-submission checks reject malformed ZIP packages before a submission exists, then Celery workers have project checks run in Smol microVMs, followed by human review or policy-configured automatic acceptance.
                 </li>
                 <li>
-                  • Shipped a 164-command cross-platform Go CLI/TUI and an authenticated Model Context Protocol (MCP) server partitioned across 17 domain-scoped modules (164 tools, 500 MiB single-use upload grants) unifying human and LLM agent workflows.
+                  • Direct coding agents for the implementation and own the design, review, and merges, including a 164-command Go CLI, a Rust checker service, and a Model Context Protocol (MCP) server with 164 tools in 17 modules.
                 </li>
               </ul>
             </div>
@@ -94,7 +127,7 @@ export default function ResumePage() {
                   • Completed 1,000+ technical benchmark reviews and maintained a 70–80% acceptance rate across 150–200 authored LLM evaluation tasks covering terminal-based software engineering (Terminal-Bench), ML research reproduction, STEM, and physical engineering (manufacturing &amp; structural).
                 </li>
                 <li>
-                  • Built pinned Docker environments, reference solutions, and deterministic executable verifiers (pytest, Bash) for Harbor-compatible reinforcement learning / post-training (RLVR) rollouts across Python, Rust, Go, C/C++, TypeScript, and Bash, eliminating grader flakiness and reward-hacking shortcuts across repeated runs.
+                  • Built pinned Docker environments, reference solutions, and deterministic executable verifiers (pytest, Bash) for Harbor-compatible reinforcement learning / post-training (RLVR) rollouts across Python, Rust, Go, C/C++, TypeScript, and Bash, with repeated runs to catch flaky graders and reward-hacking shortcuts.
                 </li>
               </ul>
             </div>
@@ -143,33 +176,6 @@ export default function ResumePage() {
           </div>
         </section>
 
-        {/* OPEN-SOURCE SYSTEMS */}
-        <section className="mt-2">
-          <h2 className="border-b border-[#CBD5E1] pb-0.5 text-[10px] font-bold tracking-wide text-[#1D4ED8] uppercase">
-            Open-Source Systems
-          </h2>
-
-          <div className="mt-1">
-            <h3 className="text-[10.8px] font-bold text-[#111827]">
-              Creator &amp; Maintainer, OmniCoreAgent (v0.8.0) — OmniRexflora Labs
-            </h3>
-            <p className="font-mono text-[9.2px] text-[#475569]">
-              Jan 2025 – Present | PyPI · Open Source ·{" "}
-              <a href="https://github.com/omnirexflora-labs/omnicoreagent" className="hover:underline">
-                github.com/omnirexflora-labs/omnicoreagent
-              </a>
-            </p>
-            <ul className="mt-0.5 list-none space-y-0.5 pl-0 text-[9.8px] leading-[1.32] text-[#334155]">
-              <li>
-                • Built durable execution and crash recovery for AI agent tool use / function calling: per-tool Write-Ahead Log (PostgreSQL, SQLite, Redis, MongoDB) achieving zero duplicate side effects under forced mid-action SIGKILL replay, atomic token/cost budgets (600 concurrent Postgres CAS charges, 0 double-charges), and 10/10 vs 2/10 Governed Ops (0 policy/secret violations, 2.9× lower spend).
-              </li>
-              <li>
-                • Shipped native ATIF v2.0 trajectory export on the official atif SDK with WAL continuation lineage, delayed record_outcome() scoring, Redis Streams telemetry/tracing, and Harbor 0.31+ &amp; Google Agent Command Center integration (9/10 vs 9/10 Terminus-2 parity); hardened via static subprocess/socket mediation guards in pytest CI, a live Hetzner steward (40+ chaos bugs fixed), and Monty/Docker/E2B/Modal sandboxes (20x lower cost: $0.0064 vs $0.1283 on 300 KB JSON).
-              </li>
-            </ul>
-          </div>
-        </section>
-
         {/* TECHNICAL SKILLS */}
         <section className="mt-2">
           <h2 className="border-b border-[#CBD5E1] pb-0.5 text-[10px] font-bold tracking-wide text-[#1D4ED8] uppercase">
@@ -178,7 +184,7 @@ export default function ResumePage() {
           <div className="mt-1 space-y-0.5 text-[9.6px] leading-[1.3] text-[#334155]">
             <p>
               <strong className="font-semibold text-[#111827]">Languages: </strong>
-              Python, Go, Rust, SQL, Bash (Production); TypeScript, C, C++ (Evaluation &amp; Auditing)
+              Python (3+ years in production); Go, Rust, TypeScript, SQL, Bash (partial use, with coding agents)
             </p>
             <p>
               <strong className="font-semibold text-[#111827]">AI Agents, Evals &amp; Post-Training: </strong>
@@ -209,10 +215,10 @@ export default function ResumePage() {
               <a href="https://doi.org/10.5281/zenodo.20487323" className="hover:underline">
                 doi.org/10.5281/zenodo.20487323
               </a>
-              ); What happens when you kill -9 a persistent AI agent mid-action (reposted by Harrison Chase, LangChain); open ATIF v2.0 PR to harbor-framework/atif (#49).
+              ), preprint; What Happens When You kill -9 a Persistent Agent Mid-Action (X post on persistent agents reposted by Harrison Chase, LangChain).
             </li>
             <li>
-              • Awards: 1st Place, Google Gemini Challenge at Agentic Commerce on Arc (Jan 2026, OmniAgentPay / OmniClaw); Idea Award, Deep Ideation CRISP (Dec 2025).
+              • Awards: 1st Place, Google track, Agentic Commerce on Arc hackathon (Jan 2026, OmniAgentPay, now OmniClaw); Idea Award, Deep Ideation CRISP (Dec 2025).
             </li>
           </ul>
         </section>

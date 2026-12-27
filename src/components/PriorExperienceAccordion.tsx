@@ -16,7 +16,7 @@ export function PriorExperienceAccordion({ items }: PriorExperienceAccordionProp
     <div className="mt-10">
       <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3">
         <h3 className="font-mono text-xs font-semibold tracking-wider text-ink-muted uppercase">
-          Prior Production Engineering (2023–2026)
+          Prior Backend Engineering (2023–2026)
         </h3>
         <span className="text-xs text-ink-muted">
           Remote across US &amp; Hong Kong engineering teams

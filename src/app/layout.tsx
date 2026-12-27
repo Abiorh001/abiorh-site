@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     template: "%s | Abiola Adeshina",
   },
   description:
-    "AI Agent Infrastructure & Evaluation Engineer. Creator of OmniCoreAgent (per-tool WAL, native ATIF v2.0, Harbor 0.31+), Workstream Lead at Flow Research, and Expert Contributor & Reviewer at Snorkel AI (1,000+ task reviews).",
+    "AI Agent Infrastructure & Evaluation Engineer. Creator of OmniCoreAgent (per-tool WAL, native ATIF v2.0, Harbor 0.31+), volunteer lead of Workstream at Flow Research, and contract evaluation contributor and reviewer at Snorkel AI (1,000+ task reviews).",
   keywords: [
     "Abiola Adeshina",
     "AI Agent Infrastructure",
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Abiola Adeshina — AI Agent Infrastructure & Evaluation Engineer",
     description:
-      "Crash-resilient agent runtimes, governed execution policies, ATIF v2.0 trajectories, and verifier-backed evaluations.",
+      "A crash-recoverable agent runtime, governed execution policies, ATIF v2.0 trajectories, and executable evaluations.",
     url: "https://abiorh.com",
     siteName: "Abiola Adeshina",
     locale: "en_US",
@@ -64,7 +64,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Abiola Adeshina — AI Agent Infrastructure & Evaluation Engineer",
     description:
-      "Creator of OmniCoreAgent (v0.8.0 · WAL · ATIF v2.0 · Harbor 0.31+), Workstream Lead at Flow Research, and Expert Contributor at Snorkel AI.",
+      "Creator of OmniCoreAgent (v0.8.0 · WAL · ATIF v2.0 · Harbor 0.31+), volunteer lead of Workstream at Flow Research, and contract evaluation contributor at Snorkel AI.",
     creator: "@abiorhmangana",
   },
   robots: {
