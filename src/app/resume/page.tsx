@@ -39,7 +39,7 @@ const JOBS = [
     where: "Remote (Redwood City, CA)",
     points: [
       "Completed 1,000+ technical benchmark reviews, with 70–80% acceptance on 150–200 LLM evaluation tasks of my own: terminal-based software engineering (using the public Terminal-Bench benchmark), ML research reproduction, STEM, and physical engineering.",
-      "Built pinned Docker environments, reference solutions, and executable verifiers (pytest, Bash) for post-training (RLVR) tasks in Python, Rust, Go, C, C++, TypeScript, and Bash, with repeated runs to catch flaky graders and reward hacking.",
+      "Built pinned Docker environments, reference solutions, and executable verifiers (pytest, Bash) for post-training (RLVR) tasks in C, C++, Python, Rust, Go, TypeScript, and Bash, with repeated runs to catch flaky graders and reward hacking.",
     ],
   },
   {
