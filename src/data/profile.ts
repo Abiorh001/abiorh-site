@@ -306,7 +306,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     domain: "Frontier LLM Evaluation & Post-Training (RLVR)",
     headline: "Authoring and hardening executable benchmarks for frontier coding and engineering agents.",
     summary:
-      "Design and audit multi-step, containerized evaluation tasks spanning terminal-based software engineering (including Terminal-Bench), long-horizon coding, ML research reproduction, STEM, and physical engineering (manufacturing and structural analysis) for post-training RLVR pipelines. Focused on solvability, pinned environments, grader robustness, and resistance to reward hacking.",
+      "Design and audit multi-step, containerized evaluation tasks spanning terminal-based software engineering (using the public Terminal-Bench benchmark), long-horizon coding, ML research reproduction, STEM, and physical engineering (manufacturing and structural analysis) for post-training RLVR pipelines. Focused on solvability, pinned environments, grader robustness, and resistance to reward hacking.",
     highlights: [
       {
         lead: "1,000+ technical benchmark reviews:",
@@ -321,7 +321,7 @@ export const EXPERIENCE: ExperienceItem[] = [
         text: "Conducted pairwise frontier-model evaluations tracing failure modes across repeated execution runs back to contract gaps, grader leaks, or tool-use collapse.",
       },
     ],
-    stack: ["Harbor", "Terminal-Bench", "Docker", "pytest", "RLVR Verifiers", "Trajectory Analysis"],
+    stack: ["Harbor", "Docker", "pytest", "RLVR Verifiers", "Trajectory Analysis"],
     featured: true,
     compactOutcome: "1,000+ technical benchmark reviews; 70–80% acceptance on 150–200 authored RLVR tasks.",
   },
@@ -331,23 +331,23 @@ export const EXPERIENCE: ExperienceItem[] = [
     engagement: "Contract",
     period: "Aug 2025 – Mar 2026",
     location: "Remote (Hong Kong)",
-    domain: "Multimodal AI & Production Backend",
-    headline: "Built multimodal vision/NLP recognition APIs and monitored production workers.",
+    domain: "Multimodal AI & Backend",
+    headline: "Built multimodal vision/NLP recognition APIs and background workers for a product in development.",
     summary:
       "Engineered food recognition, inventory extraction, and asynchronous recommendation REST APIs running on Django, FastAPI, Celery, Redis, PostgreSQL, Docker, Nginx, and Prometheus/Grafana observability.",
     highlights: [
       {
         lead: "Multimodal recognition pipelines:",
-        text: "Shipped production vision + NLP pipelines for food recognition and inventory extraction at 90% recognition accuracy.",
+        text: "Built vision + NLP pipelines for food recognition and inventory extraction.",
       },
       {
         lead: "Async recommendation workers:",
-        text: "Built Celery/Redis background pipelines that lifted user engagement by 20% with Prometheus/Grafana monitoring.",
+        text: "Built Celery/Redis background pipelines for recommendations, with Prometheus/Grafana monitoring.",
       },
     ],
     stack: ["FastAPI", "Django", "Celery", "Redis", "PostgreSQL", "Prometheus", "Grafana"],
     featured: false,
-    compactOutcome: "Multimodal vision/NLP REST APIs (90% accuracy) and Celery/Redis workers (+20% engagement).",
+    compactOutcome: "Multimodal vision/NLP REST APIs and Celery/Redis recommendation workers (pre-launch).",
   },
   {
     org: "GridFlow",
@@ -356,22 +356,22 @@ export const EXPERIENCE: ExperienceItem[] = [
     period: "Nov 2023 – Jun 2025",
     location: "Remote (Kowloon, Hong Kong)",
     domain: "Real-Time EV Charging Control Plane",
-    headline: "Built the real-time OCPP backend control plane for connected EV charging stations.",
+    headline: "Built the real-time OCPP backend control plane for an EV charging product, before launch.",
     summary:
-      "Owned backend microservices, persistent WebSocket protocol handling, transaction-heavy metering schemas, and containerized releases for an EV charging platform.",
+      "Owned backend microservices, persistent WebSocket protocol handling, transaction-heavy metering schemas, and containerized releases for an EV charging platform during its pre-launch development.",
     highlights: [
       {
         lead: "Real-time OCPP microservices:",
-        text: "Built FastAPI and Django REST services managing concurrent hardware WebSockets with RabbitMQ/Celery event-driven workers.",
+        text: "Built FastAPI and Django REST services handling charger WebSocket connections with RabbitMQ/Celery event-driven workers.",
       },
       {
-        lead: "Zero-downtime deployment migration:",
-        text: "Migrated Docker Compose deployments to Docker Swarm with GitHub Actions CI/CD, enabling rolling updates and 40% faster releases.",
+        lead: "Deployment migration:",
+        text: "Migrated Docker Compose deployments to Docker Swarm with GitHub Actions CI/CD, which gave the team rolling updates and 40% faster releases before launch.",
       },
     ],
     stack: ["Python", "FastAPI", "Django REST", "OCPP", "WebSockets", "RabbitMQ", "Docker Swarm"],
     featured: false,
-    compactOutcome: "Real-time OCPP WebSocket control plane; Docker Swarm + CI/CD migration (40% faster releases).",
+    compactOutcome: "Pre-launch OCPP WebSocket control plane; Docker Swarm + CI/CD migration (40% faster releases).",
   },
   {
     org: "Contraview",
@@ -486,7 +486,7 @@ export const WRITING_AND_RESEARCH: WritingItem[] = [
     title: "OmniAgentPay → OmniClaw (Policy-Controlled Agent Payments)",
     summary:
       "OmniAgentPay took 1st place in the Google track of the Agentic Commerce on Arc hackathon. It later became OmniClaw Core (buyer-side payment intents, policy checks, idempotency) and a hosted x402 settlement service for sellers, now in private alpha.",
-    meta: "Agentic Commerce on Arc · Also Idea Award, CRISP Challenge (Dec 2025)",
+    meta: "Agentic Commerce on Arc hackathon",
     primaryHref: "https://github.com/omnuron/omniclaw",
     primaryLabel: "OmniClaw Core",
     secondaryLinks: [
@@ -508,8 +508,12 @@ export const STACK_GROUPS = [
     items: "Python (3+ years)",
   },
   {
+    category: "Used regularly",
+    items: "Bash",
+  },
+  {
     category: "Also used, with coding agents",
-    items: "Go, Rust, TypeScript, SQL, Bash",
+    items: "Go, Rust, TypeScript, SQL",
   },
   {
     category: "Evaluation & Auditing",

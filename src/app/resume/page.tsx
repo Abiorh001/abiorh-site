@@ -124,7 +124,7 @@ export default function ResumePage() {
               </p>
               <ul className="mt-0.5 list-none space-y-0.5 pl-0 text-[9.8px] leading-[1.32] text-[#334155]">
                 <li>
-                  • Completed 1,000+ technical benchmark reviews and maintained a 70–80% acceptance rate across 150–200 authored LLM evaluation tasks covering terminal-based software engineering (Terminal-Bench), ML research reproduction, STEM, and physical engineering (manufacturing &amp; structural).
+                  • Completed 1,000+ technical benchmark reviews and maintained a 70–80% acceptance rate across 150–200 authored LLM evaluation tasks covering terminal-based software engineering (using the public Terminal-Bench benchmark), ML research reproduction, STEM, and physical engineering (manufacturing &amp; structural).
                 </li>
                 <li>
                   • Built pinned Docker environments, reference solutions, and deterministic executable verifiers (pytest, Bash) for Harbor-compatible reinforcement learning / post-training (RLVR) rollouts across Python, Rust, Go, C/C++, TypeScript, and Bash, with repeated runs to catch flaky graders and reward-hacking shortcuts.
@@ -141,7 +141,7 @@ export default function ResumePage() {
               </p>
               <ul className="mt-0.5 list-none space-y-0.5 pl-0 text-[9.8px] leading-[1.32] text-[#334155]">
                 <li>
-                  • Engineered production multimodal vision/NLP recognition and inventory REST APIs (90% accuracy) and async recommendation workers (+20% engagement) on FastAPI, Django, Celery, Redis, PostgreSQL, Docker, Nginx, and Prometheus/Grafana observability.
+                  • Built multimodal vision/NLP recognition and inventory REST APIs and async recommendation workers for a pre-launch product, on FastAPI, Django, Celery, Redis, PostgreSQL, Docker, Nginx, and Prometheus/Grafana observability.
                 </li>
               </ul>
             </div>
@@ -155,7 +155,7 @@ export default function ResumePage() {
               </p>
               <ul className="mt-0.5 list-none space-y-0.5 pl-0 text-[9.8px] leading-[1.32] text-[#334155]">
                 <li>
-                  • Architected real-time microservices and WebSockets control plane for OCPP EV charging stations (FastAPI, Django REST, RabbitMQ/Celery, PostgreSQL); migrated Docker Compose to Docker Swarm with GitHub Actions CI/CD for zero-downtime rolling deployments and 40% faster releases.
+                  • Architected the real-time microservices and WebSocket control plane of a pre-launch OCPP EV charging product (FastAPI, Django REST, RabbitMQ/Celery, PostgreSQL); migrated Docker Compose to Docker Swarm with GitHub Actions CI/CD, giving rolling updates and 40% faster releases during development.
                 </li>
               </ul>
             </div>
@@ -184,7 +184,7 @@ export default function ResumePage() {
           <div className="mt-1 space-y-0.5 text-[9.6px] leading-[1.3] text-[#334155]">
             <p>
               <strong className="font-semibold text-[#111827]">Languages: </strong>
-              Python (3+ years in production); Go, Rust, TypeScript, SQL, Bash (partial use, with coding agents)
+              Python (3+ years in production); Bash (used regularly); Go, Rust, TypeScript, SQL (partial use, with coding agents)
             </p>
             <p>
               <strong className="font-semibold text-[#111827]">AI Agents, Evals &amp; Post-Training: </strong>
@@ -200,7 +200,7 @@ export default function ResumePage() {
         {/* TALKS, PUBLICATIONS & AWARDS */}
         <section className="mt-2">
           <h2 className="border-b border-[#CBD5E1] pb-0.5 text-[10px] font-bold tracking-wide text-[#1D4ED8] uppercase">
-            Talks, Publications &amp; Awards
+            Talks, Publications &amp; Award
           </h2>
           <ul className="mt-1 list-none space-y-0.5 pl-0 text-[9.7px] leading-[1.32] text-[#334155]">
             <li>
@@ -218,7 +218,7 @@ export default function ResumePage() {
               ), preprint; What Happens When You kill -9 a Persistent Agent Mid-Action (X post on persistent agents reposted by Harrison Chase, LangChain).
             </li>
             <li>
-              • Awards: 1st Place, Google track, Agentic Commerce on Arc hackathon (Jan 2026, OmniAgentPay, now OmniClaw); Idea Award, Deep Ideation CRISP (Dec 2025).
+              • Award: 1st Place, Google track, Agentic Commerce on Arc hackathon (Jan 2026, OmniAgentPay, now OmniClaw).
             </li>
           </ul>
         </section>
