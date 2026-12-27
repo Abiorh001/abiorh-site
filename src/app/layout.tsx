@@ -1,105 +1,69 @@
 import type { Metadata, Viewport } from "next";
 import {
-  Bricolage_Grotesque,
-  Instrument_Sans,
-  JetBrains_Mono,
+  Fragment_Mono,
+  Special_Gothic,
+  Special_Gothic_Condensed_One,
 } from "next/font/google";
-import { ThemeProvider } from "@/components/ThemeProvider";
 import "./globals.css";
 
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
+const poster = Special_Gothic_Condensed_One({
+  variable: "--font-poster",
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  weight: "400",
   display: "swap",
 });
 
-const instrumentSans = Instrument_Sans({
-  variable: "--font-instrument-sans",
+const text = Special_Gothic({
+  variable: "--font-text",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: "variable",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
+const code = Fragment_Mono({
+  variable: "--font-code",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: "400",
   display: "swap",
+  preload: false,
 });
 
-const THEME_INIT_SCRIPT = `(function(){try{var k="abiorh-theme";var t=localStorage.getItem(k);if(t!=="light"&&t!=="dark"){t="dark";}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="dark";}})();`;
+const title = "Abiola Adeshina, AI agent infrastructure engineer";
+const description =
+  "I crash AI agents in the middle of a payment, then fix what breaks. I make OmniCoreAgent, lead Workstream at Flow Research as a volunteer, and review AI evaluation tasks for Snorkel AI on contract.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://abiorh.com"),
-  title: {
-    default: "Abiola Adeshina — AI Agent Infrastructure & Evaluation Engineer",
-    template: "%s | Abiola Adeshina",
-  },
-  description:
-    "AI Agent Infrastructure & Evaluation Engineer. Creator of OmniCoreAgent (per-tool WAL, native ATIF v2.0, Harbor 0.31+), volunteer lead of Workstream at Flow Research, and contract evaluation contributor and reviewer at Snorkel AI (1,000+ task reviews).",
-  keywords: [
-    "Abiola Adeshina",
-    "AI Agent Infrastructure",
-    "OmniCoreAgent",
-    "ATIF v2.0",
-    "Harbor",
-    "Terminal-Bench",
-    "Snorkel AI",
-    "Agent Evaluation",
-    "Write-Ahead Log",
-    "Workstream",
-  ],
+  title: { default: title, template: "%s, Abiola Adeshina" },
+  description,
   authors: [{ name: "Abiola Adeshina", url: "https://abiorh.com" }],
   openGraph: {
-    title: "Abiola Adeshina — AI Agent Infrastructure & Evaluation Engineer",
-    description:
-      "A crash-recoverable agent runtime, governed execution policies, ATIF v2.0 trajectories, and executable evaluations.",
+    title,
+    description,
     url: "https://abiorh.com",
     siteName: "Abiola Adeshina",
     locale: "en_US",
     type: "website",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Abiola Adeshina — AI Agent Infrastructure & Evaluation Engineer",
-    description:
-      "Creator of OmniCoreAgent (v0.8.0 · WAL · ATIF v2.0 · Harbor 0.31+), volunteer lead of Workstream at Flow Research, and contract evaluation contributor at Snorkel AI.",
-    creator: "@abiorhmangana",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  twitter: { card: "summary_large_image", title, description, creator: "@abiorhmangana" },
+  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#080B10" },
-    { media: "(prefers-color-scheme: light)", color: "#F5F4EF" },
-  ],
+  themeColor: "#454545",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
-      data-theme="dark"
-      suppressHydrationWarning
-      className={`${bricolage.variable} ${instrumentSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${poster.variable} ${text.variable} ${code.variable}`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
-      </head>
-      <body className="min-h-full bg-ground text-ink font-sans">
-        <ThemeProvider>{children}</ThemeProvider>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
