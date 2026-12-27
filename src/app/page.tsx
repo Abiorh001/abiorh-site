@@ -1,514 +1,315 @@
 import Image from "next/image";
 import Link from "next/link";
+import portrait from "../../public/images/abiola-portrait.jpg";
+import { CopyButton } from "@/components/CopyButton";
+import { CrashTest } from "@/components/CrashTest";
+import { TalkVideo } from "@/components/TalkVideo";
+import { WorkFlow } from "@/components/WorkFlow";
 import {
-  ArrowDownRight,
-  ArrowUpRight,
-  Download,
-  FileText,
-  Mail,
-} from "lucide-react";
-import { SiteHeader } from "@/components/SiteHeader";
-import { CommandPalette } from "@/components/CommandPalette";
-import { WalCrashSimulator } from "@/components/WalCrashSimulator";
-import { SystemsInspector } from "@/components/SystemsInspector";
-import { PriorExperienceAccordion } from "@/components/PriorExperienceAccordion";
-import { CopyCommandButton } from "@/components/CopyCommandButton";
-import {
-  EVALUATION_PRINCIPLES,
-  EXPERIENCE,
+  JOBS,
+  OMNICOREAGENT,
   PROFILE,
-  STACK_GROUPS,
-  WRITING_AND_RESEARCH,
+  QUESTIONS,
+  TOOLS,
+  WORKSTREAM,
+  WRITING,
 } from "@/data/profile";
 
 export default function HomePage() {
-  const featuredExperience = EXPERIENCE.filter((item) => item.featured);
-  const priorExperience = EXPERIENCE.filter((item) => !item.featured);
-
   return (
-    <div id="top" className="min-h-screen bg-ground text-ink">
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
-      >
-        Skip to main content
+    <>
+      <a href="#main" className="skip">
+        Skip to the content
       </a>
 
-      <SiteHeader />
-      <CommandPalette />
+      <div className="hero">
+        <header className="top">
+          <Link href="/" className="name">
+            Abiola Adeshina
+          </Link>
+          <nav aria-label="Main">
+            <a href="#projects">Projects</a>
+            <a href="#writing">Writing</a>
+            <a href="#experience">Experience</a>
+            <Link href="/resume">Resume</Link>
+          </nav>
+        </header>
 
-      <div className="hero-atmosphere">
-        <main id="main-content" className="mx-auto max-w-6xl px-5 sm:px-8">
-          {/* Hero — Confident Builder Framing + Live Interactive WAL Simulator */}
-          <section className="py-10 sm:py-16 lg:py-22">
-            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
-              <div className="lg:col-span-6">
-                <a
-                  href="https://pypi.org/project/omnicoreagent/0.8.0/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-rule-strong bg-surface px-3 py-1 text-xs font-medium text-ink-secondary transition-colors hover:border-accent hover:text-ink"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="h-1.5 w-1.5 rounded-full bg-verified"
-                  />
-                  <span className="font-mono text-verified" translate="no">
-                    v0.8.0
-                  </span>
-                  <span>OmniCoreAgent · ATIF v2.0 &amp; Harbor 0.31+</span>
-                  <ArrowUpRight className="h-3 w-3 text-ink-muted" strokeWidth={1.75} aria-hidden="true" />
-                </a>
-
-                <h1 className="mt-5 text-4xl font-bold tracking-tight text-ink sm:text-5xl lg:text-[3.55rem] lg:leading-[1.04]">
-                  {PROFILE.heroHeadline}
-                </h1>
-
-                <p className="mt-4 max-w-[54ch] text-base leading-relaxed text-ink-secondary sm:text-lg">
-                  {PROFILE.heroSubheadline}
-                </p>
-
-                <p className="mt-3 font-mono text-xs text-ink-muted">
-                  AI Agent Infrastructure &amp; Evaluation · EMEA / Global Remote (UTC+1)
-                </p>
-
-                <div className="mt-6 flex flex-wrap items-center gap-2.5">
-                  <a
-                    href="#systems"
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-accent-hover active:scale-[0.98] sm:px-5"
-                  >
-                    <span>Inspect Stack</span>
-                    <ArrowDownRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-                  </a>
-                  <Link
-                    href="/resume"
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-rule-strong bg-surface px-3.5 py-2.5 text-sm font-medium text-ink transition-[color,border-color,transform] duration-150 hover:border-accent hover:text-accent-ink active:scale-[0.98] sm:px-4"
-                  >
-                    <FileText className="h-4 w-4 text-ink-secondary" strokeWidth={1.75} aria-hidden="true" />
-                    <span>Resume</span>
-                  </Link>
-                  <a
-                    href={PROFILE.social.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 rounded-xl border border-rule bg-surface px-3.5 py-2.5 text-sm font-medium text-ink-secondary transition-colors hover:border-rule-strong hover:text-ink sm:px-4"
-                  >
-                    <span>GitHub</span>
-                    <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-                  </a>
-                </div>
-
-                {/* High-Signal Engineering Proof Strip (Valid HTML5 <dl>) */}
-                <dl className="mt-7 grid grid-cols-3 gap-3 border-t border-rule pt-5 sm:gap-4 sm:pt-6">
-                  <div>
-                    <dt className="font-mono text-[11px] text-ink-muted sm:text-xs">OmniCoreAgent</dt>
-                    <dd className="mt-1 font-display text-base font-bold text-ink tabular-nums sm:text-lg">
-                      69 findings
-                    </dd>
-                    <dd className="mt-0.5 text-[11px] text-ink-secondary tabular-nums sm:text-xs">
-                      Public proving log
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="font-mono text-[11px] text-ink-muted sm:text-xs">Snorkel AI</dt>
-                    <dd className="mt-1 font-display text-base font-bold text-ink tabular-nums sm:text-lg">
-                      1,000+ reviews
-                    </dd>
-                    <dd className="mt-0.5 text-[11px] text-ink-secondary tabular-nums sm:text-xs">
-                      70–80% · RLVR
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="font-mono text-[11px] text-ink-muted sm:text-xs">Flow Research</dt>
-                    <dd className="mt-1 font-display text-base font-bold text-ink sm:text-lg">
-                      Workstream
-                    </dd>
-                    <dd className="mt-0.5 text-[11px] text-ink-secondary sm:text-xs">
-                      Open-source MVP
-                    </dd>
-                  </div>
-                </dl>
-              </div>
-
-              {/* Interactive Crash-Recovery Simulator */}
-              <div className="lg:col-span-6">
-                <WalCrashSimulator />
-              </div>
-            </div>
-          </section>
-
-          {/* Systems & Proof Inspector */}
-          <section id="systems" className="border-t border-rule py-14 sm:py-20">
-            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <div>
-                <h2 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-                  Open-source systems
-                </h2>
-                <p className="mt-2.5 max-w-[64ch] text-base leading-relaxed text-ink-secondary">
-                  Two active open-source projects: a durable agent runtime and a platform for governed work. Every metric links to its source in the repository.
-                </p>
-              </div>
-              <a
-                href={PROFILE.social.orgGithub}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-accent-ink transition-colors hover:underline underline-offset-4"
-              >
-                <span>OmniRexflora Labs</span>
-                <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+        <div className="hero-body">
+          <div className="hero-words">
+            {/* The headline gets killed halfway, then picks up where it stopped. */}
+            <h1>
+              I crash AI agents in the middle of a{" "}
+              <span className="after-crash">payment, then fix what breaks.</span>
+            </h1>
+            <p className="lead">
+              I’m Abiola, an AI agent infrastructure engineer in Nigeria. I make{" "}
+              <a href="#projects">OmniCoreAgent</a>, an open-source runtime that
+              picks up an agent’s work after a crash. I also lead{" "}
+              <a href="#workstream">Workstream</a> as a volunteer, and I test the
+              tests that AI models are trained on.
+            </p>
+            <p className="row">
+              <a className="button" href="#contact">
+                Get in touch
               </a>
-            </div>
-
-            <div className="mt-7">
-              <SystemsInspector />
-            </div>
-          </section>
-
-          {/* Selected Experience — Tiered Focus (Core AI Infra/Evals Expanded + Prior Accordion) */}
-          <section id="experience" className="border-t border-rule py-14 sm:py-20">
-            <div className="max-w-[64ch]">
-              <h2 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-                Selected experience
-              </h2>
-              <p className="mt-2.5 text-base leading-relaxed text-ink-secondary">
-                Current work on agent infrastructure and frontier LLM evaluation, built on 3+ years of professional Python.
-              </p>
-            </div>
-
-            <div className="mt-8 divide-y divide-rule border-t border-b border-rule">
-              {featuredExperience.map((item) => (
-                <article
-                  key={item.org}
-                  className="grid grid-cols-1 gap-6 py-8 lg:grid-cols-12 lg:gap-10"
-                >
-                  <div className="lg:col-span-4">
-                    <p className="font-mono text-xs font-medium text-ink-muted tabular-nums">
-                      {item.period}
-                    </p>
-                    <h3 className="mt-1.5 text-2xl font-bold text-ink">{item.org}</h3>
-                    <p className="mt-0.5 text-sm font-semibold text-accent-ink">{item.role}</p>
-                    <p className="mt-1 font-mono text-[11px] text-ink-muted">
-                      {item.engagement} · {item.location}
-                    </p>
-                    {item.href && item.hrefLabel && (
-                      <a
-                        href={item.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-3.5 inline-flex items-center gap-1 text-sm font-medium text-ink transition-colors hover:text-accent-ink"
-                      >
-                        <span>{item.hrefLabel}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
-                      </a>
-                    )}
-                  </div>
-
-                  <div className="lg:col-span-8">
-                    <p className="font-display text-xl font-semibold leading-snug text-ink">
-                      {item.headline}
-                    </p>
-                    <p className="mt-2.5 max-w-[68ch] text-[15px] leading-relaxed text-ink-secondary">
-                      {item.summary}
-                    </p>
-
-                    <ul className="mt-4 space-y-2.5">
-                      {item.highlights.map((bullet) => (
-                        <li
-                          key={bullet.lead}
-                          className="flex items-start gap-3 text-sm leading-relaxed text-ink-secondary"
-                        >
-                          <span
-                            aria-hidden="true"
-                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
-                          />
-                          <span>
-                            <strong className="font-semibold text-ink">{bullet.lead} </strong>
-                            {bullet.text}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    <p className="mt-4 font-mono text-xs text-ink-muted" translate="no">
-                      {item.stack.join(" · ")}
-                    </p>
-                  </div>
-                </article>
-              ))}
-            </div>
-
-            <PriorExperienceAccordion items={priorExperience} />
-          </section>
-
-          {/* Evaluation Principles — Editorial Failure-Mode Ledger */}
-          <section id="evaluation" className="border-t border-rule py-14 sm:py-20">
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
-              <div className="lg:col-span-7">
-                <h2 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-                  Evaluation standards
-                </h2>
-                <p className="mt-2.5 max-w-[64ch] text-base leading-relaxed text-ink-secondary">
-                  Long-horizon agents fail in ways a single final answer cannot expose. After 1,000+ benchmark reviews and my own crash audits, these are the four questions I use to decide whether a reward signal can be trusted.
-                </p>
-              </div>
-              <div className="lg:col-span-5 lg:text-right">
-                <p className="font-mono text-xs text-ink-muted">
-                  A trace is evidence, not an experiment.
-                </p>
-              </div>
-            </div>
-
-            <ol className="mt-9 divide-y divide-rule border-t border-b border-rule">
-              {EVALUATION_PRINCIPLES.map((principle) => (
-                <li
-                  key={principle.title}
-                  className="grid grid-cols-1 gap-4 py-6 lg:grid-cols-12 lg:items-baseline lg:gap-8"
-                >
-                  <div className="flex items-baseline gap-3 lg:col-span-4">
-                    <span className="font-mono text-xs font-medium text-accent-ink tabular-nums">
-                      {principle.index}
-                    </span>
-                    <h3 className="text-lg font-bold text-ink">{principle.title}</h3>
-                  </div>
-
-                  <div className="lg:col-span-5">
-                    <p className="font-display text-base font-semibold leading-snug text-ink">
-                      {principle.question}
-                    </p>
-                    <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
-                      {principle.detail}
-                    </p>
-                  </div>
-
-                  <div className="lg:col-span-3 lg:text-right">
-                    <span className="block font-mono text-[10.5px] tracking-wider text-ink-muted uppercase">
-                      Caught in practice
-                    </span>
-                    <span className="mt-1 block font-mono text-xs text-warn">
-                      {principle.caughtInPractice}
-                    </span>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </section>
-
-          {/* Talks, Writing & Research — Reverse-Chronological, Row-Clickable */}
-          <section id="writing" className="border-t border-rule py-14 sm:py-20">
-            <div className="max-w-[64ch]">
-              <h2 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-                Talks, writing, and research
-              </h2>
-              <p className="mt-2.5 text-base leading-relaxed text-ink-secondary">
-                A conference talk, a crash audit, a preprint, and a hackathon win.
-              </p>
-            </div>
-
-            <div className="mt-8 divide-y divide-rule border-t border-b border-rule">
-              {WRITING_AND_RESEARCH.map((item) => (
-                <article
-                  key={item.title}
-                  className="grid grid-cols-1 gap-3 py-6 lg:grid-cols-12 lg:items-start lg:gap-8"
-                >
-                  <div className="flex flex-wrap items-center gap-2 lg:col-span-3 lg:flex-col lg:items-start lg:gap-1.5">
-                    <span className="font-mono text-xs text-ink-muted tabular-nums">
-                      {item.date} · {item.kind}
-                    </span>
-                    {item.badge && (
-                      <span className="inline-flex rounded-md bg-verified-soft px-2 py-0.5 font-mono text-[11px] font-medium text-verified">
-                        {item.badge}
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="lg:col-span-9">
-                    <a
-                      href={item.primaryHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group inline-flex items-baseline gap-2 font-display text-lg font-bold text-ink transition-colors hover:text-accent-ink"
-                    >
-                      <span>{item.title}</span>
-                      <ArrowUpRight
-                        className="h-4 w-4 shrink-0 translate-y-0.5 text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-ink"
-                        strokeWidth={1.75}
-                        aria-hidden="true"
-                      />
-                    </a>
-                    <p className="mt-2 max-w-[70ch] text-sm leading-relaxed text-ink-secondary">
-                      {item.summary}
-                    </p>
-                    <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-ink-muted">
-                      <span>{item.meta}</span>
-                      {item.secondaryLinks?.map((link) => (
-                        <a
-                          key={link.href}
-                          href={link.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-0.5 text-accent-ink hover:underline underline-offset-4"
-                        >
-                          <span>{link.label}</span>
-                          <ArrowUpRight className="h-3 w-3" strokeWidth={1.75} aria-hidden="true" />
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
-
-          {/* About & Portrait */}
-          <section id="about" className="border-t border-rule py-14 sm:py-20">
-            <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
-              <div className="lg:col-span-4">
-                <figure>
-                  <div className="overflow-hidden rounded-2xl ring-1 ring-inset ring-rule-strong">
-                    <Image
-                      src="/images/abiola-portrait.jpg"
-                      alt="Portrait of Abiola Adeshina"
-                      width={800}
-                      height={1000}
-                      loading="lazy"
-                      className="aspect-[4/5] w-full object-cover object-top"
-                    />
-                  </div>
-                  <figcaption className="mt-3 flex items-center justify-between font-mono text-xs text-ink-muted">
-                    <span>{PROFILE.fullName}</span>
-                    <span className="whitespace-nowrap">Nigeria · UTC+1</span>
-                  </figcaption>
-                </figure>
-              </div>
-
-              <div className="lg:col-span-8">
-                <h2 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-                  About my engineering work
-                </h2>
-
-                <div className="mt-5 max-w-[66ch] space-y-4 text-base leading-relaxed text-ink-secondary">
-                  <p>
-                    I build the infrastructure around AI agents: execution loops that recover from a crash, write-ahead logs, isolated checkers, policy boundaries, and executable evaluations. My foundation is 3+ years of professional Python on backend teams in the US and Hong Kong. For Go and Rust, I direct coding agents and own the design and the review.
-                  </p>
-                  <p>
-                    At Snorkel AI, I author and audit containerized benchmarks across terminal-based software engineering, ML research reproduction, STEM, and physical engineering. Completing more than 1,000 technical task reviews taught me how quickly weak verifiers and messy environments corrupt post-training RL signals.
-                  </p>
-                  <p>
-                    That discipline shapes OmniCoreAgent and Workstream. I design both around crash recovery, explicit authority, and evidence that someone else can inspect.
-                  </p>
-                </div>
-
-                {/* Curated Technical Skills Table */}
-                <div className="mt-8 border-t border-b border-rule">
-                  <dl className="divide-y divide-rule">
-                    {STACK_GROUPS.map((group) => (
-                      <div
-                        key={group.category}
-                        className="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-12 sm:items-baseline sm:gap-4"
-                      >
-                        <dt className="text-xs font-semibold text-ink sm:col-span-4">
-                          {group.category}
-                        </dt>
-                        <dd
-                          translate="no"
-                          className="font-mono text-xs leading-relaxed text-ink-secondary sm:col-span-8"
-                        >
-                          {group.items}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* Contact & Availability */}
-          <section className="border-t border-rule py-14 sm:py-18">
-            <div className="rounded-2xl border border-rule-strong bg-surface p-7 sm:p-10">
-              <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-                <div className="max-w-[60ch]">
-                  <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-                    Building agent runtimes, eval harnesses, or RL rollout infrastructure?
-                  </h2>
-                  <p className="mt-3 text-base leading-relaxed text-ink-secondary">
-                    {PROFILE.availability}
-                  </p>
-                  <div className="mt-5 flex flex-wrap items-center gap-2.5">
-                    <code
-                      translate="no"
-                      className="rounded-lg border border-rule bg-code-bg px-3 py-1.5 font-mono text-xs text-ink"
-                    >
-                      {PROFILE.email}
-                    </code>
-                    <CopyCommandButton
-                      value={PROFILE.email}
-                      label="Copy email address"
-                    />
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-3">
-                  <a
-                    href={`mailto:${PROFILE.email}`}
-                    className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-accent-hover active:scale-[0.98]"
-                  >
-                    <Mail className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-                    <span>Start a Conversation</span>
-                  </a>
-                  <a
-                    href={PROFILE.resumePdfPath}
-                    download="Abiola-Adeshina-Resume.pdf"
-                    className="inline-flex items-center gap-2 rounded-xl border border-rule-strong bg-surface-elevated px-4 py-2.5 text-sm font-medium text-ink transition-[color,border-color,transform] duration-150 hover:border-accent hover:text-accent-ink active:scale-[0.98]"
-                  >
-                    <Download className="h-4 w-4 text-ink-secondary" strokeWidth={1.75} aria-hidden="true" />
-                    <span>Resume PDF</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </section>
-        </main>
+              <a className="plain" href={PROFILE.github}>
+                GitHub
+              </a>
+              <a className="plain" href={PROFILE.linkedin}>
+                LinkedIn
+              </a>
+            </p>
+          </div>
+          <Image
+            className="portrait"
+            src={portrait}
+            alt="Abiola Adeshina in a dark jacket and a pink shirt"
+            sizes="(min-width: 900px) 46vw, 100vw"
+            preload
+          />
+        </div>
       </div>
 
-      <footer className="border-t border-rule bg-surface">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-5 py-8 text-sm text-ink-muted sm:flex-row sm:items-center sm:px-8">
-          <div className="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:gap-3">
-            <span className="font-display font-semibold text-ink">{PROFILE.name}</span>
-            <span className="hidden sm:inline" aria-hidden="true">/</span>
-            <span>AI Agent Infrastructure &amp; Evaluation</span>
+      <main id="main">
+        <section className="band pink" aria-labelledby="crash-title">
+          <div className="intro">
+            <h2 id="crash-title">Go on, kill it</h2>
+            <p>
+              This agent has three things to do: read an invoice, charge a card
+              $420, and save the receipt. Kill it halfway and a second process has
+              to finish the job without paying twice.
+            </p>
           </div>
-          <div className="flex flex-wrap items-center gap-5">
-            <a
-              href={PROFILE.social.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-colors hover:text-ink"
-            >
-              GitHub
-            </a>
-            <a
-              href={PROFILE.social.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-colors hover:text-ink"
-            >
-              LinkedIn
-            </a>
-            <a
-              href={PROFILE.social.x}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-colors hover:text-ink"
-            >
-              X
-            </a>
-            <Link href="/resume" className="transition-colors hover:text-ink">
-              Resume
-            </Link>
+          <CrashTest />
+          <div className="proof">
+            <p>
+              That’s a drawing. The real test kills a real process right after a
+              payment, and its model is scripted to ask to pay again. I ran it 30
+              times per case on my own machine.{" "}
+              <a href={OMNICOREAGENT.crashTest}>Run the test yourself</a>, no API key
+              needed.
+            </p>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Payments per run, 30 of 30 runs</th>
+                  <th scope="col">0.8.0</th>
+                  <th scope="col">0.8.2</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">No approval rule</th>
+                  <td className="wrong">2</td>
+                  <td>1, then it waits for a person</td>
+                </tr>
+                <tr>
+                  <th scope="row">With an approval rule</th>
+                  <td>1</td>
+                  <td>1</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-        </div>
+        </section>
+
+        <section id="projects" className="band white" aria-labelledby="oca-title">
+          <div className="intro">
+            <h2 id="oca-title">OmniCoreAgent</h2>
+            <p>
+              An open-source Python runtime for agents that work for a long time. I
+              started it in March 2025 and maintain it at OmniRexflora Labs.
+            </p>
+          </div>
+          <div className="halves">
+            <div>
+              <h3>What it does</h3>
+              <ul className="does">
+                {OMNICOREAGENT.does.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+              <div className="install">
+                <code>{OMNICOREAGENT.install}</code>
+                <CopyButton value={OMNICOREAGENT.install} label="Copy" />
+              </div>
+              <p className="row">
+                <a className="plain" href={OMNICOREAGENT.repo}>
+                  Code on GitHub
+                </a>
+                <a className="plain" href={OMNICOREAGENT.pypi}>
+                  Version {OMNICOREAGENT.version} on PyPI
+                </a>
+              </p>
+            </div>
+            <div>
+              <h3>What broke when I pushed it</h3>
+              <dl className="broke">
+                {OMNICOREAGENT.findings.map((f) => (
+                  <div key={f.broke}>
+                    <dt>{f.broke}</dt>
+                    <dd>{f.fix}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p>
+                These four come from{" "}
+                <a href={OMNICOREAGENT.provingLog}>a public log of 69 findings</a>,
+                most of them with the fix.
+              </p>
+              <p>
+                On a 10-task part of{" "}
+                <a href={OMNICOREAGENT.terminalBench}>Terminal-Bench 2.0</a> it
+                passed 9, the same as Harbor’s Terminus-2 on the same model. That’s
+                one run per task, and mine cost about 1.3¢ more per task.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="workstream" className="band black" aria-labelledby="ws-title">
+          <div className="halves">
+            <div>
+              <h2 id="ws-title">Workstream</h2>
+              <p>
+                When people and AI agents work on the same project, someone has to
+                check the work and remember who did what. Workstream does that. I
+                designed it and lead it as a volunteer at Flow Research. I own the
+                architecture, the reviews and the merges, and direct coding agents
+                for the code, including the Go and Rust parts.
+              </p>
+              <p>
+                It has a Go command line tool with 164 commands, for Linux, macOS and
+                Windows, and an MCP server with 164 tools, so people and agents get
+                the same controls. It’s an MVP. Full end-to-end testing is planned
+                for January 2027.
+              </p>
+              <p className="row">
+                <a className="plain" href={WORKSTREAM.repo}>
+                  Code on GitHub
+                </a>
+                <a className="plain" href={WORKSTREAM.cli}>
+                  Command reference
+                </a>
+              </p>
+            </div>
+            <div>
+              <TalkVideo />
+              <p className="caption">
+                I walked through the whole design at SysConf 2026, in October.{" "}
+                <a href={WORKSTREAM.talk}>Watch it on YouTube</a>
+              </p>
+            </div>
+          </div>
+          <WorkFlow />
+        </section>
+
+        <section className="band pink" aria-labelledby="eval-title">
+          <div className="intro">
+            <h2 id="eval-title">Testing the tests</h2>
+            <p>
+              For Snorkel AI I write and review the tasks that coding and engineering
+              agents are tested and trained on: terminal work, machine learning
+              research, science and physical engineering. I’ve reviewed more than
+              1,000 of them. Of the 150 to 200 I wrote, 70 to 80% were accepted. I
+              ask every task four questions.
+            </p>
+          </div>
+          <dl className="questions">
+            {QUESTIONS.map((q) => (
+              <div key={q.ask}>
+                <dt>{q.ask}</dt>
+                <dd>{q.why}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section id="writing" className="band white" aria-labelledby="writing-title">
+          <h2 id="writing-title">Writing and a win</h2>
+          <ul className="rows">
+            {WRITING.map((w) => (
+              <li key={w.title}>
+                <p className="when">
+                  {w.kind}, {w.date}
+                </p>
+                <div>
+                  <h3>
+                    <a href={w.href}>{w.title}</a>
+                  </h3>
+                  <p>{w.text}</p>
+                  {w.more.length > 0 && (
+                    <p className="row">
+                      {w.more.map((m) => (
+                        <a key={m.href} className="plain" href={m.href}>
+                          {m.label}
+                        </a>
+                      ))}
+                    </p>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section
+          id="experience"
+          className="band white joined"
+          aria-labelledby="experience-title"
+        >
+          <h2 id="experience-title">Where I’ve worked</h2>
+          <ul className="rows">
+            {JOBS.map((j) => (
+              <li key={j.org}>
+                <p className="when">{j.when}</p>
+                <div>
+                  <h3>{j.org}</h3>
+                  <p className="role">{j.role}</p>
+                  <p>{j.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <dl className="tools">
+            {TOOLS.map((t) => (
+              <div key={t.what}>
+                <dt>{t.what}</dt>
+                <dd>{t.items}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      </main>
+
+      <footer id="contact" className="band grey">
+        <h2>Hiring? Write to me</h2>
+        <p className="lead">
+          I’m looking for senior or founding roles in AI infrastructure, agent
+          platforms and evaluation. I’m in Nigeria (UTC+1). I can work remotely for
+          teams in EMEA, the UK or anywhere else, as a contractor or through an EOR,
+          and I’m open to relocating.
+        </p>
+        <p className="mail">
+          <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
+          <CopyButton value={PROFILE.email} label="Copy" />
+        </p>
+        <nav className="row" aria-label="Elsewhere">
+          <a className="plain" href={PROFILE.github}>
+            GitHub
+          </a>
+          <a className="plain" href={PROFILE.linkedin}>
+            LinkedIn
+          </a>
+          <a className="plain" href={PROFILE.x}>
+            X
+          </a>
+          <Link className="plain" href="/resume">
+            Resume
+          </Link>
+        </nav>
       </footer>
-    </div>
+    </>
   );
 }
