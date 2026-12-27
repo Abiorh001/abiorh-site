@@ -110,9 +110,9 @@ export const SYSTEMS: SystemSpec[] = [
     category: "Durable AI Agent Runtime · PyPI · Open Source",
     status: "v0.8.0 · PyPI",
     summary:
-      "An open-source Python agent runtime for long-running work and trajectory capture. It combines a per-tool Write-Ahead Log (WAL) for recovery after a mid-action SIGKILL, cost and token budgets held before each model call, policy approvals, sandboxed code execution (Monty, Docker, E2B, Modal), Redis Streams events, and native ATIF v2.0 output for Harbor 0.31+.",
+      "An open-source Python agent runtime for long-running work and trajectory capture. It combines a per-tool Write-Ahead Log (WAL) for recovery after a mid-action SIGKILL, cost and token budgets checked before each model call, policy approvals, sandboxed code execution (Monty, Docker, E2B, Modal), Redis Streams events, and native ATIF v2.0 output for Harbor 0.31+.",
     invariants: [
-      "Each tool call is logged before it runs (PostgreSQL, SQLite, Redis, or MongoDB). After a crash the runtime never re-runs an interrupted non-idempotent call on its own: it tells the model the outcome is unknown and to check first. An approval rule or an idempotency key is what stops a second payment if the model asks again.",
+      "With a durable store (PostgreSQL, SQLite, Redis, or MongoDB), each tool call is logged before it runs. When the runtime resumes a crashed run, it doesn't repeat an interrupted non-idempotent call on its own: it tells the model the outcome is unknown and to check first. If the model asks again, an approval rule puts that second attempt in front of a person.",
       "The ATIF v2.0 exporter is built on the official atif SDK. It links a resumed run to the crashed one (parent_reason='continuation'), adds tool calls that only the WAL recorded, and appends delayed record_outcome() rows without changing the original trajectory.",
       "A test that runs in CI (test_complete_mediation.py) fails if the library starts a process or opens a raw socket anywhere outside a reviewed list.",
     ],
@@ -120,14 +120,14 @@ export const SYSTEMS: SystemSpec[] = [
       {
         label: "Failure Testing",
         value: "69 findings",
-        detail: "Each logged with its cause and fix, from a live repo steward, a load-tested support desk, and Harbor trials",
+        detail: "A numbered public log of what broke, most with the fix, mainly from a live repo steward, a load-tested support desk, and Harbor trials",
         href: "https://github.com/omnirexflora-labs/omnicoreagent/blob/main/engineering/validation/production-proving.md",
         verified: true,
       },
       {
         label: "Budget Under Contention",
         value: "600 charges",
-        detail: "Two processes on one Postgres budget; every charge recorded exactly once",
+        detail: "From two processes on one Postgres budget; every one landed once",
         href: "https://github.com/omnirexflora-labs/omnicoreagent/blob/main/engineering/validation/production-proving.md",
         verified: true,
       },
@@ -141,7 +141,7 @@ export const SYSTEMS: SystemSpec[] = [
       {
         label: "Terminal-Bench 2.0",
         value: "9 / 10 tasks",
-        detail: "On a 10-task subset, same score as Harbor's Terminus-2 with the same model, at about 1.2¢ more per task",
+        detail: "One run per task on a 10-task subset: same score as Harbor's Terminus-2 with the same model, at about 1.3¢ more per task",
         href: "https://github.com/omnirexflora-labs/omnicoreagent/tree/main/benchmarks/terminal-bench",
         verified: true,
       },
@@ -441,7 +441,7 @@ export const WRITING_AND_RESEARCH: WritingItem[] = [
     badge: "X post reposted by Harrison Chase",
     title: "What Happens When You kill -9 a Persistent Agent Mid-Action",
     summary:
-      "How a crash in the middle of a batch of tool calls charged a test card twice, how per-tool Write-Ahead Logging (WAL) fixed it, and why no agent runtime can do a distributed two-phase commit across third-party APIs.",
+      "How a crash in the middle of a batch of tool calls charged a test card twice, how per-tool Write-Ahead Logging (WAL) stopped the runtime from repeating it on resume, and why no agent runtime can do a distributed two-phase commit across third-party APIs.",
     meta: "Substack & Medium · My X post on persistent agents was reposted by Harrison Chase (LangChain)",
     primaryHref:
       "https://abiorhtech.substack.com/p/what-happens-when-you-kill-9-a-persistent",

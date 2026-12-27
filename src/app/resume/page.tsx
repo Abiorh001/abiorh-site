@@ -70,16 +70,16 @@ export default function ResumePage() {
             </p>
             <ul className="mt-0.5 list-none space-y-0.5 pl-0 text-[9.8px] leading-[1.32] text-[#334155]">
               <li>
-                • Built crash recovery for agent tool calls with a per-tool Write-Ahead Log (PostgreSQL, SQLite, Redis, MongoDB). The runtime never re-runs an interrupted payment on its own; with an approval rule, the payment went out once in 20 of 20 forced SIGKILL crashes.
+                • Built crash recovery for agent tool calls with a per-tool Write-Ahead Log (PostgreSQL, SQLite, Redis, MongoDB). When it resumes a crashed run, it doesn&apos;t repeat an interrupted payment on its own; with an approval rule, the payment went out once in 20 of 20 forced SIGKILL crashes.
               </li>
               <li>
-                • Built token and cost budgets that are held before each model call (600 charges from two processes on one Postgres budget, each recorded once), plus allow/ask/deny policies and sandboxed execution (Monty, Docker, E2B, Modal).
+                • Built token and cost budgets that are checked before each model call (600 charges from two processes on one Postgres budget, each landed once), plus allow/ask/deny policies and sandboxed execution (Monty, Docker, E2B, Modal).
               </li>
               <li>
-                • Shipped native ATIF v2.0 trajectory export on the official atif SDK, with crash-resume lineage, delayed outcome scoring, Redis Streams events, and an adapter for Harbor 0.31+. On a 10-task Terminal-Bench 2.0 subset it passed 9 of 10, the same as Harbor&apos;s Terminus-2 on the same model, at about 1.2¢ more per task.
+                • Shipped native ATIF v2.0 trajectory export on the official atif SDK, with crash-resume lineage, delayed outcome scoring, Redis Streams events, and an adapter for Harbor 0.31+. On a 10-task Terminal-Bench 2.0 subset (one run per task) it passed 9 of 10, the same as Harbor&apos;s Terminus-2 on the same model, at about 1.3¢ more per task.
               </li>
               <li>
-                • Tested it under failure with a live repository steward, a support desk load-tested at 100 concurrent users, and Harbor trials; published 69 findings, each with its cause and fix.
+                • Tested it under failure with a live repository steward, a support desk load-tested with up to 100 concurrent users and a scripted model, and Harbor trials; published 69 numbered findings, most with the fix.
               </li>
             </ul>
           </div>
