@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BURST } from "@/components/burst";
 
 export const metadata: Metadata = { title: "Page not found" };
 
@@ -11,7 +12,7 @@ export default function NotFound() {
         <path
           className="lost-burst"
           transform="translate(300 10)"
-          d="M30 2 35 19 50 9 43 25 59 30 43 35 50 51 35 41 30 58 25 41 10 51 17 35 1 30 17 25 10 9 25 19Z"
+          d={BURST}
         />
         <path className="lost-line lost-line-2" d="M330 100H600" />
       </svg>

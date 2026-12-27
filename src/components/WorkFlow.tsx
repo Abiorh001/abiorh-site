@@ -118,6 +118,9 @@ export function WorkFlow() {
     <div className="flow-box" ref={box}>
       <Drawing l={WIDE} run={run} />
       <Drawing l={TALL} run={run} />
+      <p className="flow-note" aria-hidden="true">
+        A broken package is sent back with the errors, and nothing is saved.
+      </p>
       <button type="button" className="replay" onClick={() => setRun((n) => n + 1)}>
         Play it again
       </button>

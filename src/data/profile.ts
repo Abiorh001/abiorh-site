@@ -17,7 +17,7 @@ export const OMNICOREAGENT = {
   version: "0.8.2",
   repo: "https://github.com/omnirexflora-labs/omnicoreagent",
   pypi: "https://pypi.org/project/omnicoreagent/0.8.2/",
-  install: "pip install omnicoreagent==0.8.2",
+  pinned: "omnicoreagent==0.8.2",
   crashTest:
     "https://github.com/omnirexflora-labs/omnicoreagent/blob/main/benchmarks/crash_after_approval.py",
   provingLog:
@@ -37,7 +37,7 @@ export const OMNICOREAGENT = {
       fix: "Its heartbeat had stalled, so the claim ran out. Now the heartbeat that finds the claim gone stops the agent.",
     },
     {
-      broke: "A dead process left its lock behind, and the server couldn't restart.",
+      broke: "A dead process left its lock behind, and the server couldn’t restart.",
       fix: "I cut the lock from five minutes to 30 seconds. Later the task store was rewritten so that it needs no store-wide lock at all.",
     },
     {
@@ -46,7 +46,7 @@ export const OMNICOREAGENT = {
     },
     {
       broke: "A sandbox was killed, and it looked like a slow command.",
-      fix: "The runtime now asks whether the sandbox is still alive. If it isn't, it opens a new one and tells the model.",
+      fix: "The runtime now asks whether the sandbox is still alive. If it isn’t, it opens a new one and tells the model.",
     },
   ],
 } as const;
@@ -62,7 +62,7 @@ export const WORKSTREAM = {
 export const QUESTIONS = [
   {
     ask: "Can it be solved with only what it gives you?",
-    why: "Versions that aren't pinned, or something the task quietly expects from the machine, turn a benchmark into noise.",
+    why: "Versions that aren’t pinned, or something the task quietly expects from the machine, turn a benchmark into noise.",
   },
   {
     ask: "Does the checker look at what really happened?",
@@ -84,7 +84,7 @@ export const WRITING = [
     kind: "Article",
     title: "What Happens When You kill -9 a Persistent Agent Mid-Action",
     href: "https://abiorhtech.substack.com/p/what-happens-when-you-kill-9-a-persistent",
-    text: "How a crash charged a test card twice, how logging each tool call stopped the runtime from repeating it on resume, and why no agent runtime can promise a clean commit across somebody else's API. My X post on persistent agents was reposted by Harrison Chase of LangChain.",
+    text: "How a crash charged a test card twice, how logging each tool call stopped the runtime from repeating it on resume, and why no agent runtime can promise a clean commit across somebody else’s API. My X post on persistent agents was reposted by Harrison Chase of LangChain.",
     more: [
       {
         label: "The same article on Medium",
@@ -101,7 +101,7 @@ export const WRITING = [
     kind: "Preprint",
     title: "Policy-Constrained Financial Execution for Autonomous Agents",
     href: "https://doi.org/10.5281/zenodo.20487323",
-    text: "An agent may ask to pay. That shouldn't mean it's allowed to. The paper keeps the two apart with rules set by the operator, a reserved budget, safe retries and a local audit trail. OmniClaw, from Omnuron AI, is the implementation.",
+    text: "An agent may ask to pay. That shouldn’t mean it’s allowed to. The paper keeps the two apart with rules set by the operator, a reserved budget, safe retries and a local audit trail. OmniClaw, from Omnuron AI, is the implementation.",
     more: [],
   },
   {
@@ -137,7 +137,7 @@ export const JOBS = [
     when: "Aug 2025 to Mar 2026",
     org: "Santry Technologies",
     role: "AI engineer (contract)",
-    text: "Food recognition and inventory APIs that worked from pictures and text, with recommendation jobs in the background. The product hadn't launched. FastAPI, Django, Celery, Redis, PostgreSQL.",
+    text: "Food recognition and inventory APIs that worked from pictures and text, with recommendation jobs in the background. The product hadn’t launched. FastAPI, Django, Celery, Redis, PostgreSQL.",
   },
   {
     when: "Feb 2024 to Apr 2025",
@@ -155,7 +155,7 @@ export const JOBS = [
 
 export const TOOLS = [
   {
-    what: "Mostly",
+    what: "What I use most",
     items:
       "Python, professionally for 3+ years. Bash, regularly. FastAPI, SQLAlchemy 2.x, asyncio, Django REST, Celery, pytest, PostgreSQL, SQLite, Redis Streams, MongoDB, RabbitMQ, Docker, Docker Swarm, Linux, AWS, GitHub Actions, Prometheus and Grafana.",
   },
