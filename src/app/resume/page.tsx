@@ -1,85 +1,91 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PrintButton } from "@/components/PrintButton";
-import { PROFILE } from "@/data/profile";
+import { PROFILE, WORKSTREAM } from "@/data/profile";
 
 export const metadata: Metadata = {
   title: "Resume",
   description:
-    "One-page resume of Abiola Adeshina, AI agent infrastructure and evaluation engineer: OmniCoreAgent, Workstream at Flow Research, and evaluation work for Snorkel AI.",
+    "One-page resume of Abiola Adeshina, AI agent infrastructure engineer: OmniCoreAgent, Workstream at Flow Research, and evaluation work for Snorkel AI.",
 };
 
 const JOBS = [
   {
-    title: "Creator and Maintainer, OmniCoreAgent, OmniRexflora Labs (open source)",
+    title: "Creator and Maintainer",
+    org: "OmniRexflora Labs (open source)",
     when: "Mar 2025 – Present",
-    where: "Python, PyPI",
+    what: "OmniCoreAgent, a Python runtime for AI agents, published on PyPI",
     link: "github.com/omnirexflora-labs/omnicoreagent",
     points: [
-      "Built crash recovery for agent tool calls with a per-tool write-ahead log (PostgreSQL, SQLite, Redis, MongoDB). In version 0.8.2, if a crash cuts off a call and the model asks for it again, a person decides first. In the crash test (SIGKILL right after a payment) it paid once in 30 of 30 runs, where 0.8.0 with no approval rule paid twice.",
-      "Built token and cost budgets checked before each model call (600 charges from two processes on one PostgreSQL budget, every one landed once), allow/ask/deny policies, and sandboxed execution (Monty, Docker, E2B, Modal).",
-      "Shipped ATIF v2.0 trajectory export and an adapter for Harbor 0.31+. On a 10-task Terminal-Bench 2.0 subset, one run per task, it passed 9 of 10, the same as Harbor’s Terminus-2 on the same model, at about 1.3¢ more per task.",
-      "Tested it under failure with a live repository steward, a support desk load-tested with up to 100 concurrent users and a scripted model, and Harbor trials. Published 69 numbered findings, most with the fix.",
+      "Built durable execution: each tool call is logged before it runs, so an agent with a PostgreSQL, SQLite, Redis or MongoDB store can resume after a crash. In a scripted test that kills it right after a payment, version 0.8.0 with no approval rule paid twice every time. Version 0.8.2 paid once in 30 of 30 runs, and by default asks a person before repeating an interrupted call.",
+      "Ran an agent on my own server to fix a failing test, and killed the server process right after the agent pushed its fix to GitHub. The agent resumed, didn’t push again, and opened one pull request, which I merged.",
+      "Built guardrails: cost budgets, and rules that allow a tool call, block it or ask a person. When 46 runs on one budget failed in a 100-user load test (scripted model), I made each charge atomic. A test of 200 concurrent runs now adds up exactly.",
+      "Built the tool layer: Python functions and MCP servers in one catalog, sub-agents, and agent code run in Docker, E2B or Modal sandboxes or Pydantic’s Monty. Works with OpenAI, Anthropic and others through LiteLLM. Traces export to OpenTelemetry.",
+      "Evaluated it on 10 Terminal-Bench 2.0 tasks through a Harbor adapter, and fixed four problems they exposed. It then passed 9, one run each, as many as Harbor’s Terminus-2 agent on the same model, at $0.031 a task against $0.019.",
     ],
   },
   {
-    title: "Engineering Lead, Workstream, Flow Research (volunteer, open source)",
+    title: "Engineering Lead (volunteer)",
+    org: "Flow Research (open source)",
     when: "Jun 2026 – Present",
-    where: "Remote",
+    what: "Workstream, a platform that checks and records work done by people and AI agents",
     link: "github.com/Flow-Research/workstream",
     points: [
-      "Designed and lead a platform that takes work by people and AI agents through locked project rules, checks, review, and a permanent contribution record (FastAPI, SQLAlchemy 2.x async, Celery, PostgreSQL, S3/MinIO). MVP; full end-to-end testing planned for January 2027.",
-      "Designed two-stage verification: broken packages are rejected before a submission exists, then project checks run in Smol microVMs, then a person reviews or the policy accepts automatically.",
-      "Direct coding agents for the implementation and own the design, review, and merges, including a 164-command Go CLI, a Rust checker service, and a Model Context Protocol (MCP) server with 164 tools.",
+      "Designed the system: work is checked in an isolated microVM against locked rules, accepted by a reviewer or policy, and kept in a permanent record (FastAPI, Celery, PostgreSQL). In alpha on AWS; a full end-to-end test is planned for January 2027.",
+      "Lead the architecture, review and merges, and direct the coding agents that write most of the code. The system includes a Go CLI, a Rust checker service and an MCP server that a teammate started and I extended.",
     ],
   },
   {
-    title: "AI Evaluation Contributor and Technical Reviewer, Snorkel AI (contract)",
+    title: "AI Evaluation Contributor and Technical Reviewer (contract)",
+    org: "Snorkel AI",
     when: "Sep 2025 – Present",
-    where: "Remote (Redwood City, CA)",
     points: [
-      "Completed 1,000+ technical benchmark reviews, with 70–80% acceptance on 150–200 LLM evaluation tasks of my own: terminal-based software engineering (using the public Terminal-Bench benchmark), ML research reproduction, STEM, and physical engineering.",
-      "Built pinned Docker environments, reference solutions, and executable verifiers (pytest, Bash) for post-training (RLVR) tasks in C, C++, Python, Rust, Go, TypeScript, and Bash, with repeated runs to catch flaky graders and reward hacking.",
+      "Completed 1,000+ technical reviews of LLM evaluation tasks. Wrote 150–200 tasks of my own in software engineering, ML research reproduction, STEM and physical engineering, with 70–80% accepted.",
+      "Built Docker environments, reference solutions and automated verifiers (pytest, Bash) for post-training tasks, and checked repeated runs for flaky graders and reward hacking.",
     ],
   },
   {
-    title: "AI Engineer, Santry Technologies (contract)",
+    title: "AI Engineer (contract)",
+    org: "Santry Technologies, Hong Kong",
     when: "Aug 2025 – Mar 2026",
-    where: "Remote (Hong Kong)",
     points: [
-      "Built vision and NLP recognition APIs and async recommendation workers for a pre-launch product (FastAPI, Django, Celery, Redis, PostgreSQL, Docker, Prometheus/Grafana).",
+      "Built image and text recognition APIs for a pre-launch food product (FastAPI, Django, Celery, Redis, PostgreSQL).",
     ],
   },
   {
-    title: "Backend AI Systems Engineer, Contraview (contract)",
+    title: "Backend AI Systems Engineer (contract)",
+    org: "Contraview, Boston",
     when: "Feb 2024 – Apr 2025",
-    where: "Remote (Boston, MA)",
     points: [
-      "Led backend design for a biotech analyst and claims automation platform: routing between several LLMs, RAG over SNOMED/ICD-10, and Dockerized AWS services (VPC, IAM, autoscaling).",
+      "Led backend design for a biotech research and claims tool on AWS: LLM routing, and RAG over SNOMED and ICD-10.",
     ],
   },
   {
-    title: "Backend Infrastructure Engineer, GridFlow (full-time)",
+    title: "Backend Infrastructure Engineer (full-time)",
+    org: "GridFlow, Hong Kong",
     when: "Nov 2023 – Jun 2025",
-    where: "Remote (Kowloon, Hong Kong)",
     points: [
-      "Built the real-time WebSocket (OCPP) services of a pre-launch EV charging product (FastAPI, Django REST, RabbitMQ, Celery). Moved Docker Compose to Docker Swarm with GitHub Actions: rolling updates and 40% faster releases.",
+      "Built real-time WebSocket services to control EV chargers (OCPP) for a pre-launch product (FastAPI, Django, RabbitMQ, Celery). Moved deployments to Docker Swarm with rolling updates and GitHub Actions, which made releases 40% faster.",
     ],
   },
 ];
 
 const SKILLS = [
   [
+    "Agents",
+    "durable execution, human-in-the-loop, guardrails, tool calling, Model Context Protocol (MCP), sandboxes, RAG",
+  ],
+  [
+    "Evaluation and observability",
+    "Terminal-Bench, Harbor, post-training tasks (RLVR), pytest, OpenTelemetry, Prometheus, Grafana",
+  ],
+  [
+    "Backend",
+    "FastAPI, asyncio, PostgreSQL, Redis, MongoDB, Celery, RabbitMQ, Docker, AWS, Linux, GitHub Actions (CI/CD)",
+  ],
+  [
     "Languages",
-    "Python (3+ years, professional); Bash (used regularly); Go, Rust, TypeScript, SQL (partial use, with coding agents)",
-  ],
-  [
-    "Agents and evaluation",
-    "LLM agents, tool use / function calling, Model Context Protocol (MCP), LLM evaluation harnesses, benchmarks, RL / post-training (RLVR), ATIF v2.0, Harbor 0.31+, sandboxing (Monty, Smol microVM, Docker, E2B, Modal), RAG",
-  ],
-  [
-    "Backend and infrastructure",
-    "Durable execution (WAL), crash recovery, FastAPI, SQLAlchemy 2.x, asyncio, Django REST, REST APIs, microservices, WebSockets, PostgreSQL, SQLite, Redis Streams, MongoDB, RabbitMQ, Celery, S3/MinIO, pytest, Linux, Docker Swarm, AWS (VPC/IAM), CI/CD (GitHub Actions), Prometheus, Grafana",
+    "Python (3+ years, professional), Bash; Go, Rust and TypeScript with coding agents",
   ],
 ];
 
@@ -103,13 +109,10 @@ export default function ResumePage() {
       <main className="resume">
         <header>
           <h1>{PROFILE.fullName}</h1>
-          <p className="resume-role">AI Agent Infrastructure &amp; Evaluation Engineer</p>
+          <p className="resume-role">AI Agent Infrastructure Engineer</p>
           <ul className="resume-contact">
             <li>
               <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
-            </li>
-            <li>
-              <a href={`tel:${PROFILE.phone.replaceAll(" ", "")}`}>{PROFILE.phone}</a>
             </li>
             <li>
               <a href="https://abiorh.com">abiorh.com</a>
@@ -122,36 +125,37 @@ export default function ResumePage() {
             </li>
           </ul>
           <p>
-            Nigeria (UTC+1). Remote for EMEA and worldwide, as a contractor or through
-            an EOR. Open to relocation.
+            Nigeria (UTC+1). Remote, as a contractor or through an employer of record.
+            Open to relocation.
           </p>
         </header>
 
         <section>
           <h2>Summary</h2>
           <p>
-            Backend engineer with 3+ years of professional Python. I build a durable
-            runtime for AI agents, isolated checks for submitted work, and executable
-            LLM evaluation benchmarks for post-training (RLVR).
+            I build the infrastructure AI agents run on: crash recovery, approvals,
+            spending limits, sandboxes and evaluation. I test my open source runtime,
+            OmniCoreAgent, by killing an agent right after a test payment and restarting
+            it. Version 0.8.2 paid once in each of 30 runs. I have 3+ years of
+            professional Python and have reviewed 1,000+ evaluation tasks for Snorkel AI.
           </p>
         </section>
 
         <section>
           <h2>Experience</h2>
           {JOBS.map((job) => (
-            <article key={job.title}>
+            <article key={job.org}>
               <div className="resume-job">
-                <h3>{job.title}</h3>
-                <p className="resume-when">
-                  {job.when} | {job.where}
-                  {job.link && (
-                    <>
-                      {" | "}
-                      <a href={`https://${job.link}`}>{job.link}</a>
-                    </>
-                  )}
-                </p>
+                <h3>
+                  {job.title}, {job.org}
+                </h3>
+                <p className="resume-when">{job.when}</p>
               </div>
+              {job.link && (
+                <p className="resume-what">
+                  {job.what}: <a href={`https://${job.link}`}>{job.link}</a>
+                </p>
+              )}
               <ul>
                 {job.points.map((point) => (
                   <li key={point}>{point}</li>
@@ -171,12 +175,18 @@ export default function ResumePage() {
         </section>
 
         <section>
-          <h2>Talk, writing and award</h2>
+          <h2>Writing, talk and award</h2>
           <ul>
             <li>
-              Speaker, SysConf 2026 (SysDsgn Institute, Oct 2026): Governed Contribution
-              Infrastructure for Human Agent Work,{" "}
-              <a href="https://youtu.be/1Y1q_zqmRu4">youtu.be/1Y1q_zqmRu4</a>
+              Article:{" "}
+              <a href="https://abiorhtech.substack.com/p/what-happens-when-you-kill-9-a-persistent">
+                What Happens When You kill -9 a Persistent Agent Mid-Action
+              </a>{" "}
+              (Substack, Dec 2026)
+            </li>
+            <li>
+              Talk: Governed Contribution Infrastructure for Human Agent Work, SysConf
+              2026, <a href={WORKSTREAM.talk}>{show(WORKSTREAM.talk)}</a>
             </li>
             <li>
               Preprint: Policy-Constrained Financial Execution for Autonomous Agents,{" "}
@@ -185,12 +195,8 @@ export default function ResumePage() {
               </a>
             </li>
             <li>
-              Article: What Happens When You kill -9 a Persistent Agent Mid-Action. My X
-              post on persistent agents was reposted by Harrison Chase (LangChain).
-            </li>
-            <li>
-              1st place, Google track, Agentic Commerce on Arc hackathon (Jan 2026), with
-              OmniAgentPay, now OmniClaw
+              Award: first place, Google track, Agentic Commerce on Arc hackathon (Jan
+              2026), for AI agent payment rules
             </li>
           </ul>
         </section>
