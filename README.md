@@ -6,7 +6,7 @@ Personal portfolio and 1-page Systems & Evaluation Engineering resume for **Abio
 
 - Next.js 16 (App Router, static prerendering)
 - TypeScript + Tailwind CSS v4
-- `Instrument Sans` + `IBM Plex Mono` via `next/font/google`
+- `Bricolage Grotesque`, `Instrument Sans` + `JetBrains Mono` via `next/font/google`
 - Synchronized `/resume` route + pre-rendered Letter PDF (`public/Abiola-Adeshina-Resume.pdf`)
 
 ## Development

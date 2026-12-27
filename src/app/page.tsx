@@ -103,10 +103,10 @@ export default function HomePage() {
                   <div>
                     <dt className="font-mono text-[11px] text-ink-muted sm:text-xs">OmniCoreAgent</dt>
                     <dd className="mt-1 font-display text-base font-bold text-ink tabular-nums sm:text-lg">
-                      40+ chaos fixes
+                      69 findings
                     </dd>
                     <dd className="mt-0.5 text-[11px] text-ink-secondary tabular-nums sm:text-xs">
-                      WAL · ATIF v2.0 · PyPI
+                      Logged and fixed
                     </dd>
                   </div>
                   <div>
@@ -124,7 +124,7 @@ export default function HomePage() {
                       Workstream
                     </dd>
                     <dd className="mt-0.5 text-[11px] text-ink-secondary sm:text-xs">
-                      Smol microVM
+                      Open-source MVP
                     </dd>
                   </div>
                 </dl>
@@ -145,7 +145,7 @@ export default function HomePage() {
                   Open-source systems
                 </h2>
                 <p className="mt-2.5 max-w-[64ch] text-base leading-relaxed text-ink-secondary">
-                  Two active production-grade systems spanning durable agent execution and policy-governed microVM verification. Every metric links directly to its repository proof.
+                  Two active open-source projects: a durable agent runtime and a platform for governed work. Every metric links to its proof in the repository.
                 </p>
               </div>
               <a
@@ -171,7 +171,7 @@ export default function HomePage() {
                 Selected experience
               </h2>
               <p className="mt-2.5 text-base leading-relaxed text-ink-secondary">
-                Current leadership across governed agent infrastructure and frontier LLM evaluation, built on 3+ years of remote distributed backend systems.
+                Current work on agent infrastructure and frontier LLM evaluation, built on 3+ years of professional Python.
               </p>
             </div>
 
@@ -248,7 +248,7 @@ export default function HomePage() {
                   Evaluation standards
                 </h2>
                 <p className="mt-2.5 max-w-[64ch] text-base leading-relaxed text-ink-secondary">
-                  Long-horizon agents fail in ways a single final answer cannot expose. Across 1,000+ benchmark reviews and live crash audits, these four invariants decide whether a reward signal can be trusted.
+                  Long-horizon agents fail in ways a single final answer cannot expose. After 1,000+ benchmark reviews and my own crash audits, these are the four questions I use to decide whether a reward signal can be trusted.
                 </p>
               </div>
               <div className="lg:col-span-5 lg:text-right">
@@ -300,7 +300,7 @@ export default function HomePage() {
                 Talks, writing, and research
               </h2>
               <p className="mt-2.5 text-base leading-relaxed text-ink-secondary">
-                Conference talks, production crash audits, formal papers, and hackathon wins.
+                A conference talk, a crash audit, a preprint, and a hackathon win.
               </p>
             </div>
 
@@ -376,7 +376,7 @@ export default function HomePage() {
                   </div>
                   <figcaption className="mt-3 flex items-center justify-between font-mono text-xs text-ink-muted">
                     <span>{PROFILE.fullName}</span>
-                    <span className="whitespace-nowrap">Lagos · UTC+1</span>
+                    <span className="whitespace-nowrap">Nigeria · UTC+1</span>
                   </figcaption>
                 </figure>
               </div>
@@ -388,13 +388,13 @@ export default function HomePage() {
 
                 <div className="mt-5 max-w-[66ch] space-y-4 text-base leading-relaxed text-ink-secondary">
                   <p>
-                    I build the infrastructure around AI agents: crash-resilient execution loops, write-ahead recovery logs, isolated microVM checkers, policy boundaries, and executable evaluation harnesses. My foundation comes from real-time backend and distributed systems engineering across remote teams in the US and Hong Kong.
+                    I build the infrastructure around AI agents: execution loops that recover from a crash, write-ahead logs, isolated checkers, policy boundaries, and executable evaluations. My foundation is 3+ years of professional Python on backend teams in the US and Hong Kong. For Go and Rust, I direct coding agents and own the design and the review.
                   </p>
                   <p>
                     At Snorkel AI, I author and audit containerized benchmarks across terminal-based software engineering, ML research reproduction, STEM, and physical engineering. Completing more than 1,000 technical task reviews taught me how quickly weak verifiers and messy environments corrupt post-training RL signals.
                   </p>
                   <p>
-                    That discipline shapes OmniCoreAgent and Workstream. Every system I ship treats crash recovery, explicit authority, and inspectable evidence as core runtime invariants rather than afterthoughts.
+                    That discipline shapes OmniCoreAgent and Workstream. I design both around crash recovery, explicit authority, and evidence that someone else can inspect.
                   </p>
                 </div>
 

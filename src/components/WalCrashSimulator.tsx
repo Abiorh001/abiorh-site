@@ -99,14 +99,14 @@ const PHASE_ROWS: Record<SimPhase, WalRow[]> = {
       tool: "charge_customer(inv_904, 420)",
       idempotent: false,
       state: "unknown",
-      note: "WAL returned wal_outcome=unknown · retry blocked",
+      note: "Runtime reports unknown_outcome to the model · not re-run",
     },
     {
       callId: "call_02b",
       tool: "lookup_charge(inv_904)",
       idempotent: true,
       state: "checking",
-      note: "Agent runs idempotent read → gateway confirms $420 settled",
+      note: "Model checks first → gateway shows $420 already settled",
     },
   ],
   reconciled: [
@@ -115,43 +115,45 @@ const PHASE_ROWS: Record<SimPhase, WalRow[]> = {
       tool: "charge_customer(inv_904, 420)",
       idempotent: false,
       state: "unknown",
-      note: "Reconciled as settled via lookup_charge · skipped re-charge",
+      note: "Stays unknown in the WAL · model found the charge and didn't repeat it",
     },
     {
       callId: "call_02b",
       tool: "lookup_charge(inv_904)",
       idempotent: true,
       state: "completed",
-      note: "External receipt ch_904_ok verified · 0 duplicate writes",
+      note: "Found receipt ch_904_ok · one charge",
     },
     {
       callId: "call_03",
       tool: "emit_receipt(inv_904)",
       idempotent: true,
       state: "completed",
-      note: "Completed in traj_01j_resume · reward 1.0 appended",
+      note: "Completed in traj_01j_resume · outcome appended later",
     },
   ],
 };
 
+// Record shapes follow omnicoreagent 0.8.0's ATIF exporter, trimmed for length.
 const PHASE_ATIF: Record<SimPhase, string> = {
   running: `{
   "type": "event",
   "session_id": "sess_8f31c",
   "trajectory_id": "traj_01j_sigkill",
   "event": {
-    "event_id": "ev_02",
-    "timestamp": "2026-12-23T12:04:11Z",
+    "timestamp": "2026-12-23T12:04:10Z",
     "action": {
-      "action_id": "call_02",
-      "name": "charge_customer",
+      "action_id": "call_01",
+      "type": "tool",
       "executor": "client",
-      "status": "in_progress",
+      "name": "read_invoice",
+      "errored": false,
       "extensions": {
         "com.omnicoreagent.wal": {
-          "wal_state": "started",
-          "idempotent": false,
-          "wal_reconciled": false
+          "wal_reconciled": false,
+          "wal_state": "completed",
+          "wal_outcome": "success",
+          "idempotent": true
         }
       }
     }
@@ -162,37 +164,37 @@ const PHASE_ATIF: Record<SimPhase, string> = {
   "session_id": "sess_8f31c",
   "trajectory_id": "traj_01j_sigkill",
   "event": {
-    "event_id": "ev_02_wal",
-    "timestamp": "2026-12-23T12:04:12Z",
-    "action": {
-      "action_id": "call_02",
-      "name": "charge_customer",
-      "executor": "client",
-      "status": "error",
+    "trajectory": {
+      "status": "cancelled",
+      "agent": { "name": "billing", "version": "0.8.0" },
       "extensions": {
         "com.omnicoreagent.wal": {
-          "wal_state": "started",
-          "wal_outcome": "unknown",
-          "idempotent": false,
-          "wal_reconciled": true
+          "run_id": "run_8f31c",
+          "evidence_status": "partial"
         }
       }
     }
   }
 }`,
   reconciling: `{
-  "type": "trajectory",
+  "type": "event",
   "session_id": "sess_8f31c",
   "trajectory_id": "traj_01j_resume",
-  "trajectory": {
-    "parent_trajectory_id": "traj_01j_sigkill",
-    "parent_reason": "continuation",
-    "status": "completed",
-    "agent": { "name": "omnicoreagent", "version": "0.8.0" },
-    "extensions": {
-      "com.omnicoreagent.wal": {
-        "run_id": "run_8f31c",
-        "evidence_status": "reconciled"
+  "event": {
+    "action": {
+      "action_id": "call_02",
+      "type": "tool",
+      "executor": "client",
+      "name": "charge_customer",
+      "errored": true,
+      "error": { "code": "unknown" },
+      "extensions": {
+        "com.omnicoreagent.wal": {
+          "wal_reconciled": true,
+          "wal_state": "started",
+          "wal_outcome": "unknown",
+          "idempotent": false
+        }
       }
     }
   }
@@ -205,10 +207,10 @@ const PHASE_ATIF: Record<SimPhase, string> = {
     "namespace": "com.omnicoreagent.outcome",
     "data": {
       "schema_version": "1.0",
-      "recorded_at": "2026-12-23T12:04:18Z",
-      "source": "harbor_verifier",
+      "recorded_at": "2026-12-23T12:06:02Z",
+      "source": "support-lead",
       "reward": 1.0,
-      "label": "pass",
+      "label": "resolved",
       "run_id": "run_8f31c"
     }
   }
@@ -288,7 +290,7 @@ export function WalCrashSimulator() {
         <div className="flex items-center gap-2">
           <Terminal className="h-4 w-4 text-accent-ink" strokeWidth={1.75} aria-hidden="true" />
           <span className="font-mono text-xs font-medium text-ink" translate="no">
-            wal-sim
+            simulation
           </span>
           <span
             className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium ${
@@ -316,7 +318,7 @@ export function WalCrashSimulator() {
             {phase === "running" && "In-Flight"}
             {phase === "killed" && "SIGKILL · 137"}
             {phase === "reconciling" && "Unknown → Check"}
-            {phase === "reconciled" && "Resumed · 0 Dupes"}
+            {phase === "reconciled" && "Resumed · 1 Charge"}
           </span>
         </div>
 
@@ -504,12 +506,12 @@ export function WalCrashSimulator() {
         {/* Naive vs WAL Outcome Contrast Bar */}
         <div className="mt-3.5 grid grid-cols-2 gap-2 rounded-lg border border-rule bg-surface-subtle/50 px-3 py-2 font-mono text-[11px] tabular-nums">
           <div>
-            <span className="text-ink-muted">Naive retry: </span>
+            <span className="text-ink-muted">Blind retry: </span>
             <span className="font-semibold text-danger-ink">$840 (2× charge)</span>
           </div>
           <div className="text-right">
-            <span className="text-ink-muted">WAL recovery: </span>
-            <span className="font-semibold text-verified">$420 · 0 dupes</span>
+            <span className="text-ink-muted">Model checks first: </span>
+            <span className="font-semibold text-verified">$420 (1×)</span>
           </div>
         </div>
 
@@ -518,21 +520,21 @@ export function WalCrashSimulator() {
           <div className="flex flex-col gap-1">
             <p className="max-w-[34ch] text-xs leading-snug text-ink-secondary" aria-live="polite">
               {phase === "running" &&
-                "Send SIGKILL mid-charge to test how the per-tool WAL handles uncertainty."}
+                "Step through a crash in the middle of a charge."}
               {phase === "killed" &&
-                "Process dead mid-flight. Restart worker to inspect WAL state before retrying."}
+                "The process died mid-charge. A new one reads the WAL before doing anything."}
               {phase === "reconciling" &&
-                "WAL blocked blind retry; agent called lookup_charge() and confirmed settlement."}
+                "The runtime didn't re-run the charge. The model called lookup_charge() and found it."}
               {phase === "reconciled" &&
-                "Resumed via continuation trajectory with zero duplicate writes."}
+                "One charge, because the model checked. Without an approval rule or idempotency key, a model that skips the check can still charge twice."}
             </p>
             <a
-              href="https://github.com/omnirexflora-labs/omnicoreagent/blob/main/engineering/validation/production-proving.md"
+              href="https://github.com/omnirexflora-labs/omnicoreagent/blob/main/benchmarks/crash_after_approval.py"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 font-mono text-[11px] text-accent-ink transition-colors hover:underline"
             >
-              <span>Inspect real chaos proving log</span>
+              <span>Run the real crash test</span>
               <ArrowUpRight className="h-3 w-3" strokeWidth={1.75} aria-hidden="true" />
             </a>
           </div>

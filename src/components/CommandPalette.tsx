@@ -154,7 +154,7 @@ export function CommandPalette() {
         id: "action-kill9",
         group: "Interactive",
         label: "Trigger kill -9 in WAL Simulator",
-        hint: "Live Demo",
+        hint: "Simulation",
         keywords: "sigkill kill -9 crash wal simulator demo",
         icon: <Zap className="h-4 w-4 text-danger-ink" strokeWidth={1.75} aria-hidden="true" />,
         run: () => {
