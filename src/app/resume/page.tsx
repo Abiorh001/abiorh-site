@@ -48,7 +48,7 @@ export default function ResumePage() {
         {/* Summary */}
         <section className="mt-2">
           <p className="text-[10px] leading-[1.35] text-[#334155]">
-            Python backend engineer with 3+ years in production, building <strong className="font-semibold text-[#111827]">a durable AI agent runtime</strong>, <strong className="font-semibold text-[#111827]">isolated checks for submitted work</strong>, and <strong className="font-semibold text-[#111827]">executable LLM evaluation benchmarks</strong> for <strong className="font-semibold text-[#111827]">post-training / RLVR</strong>. Creator of <strong className="font-semibold text-[#111827]">OmniCoreAgent</strong> (v0.8.0 on PyPI; native ATIF v2.0 &amp; Harbor 0.31+), volunteer Engineering Lead for <strong className="font-semibold text-[#111827]">Workstream</strong> at Flow Research, and contract evaluation contributor and reviewer at <strong className="font-semibold text-[#111827]">Snorkel AI</strong> (1,000+ reviews; 70–80% acceptance on 150–200 tasks).
+            Backend engineer with 3+ years of professional Python, building <strong className="font-semibold text-[#111827]">a durable AI agent runtime</strong>, <strong className="font-semibold text-[#111827]">isolated checks for submitted work</strong>, and <strong className="font-semibold text-[#111827]">executable LLM evaluation benchmarks</strong> for <strong className="font-semibold text-[#111827]">post-training / RLVR</strong>. Creator of <strong className="font-semibold text-[#111827]">OmniCoreAgent</strong> (v0.8.0 on PyPI; native ATIF v2.0 &amp; Harbor 0.31+), volunteer Engineering Lead for <strong className="font-semibold text-[#111827]">Workstream</strong> at Flow Research, and contract evaluation contributor and reviewer at <strong className="font-semibold text-[#111827]">Snorkel AI</strong> (1,000+ reviews; 70–80% acceptance on 150–200 tasks).
           </p>
         </section>
 
@@ -169,7 +169,7 @@ export default function ResumePage() {
               </p>
               <ul className="mt-0.5 list-none space-y-0.5 pl-0 text-[9.8px] leading-[1.32] text-[#334155]">
                 <li>
-                  • Led backend system design for a multi-model LLM biotech analyst and async claims automation platform (30% lower manual review time), shipping model routing and RAG over SNOMED/ICD-10 on Dockerized AWS (VPC, IAM, autoscaling).
+                  • Led backend system design for a multi-model LLM biotech analyst and async claims automation platform, shipping model routing and RAG over SNOMED/ICD-10 on Dockerized AWS (VPC, IAM, autoscaling).
                 </li>
               </ul>
             </div>
@@ -184,7 +184,7 @@ export default function ResumePage() {
           <div className="mt-1 space-y-0.5 text-[9.6px] leading-[1.3] text-[#334155]">
             <p>
               <strong className="font-semibold text-[#111827]">Languages: </strong>
-              Python (3+ years in production); Bash (used regularly); Go, Rust, TypeScript, SQL (partial use, with coding agents)
+              Python (3+ years, professional); Bash (used regularly); Go, Rust, TypeScript, SQL (partial use, with coding agents)
             </p>
             <p>
               <strong className="font-semibold text-[#111827]">AI Agents, Evals &amp; Post-Training: </strong>

@@ -386,7 +386,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     highlights: [
       {
         lead: "Multi-model LLM routing & RAG:",
-        text: "Built async claims automation and retrieval pipelines over SNOMED, ICD-10, and biomedical corpora, cutting manual review time by 30%.",
+        text: "Built async claims automation and retrieval pipelines over SNOMED, ICD-10, and biomedical corpora.",
       },
       {
         lead: "AWS containerized infrastructure:",
@@ -395,7 +395,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     ],
     stack: ["Python", "LLM Routing", "RAG", "SNOMED / ICD-10", "AWS (VPC / IAM)", "Docker"],
     featured: false,
-    compactOutcome: "Multi-model LLM biotech analyst & SNOMED/ICD-10 RAG on AWS (-30% manual review time).",
+    compactOutcome: "Multi-model LLM biotech analyst & SNOMED/ICD-10 RAG on AWS.",
   },
 ];
 
@@ -504,7 +504,7 @@ export const WRITING_AND_RESEARCH: WritingItem[] = [
 
 export const STACK_GROUPS = [
   {
-    category: "Production",
+    category: "Professional",
     items: "Python (3+ years)",
   },
   {

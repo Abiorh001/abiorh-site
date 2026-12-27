@@ -171,7 +171,7 @@ export default function HomePage() {
                 Selected experience
               </h2>
               <p className="mt-2.5 text-base leading-relaxed text-ink-secondary">
-                Current work on agent infrastructure and frontier LLM evaluation, built on 3+ years of production Python.
+                Current work on agent infrastructure and frontier LLM evaluation, built on 3+ years of professional Python.
               </p>
             </div>
 
@@ -388,7 +388,7 @@ export default function HomePage() {
 
                 <div className="mt-5 max-w-[66ch] space-y-4 text-base leading-relaxed text-ink-secondary">
                   <p>
-                    I build the infrastructure around AI agents: execution loops that recover from a crash, write-ahead logs, isolated checkers, policy boundaries, and executable evaluations. My foundation is 3+ years of production Python on backend teams in the US and Hong Kong. For Go and Rust, I direct coding agents and own the design and the review.
+                    I build the infrastructure around AI agents: execution loops that recover from a crash, write-ahead logs, isolated checkers, policy boundaries, and executable evaluations. My foundation is 3+ years of professional Python on backend teams in the US and Hong Kong. For Go and Rust, I direct coding agents and own the design and the review.
                   </p>
                   <p>
                     At Snorkel AI, I author and audit containerized benchmarks across terminal-based software engineering, ML research reproduction, STEM, and physical engineering. Completing more than 1,000 technical task reviews taught me how quickly weak verifiers and messy environments corrupt post-training RL signals.
