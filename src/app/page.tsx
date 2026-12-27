@@ -106,7 +106,7 @@ export default function HomePage() {
                       69 findings
                     </dd>
                     <dd className="mt-0.5 text-[11px] text-ink-secondary tabular-nums sm:text-xs">
-                      Logged and fixed
+                      Public proving log
                     </dd>
                   </div>
                   <div>
@@ -145,7 +145,7 @@ export default function HomePage() {
                   Open-source systems
                 </h2>
                 <p className="mt-2.5 max-w-[64ch] text-base leading-relaxed text-ink-secondary">
-                  Two active open-source projects: a durable agent runtime and a platform for governed work. Every metric links to its proof in the repository.
+                  Two active open-source projects: a durable agent runtime and a platform for governed work. Every metric links to its source in the repository.
                 </p>
               </div>
               <a
