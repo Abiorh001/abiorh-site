@@ -17,7 +17,7 @@ export const OMNICOREAGENT = {
   version: "0.8.2",
   repo: "https://github.com/omnirexflora-labs/omnicoreagent",
   pypi: "https://pypi.org/project/omnicoreagent/0.8.2/",
-  install: "pip install omnicoreagent==0.8.2",
+  pinned: "omnicoreagent==0.8.2",
   crashTest:
     "https://github.com/omnirexflora-labs/omnicoreagent/blob/main/benchmarks/crash_after_approval.py",
   provingLog:

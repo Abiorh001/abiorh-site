@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import portrait from "../../public/images/abiola-portrait.jpg";
+import { BURST } from "@/components/burst";
 import { CopyButton } from "@/components/CopyButton";
 import { CrashTest } from "@/components/CrashTest";
 import { TalkVideo } from "@/components/TalkVideo";
@@ -39,7 +40,13 @@ export default function HomePage() {
           <div className="hero-words">
             {/* The headline gets killed halfway, then picks up where it stopped. */}
             <h1>
-              I crash AI agents in the middle of a{" "}
+              I crash AI agents in the middle of{" "}
+              <span className="cut">
+                a
+                <svg viewBox="0 0 60 60" aria-hidden="true">
+                  <path d={BURST} />
+                </svg>
+              </span>{" "}
               <span className="after-crash">payment, then fix what breaks.</span>
             </h1>
             <p className="lead">
@@ -114,15 +121,13 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="projects" className="band light" aria-labelledby="oca-title">
-          <div className="intro">
-            <h2 id="oca-title">OmniCoreAgent</h2>
-            <p>
+        <section id="projects" className="band aside" aria-labelledby="oca-title">
+          <h2 id="oca-title">OmniCoreAgent</h2>
+          <div className="body">
+            <p className="lead">
               An open-source Python runtime for agents that work for a long time. I
               started it in March 2025 and maintain it at OmniRexflora Labs.
             </p>
-          </div>
-          <div className="halves">
             <div>
               <h3>What it does</h3>
               <ul className="does">
@@ -131,8 +136,10 @@ export default function HomePage() {
                 ))}
               </ul>
               <div className="install">
-                <code>{OMNICOREAGENT.install}</code>
-                <CopyButton value={OMNICOREAGENT.install} label="Copy" />
+                <code>
+                  pip install <span>{OMNICOREAGENT.pinned}</span>
+                </code>
+                <CopyButton value={`pip install ${OMNICOREAGENT.pinned}`} label="Copy" />
               </div>
               <p className="row">
                 <a className="plain" href={OMNICOREAGENT.repo}>
@@ -168,11 +175,11 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="workstream" className="band grey" aria-labelledby="ws-title">
-          <div className="halves">
-            <div>
-              <h2 id="ws-title">Workstream</h2>
-              <p>
+        <section id="workstream" className="band" aria-labelledby="ws-title">
+          <div className="aside">
+            <h2 id="ws-title">Workstream</h2>
+            <div className="body">
+              <p className="lead">
                 When people and AI agents work on the same project, someone has to
                 check the work and remember who did what. Workstream does that. I
                 designed it and lead it as a volunteer at Flow Research. I own the
@@ -193,39 +200,39 @@ export default function HomePage() {
                   Command reference
                 </a>
               </p>
-            </div>
-            <div>
-              <TalkVideo />
-              <p className="caption">
-                I walked through the whole design at SysConf 2026, in October.
-              </p>
+              <div className="talk">
+                <TalkVideo />
+                <p className="caption">
+                  I walked through the whole design at SysConf 2026, in October.
+                </p>
+              </div>
             </div>
           </div>
           <WorkFlow />
         </section>
 
-        <section className="band black" aria-labelledby="eval-title">
-          <div className="intro">
-            <h2 id="eval-title">Testing the tests</h2>
-            <p>
+        <section className="band aside" aria-labelledby="eval-title">
+          <h2 id="eval-title">Testing the tests</h2>
+          <div className="body">
+            <p className="lead">
               For Snorkel AI I write and review the tasks that coding and engineering
               agents are tested and trained on: terminal work, machine learning
               research, science and physical engineering. I’ve reviewed more than
               1,000 of them. Of the 150 to 200 I wrote, 70 to 80% were accepted. I
               ask every task four questions.
             </p>
+            <dl className="questions">
+              {QUESTIONS.map((q) => (
+                <div key={q.ask}>
+                  <dt>{q.ask}</dt>
+                  <dd>{q.why}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
-          <dl className="questions">
-            {QUESTIONS.map((q) => (
-              <div key={q.ask}>
-                <dt>{q.ask}</dt>
-                <dd>{q.why}</dd>
-              </div>
-            ))}
-          </dl>
         </section>
 
-        <section id="writing" className="band light" aria-labelledby="writing-title">
+        <section id="writing" className="band aside" aria-labelledby="writing-title">
           <h2 id="writing-title">Writing and a win</h2>
           <ul className="rows">
             {WRITING.map((w) => (
@@ -255,30 +262,32 @@ export default function HomePage() {
 
         <section
           id="experience"
-          className="band light joined"
+          className="band aside"
           aria-labelledby="experience-title"
         >
           <h2 id="experience-title">Where I’ve worked</h2>
-          <ul className="rows">
-            {JOBS.map((j) => (
-              <li key={j.org}>
-                <p className="when">{j.when}</p>
-                <div>
-                  <h3>{j.org}</h3>
-                  <p className="role">{j.role}</p>
-                  <p>{j.text}</p>
+          <div className="body">
+            <ul className="rows">
+              {JOBS.map((j) => (
+                <li key={j.org}>
+                  <p className="when">{j.when}</p>
+                  <div>
+                    <h3>{j.org}</h3>
+                    <p className="role">{j.role}</p>
+                    <p>{j.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <dl className="tools">
+              {TOOLS.map((t) => (
+                <div key={t.what}>
+                  <dt>{t.what}</dt>
+                  <dd>{t.items}</dd>
                 </div>
-              </li>
-            ))}
-          </ul>
-          <dl className="tools">
-            {TOOLS.map((t) => (
-              <div key={t.what}>
-                <dt>{t.what}</dt>
-                <dd>{t.items}</dd>
-              </div>
-            ))}
-          </dl>
+              ))}
+            </dl>
+          </div>
         </section>
       </main>
 

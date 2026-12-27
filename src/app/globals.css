@@ -1,22 +1,25 @@
 /*
- * The studio grey and the black come from the portrait. Everything light is one
- * warm off-white. Red is the only strong colour, and it means one thing: a crash
- * or a wrong result.
+ * Paper, ink and one red. The ink is the jacket in the portrait and the grey is
+ * the wall behind it, so the photo belongs to the page. Red means one thing: a
+ * crash or a wrong result. It is never decoration.
  */
 :root {
-  --grey: #454545;
-  --black: #161416;
-  --light: #f2f0eb;
-  --red: #c8102e;
+  --light: #f2f1ee;
+  --black: #181818;
+  --grey: #444444;
+  --red: #c92a12;
   /* The same red, bright enough to read on black. */
-  --spark: #ff6a5e;
-  --quiet-line: #9d9891;
+  --spark: #ff5f3d;
+  /* Lines that explain, and things that haven't happened yet. */
+  --quiet-line: #85847f;
 
   --poster: var(--font-poster), "Arial Narrow", Impact, sans-serif;
   --text: var(--font-text), Arial, sans-serif;
   --code: var(--font-code), ui-monospace, Menlo, monospace;
 
   --gap: clamp(32px, 6vw, 88px);
+  /* The empty space between two pieces of work. */
+  --rest: clamp(88px, 14vw, 208px);
   --side: max(20px, calc((100vw - 1240px) / 2), env(safe-area-inset-left));
   color-scheme: light;
 }
@@ -50,7 +53,7 @@ a {
   color: inherit;
 }
 html {
-  background: var(--grey);
+  background: var(--light);
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
@@ -122,21 +125,48 @@ code {
 }
 
 .band {
-  padding: clamp(56px, 8vw, 112px) var(--side);
-}
-.light {
-  background: var(--light);
+  padding: var(--rest) var(--side) 0;
 }
 .black {
+  padding-block: clamp(64px, 9vw, 128px);
   background: var(--black);
   color: var(--light);
 }
 .grey {
+  margin-top: var(--rest);
+  padding-block: clamp(64px, 9vw, 128px);
   background: var(--grey);
   color: var(--light);
 }
-.joined {
-  padding-top: 0;
+
+/* The name of a thing stands on the left. Everything about it starts from one
+   line further in, the same line all the way down the page. */
+.aside {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px var(--gap);
+  align-items: start;
+}
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 48px;
+  min-width: 0;
+}
+.body > * {
+  min-width: 0;
+}
+.body p {
+  max-width: 38em;
+}
+.body p + p {
+  margin-top: 1em;
+}
+.body > p + p {
+  margin-top: -28px;
+}
+.body > p.row {
+  margin-top: -32px;
 }
 
 .intro {
@@ -151,29 +181,14 @@ code {
   font-size: 1.1875rem;
   line-height: 1.5;
 }
-.halves {
-  display: grid;
-  gap: 48px var(--gap);
-}
-.halves > div {
-  min-width: 0;
-}
-.halves p {
-  max-width: 38em;
-}
-.halves p + p {
-  margin-top: 1em;
-}
-
 .row {
   display: flex;
   flex-wrap: wrap;
   gap: 8px 24px;
   align-items: center;
 }
-.halves p.row,
-.rows .row {
-  margin-top: 20px;
+.body p.row {
+  margin-top: 12px;
 }
 .plain {
   display: inline-flex;
@@ -201,7 +216,6 @@ code {
   background: var(--front, var(--black));
   color: var(--back, var(--light));
 }
-.hero,
 .black,
 .grey,
 .lost {
@@ -235,10 +249,6 @@ code {
 
 /* First screen */
 
-.hero {
-  background: var(--grey);
-  color: var(--light);
-}
 .top {
   display: flex;
   flex-wrap: wrap;
@@ -284,29 +294,28 @@ code {
   height: auto;
 }
 
-/* The headline stops, then carries on from the same word. */
+/* The headline is killed halfway. The empty space is the crash, and the second
+   line carries on from where the first one stopped. */
+.cut {
+  white-space: nowrap;
+}
+.cut svg {
+  width: 0.72em;
+  height: 0.72em;
+  margin-left: 0.14em;
+  fill: var(--red);
+  vertical-align: -0.02em;
+}
 .after-crash {
-  position: relative;
+  display: block;
+  margin: 0.3em 0 0 1.05em;
 }
 @media (prefers-reduced-motion: no-preference) {
+  .cut svg {
+    animation: burst 0.35s 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+  }
   .after-crash {
-    animation: resume 0.01s 1.9s both;
-  }
-  .hero h1 {
-    position: relative;
-  }
-  .hero h1::after {
-    content: "kill -9";
-    display: block;
-    position: absolute;
-    left: 0;
-    bottom: 0.1em;
-    padding: 0.35em 0.6em;
-    background: var(--red);
-    color: var(--light);
-    font: 400 1.125rem/1.2 var(--code);
-    visibility: hidden;
-    animation: killed 1.5s 0.4s step-end;
+    animation: resume 0.01s 1.5s both;
   }
 }
 @keyframes resume {
@@ -314,19 +323,9 @@ code {
     opacity: 0;
   }
 }
-@keyframes killed {
-  from,
-  to {
-    visibility: visible;
-  }
-}
 
 /* The crash test */
 
-.crash {
-  padding-top: 24px;
-  border-top: 3px solid var(--light);
-}
 .versions {
   display: flex;
   flex-wrap: wrap;
@@ -411,6 +410,7 @@ code {
 }
 @keyframes burst {
   from {
+    opacity: 0;
     transform: scale(0.3) rotate(-40deg);
   }
 }
@@ -466,8 +466,6 @@ code {
   display: grid;
   gap: 24px var(--gap);
   margin-top: clamp(40px, 6vw, 72px);
-  padding-top: 24px;
-  border-top: 3px solid var(--light);
 }
 .proof p {
   max-width: 36em;
@@ -480,7 +478,7 @@ table {
 th,
 td {
   padding: 10px 12px 10px 0;
-  border-bottom: 1px solid var(--light);
+  border-bottom: 1px solid var(--quiet-line);
   text-align: left;
   vertical-align: baseline;
 }
@@ -508,29 +506,35 @@ td.wrong {
   list-style: none;
 }
 .does li {
-  padding: 14px 0;
-  border-top: 1px solid var(--black);
+  max-width: 38em;
+}
+.does li + li {
+  margin-top: 14px;
 }
 .install {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-top: 12px;
+  margin-top: 32px;
   padding: 10px 8px 10px 18px;
   background: var(--black);
   color: var(--light);
 }
+.install code span {
+  white-space: nowrap;
+}
 .install code {
-  overflow-wrap: anywhere;
   font-size: 0.9375rem;
 }
 .broke {
   margin: 16px 0 24px;
 }
-.broke div {
-  padding: 14px 0 18px;
-  border-top: 1px solid var(--black);
+.broke div + div {
+  margin-top: 24px;
+}
+.broke dd {
+  max-width: 38em;
 }
 .broke dt {
   margin-bottom: 4px;
@@ -539,9 +543,6 @@ td.wrong {
 
 /* Workstream */
 
-.halves h2 {
-  margin-bottom: 24px;
-}
 .talk-frame {
   display: block;
   position: relative;
@@ -559,14 +560,14 @@ td.wrong {
   left: 0;
   bottom: 0;
   padding: 12px 20px;
-  background: var(--light);
-  color: var(--black);
+  background: var(--black);
+  color: var(--light);
   font-weight: 650;
 }
 .talk-frame:hover .talk-play {
   text-decoration: underline;
 }
-.halves .caption {
+.body .caption {
   margin-top: 14px;
 }
 .flow-box {
@@ -586,17 +587,16 @@ td.wrong {
 }
 .flow-note {
   max-width: 22em;
-  color: var(--light);
 }
 .flow path {
   fill: none;
 }
 .flow-line {
-  stroke: #6b6b6b;
+  stroke: #d3d2cc;
   stroke-width: 6;
 }
 .flow-done {
-  stroke: var(--light);
+  stroke: var(--black);
   stroke-width: 6;
   stroke-dasharray: 1;
 }
@@ -606,27 +606,27 @@ td.wrong {
   stroke-dasharray: 7 7;
 }
 .flow-stop {
-  fill: var(--light);
+  fill: var(--black);
 }
 .flow-name {
-  fill: var(--light);
+  fill: var(--black);
   font: 650 20px var(--text);
 }
 .flow-text {
-  fill: var(--light);
+  fill: var(--black);
   font: 400 16px var(--text);
 }
 .flow-pack {
   offset-rotate: 0deg;
   offset-distance: 100%;
-  stroke: var(--black);
+  stroke: var(--light);
   stroke-width: 3;
 }
 .flow-pack-good {
-  fill: var(--light);
+  fill: var(--black);
 }
 .flow-pack-bad {
-  fill: var(--spark);
+  fill: var(--red);
 }
 .replay {
   min-height: 44px;
@@ -669,7 +669,7 @@ td.wrong {
   from { opacity: 0; }
 }
 @keyframes light {
-  from { fill: var(--quiet-line); }
+  from { fill: #d3d2cc; }
 }
 /* Moves, waits at each stage, moves on. */
 @keyframes stages {
@@ -691,44 +691,40 @@ td.wrong {
 
 /* Questions, writing, jobs, contact */
 
-.questions,
+.questions {
+  display: grid;
+  gap: 40px clamp(28px, 4vw, 56px);
+}
 .tools {
   display: grid;
-  gap: 32px var(--gap);
+  gap: 28px;
 }
 .questions dt {
   margin-bottom: 8px;
-  font: 400 clamp(1.75rem, 3.4vw, 2.375rem) / 1.05 var(--poster);
+  font: 400 clamp(1.625rem, 2.6vw, 2rem) / 1.08 var(--poster);
   text-wrap: balance;
 }
 .questions dd {
   max-width: 34em;
 }
 .rows {
-  margin-top: clamp(28px, 4vw, 48px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 52px;
   padding: 0;
   list-style: none;
 }
-.rows li {
-  display: grid;
-  gap: 4px 32px;
-  padding: 24px 0;
-  border-top: 1px solid var(--black);
-}
-.rows p {
-  max-width: 42em;
+.rows .when + div {
+  margin-top: 4px;
 }
 .rows h3 + p {
-  margin-top: 6px;
+  margin-top: 4px;
 }
-.rows .role {
-  margin: 0 0 6px;
-  font-weight: 600;
+.rows .role + p {
+  margin-top: 10px;
 }
 .tools {
   margin-top: 24px;
-  padding-top: 24px;
-  border-top: 3px solid var(--black);
 }
 .tools dt {
   margin-bottom: 6px;
@@ -785,9 +781,6 @@ td.wrong {
 /* Wider screens */
 
 @media (min-width: 640px) {
-  .rows li {
-    grid-template-columns: 200px minmax(0, 1fr);
-  }
   .questions {
     grid-template-columns: 1fr 1fr;
   }
@@ -805,8 +798,18 @@ td.wrong {
   .hero h1 {
     font-size: clamp(4rem, 7.4vw, 7.25rem);
   }
+  .aside {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+  /* The name waits while you read about it. */
+  .aside > h2 {
+    position: sticky;
+    top: 32px;
+  }
+  .aside > h2 + * {
+    padding-top: 10px;
+  }
   .intro,
-  .halves,
   .proof {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
@@ -818,9 +821,6 @@ td.wrong {
   }
   .lanes {
     height: 200px;
-  }
-  .tools {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .flow-wide {
     display: block;

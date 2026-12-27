@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useReducer, useRef } from "react";
+import { BURST } from "@/components/burst";
 
 /**
  * A drawing of what OmniCoreAgent does when its process is killed. It follows
@@ -240,7 +241,7 @@ export function CrashTest() {
           {s.killed && (
             <span className="burst" style={{ left: `${s.first * 100}%` }}>
               <svg viewBox="0 0 60 60" width="60" height="60">
-                <path d="M30 2 35 19 50 9 43 25 59 30 43 35 50 51 35 41 30 58 25 41 10 51 17 35 1 30 17 25 10 9 25 19Z" />
+                <path d={BURST} />
               </svg>
               <em>kill -9</em>
             </span>
