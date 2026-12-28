@@ -58,22 +58,22 @@ export const WORKSTREAM = {
   talkTitle: "Governed Contribution Infrastructure for Human Agent Work",
 } as const;
 
-export const QUESTIONS = [
+export const TASK_CRAFT = [
   {
-    ask: "Can it be solved with only what it gives you?",
-    why: "Versions that aren’t pinned, or something the task quietly expects from the machine, turn a benchmark into noise.",
+    what: "I make the grader redo the work.",
+    how: "It recalculates the result from what the agent actually made. The agent’s own numbers don’t count.",
   },
   {
-    ask: "Does the checker look at what really happened?",
-    why: "If it only reads the printed output, an agent can fake a pass. If it depends on timing, it passes today and fails tomorrow.",
+    what: "I try to cheat my own tests.",
+    how: "The right keywords shouldn’t be enough to pass, and honest work done in an unusual way shouldn’t fail. I try both on the grader.",
   },
   {
-    ask: "Can you follow every step?",
-    why: "A clean final answer can hide a write that happened twice, or a tool call that got lost in a crash.",
+    what: "I tune for real difficulty.",
+    how: "I read what the model did, step by step, to see whether it failed at the problem or at my wording.",
   },
   {
-    ask: "Would the same work get the same verdict later?",
-    why: "Not if the rules changed halfway through, or if nobody recorded which version of the grader ran.",
+    what: "I check that it holds up.",
+    how: "Everything the task needs is in it, versions are pinned, and the same work should get the same verdict later.",
   },
 ] as const;
 
@@ -124,11 +124,11 @@ export const JOBS = [
     when: "Jun 2026 to now",
     org: "Flow Research",
     role: "Engineering lead, Workstream (volunteer)",
-    text: "I designed Workstream and lead it: the architecture, the reviews and the merges.",
+    text: "I designed Workstream, infrastructure that takes work by people and their AI agents from a project’s rules to an accepted, recorded result. I lead the architecture, the reviews and the merges.",
   },
   {
     when: "Sep 2025 to now",
-    org: "Snorkel AI",
+    org: "An AI data company",
     role: "AI evaluation contributor and technical reviewer (contract)",
     text: "I write and review evaluation tasks for coding and engineering agents.",
   },

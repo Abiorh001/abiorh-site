@@ -10,7 +10,7 @@ import {
   JOBS,
   OMNICOREAGENT,
   PROFILE,
-  QUESTIONS,
+  TASK_CRAFT,
   TOOLS,
   WORKSTREAM,
   WRITING,
@@ -52,9 +52,10 @@ export default function HomePage() {
             <p className="lead">
               I’m Abiola, an AI agent infrastructure engineer in Nigeria. I make{" "}
               <a href="#projects">OmniCoreAgent</a>, an open-source runtime that
-              picks up an agent’s work after a crash. I also lead{" "}
-              <a href="#workstream">Workstream</a> as a volunteer, and I test the
-              tests that AI models are trained on.
+              picks up an agent’s work after a crash. As a volunteer I lead{" "}
+              <a href="#workstream">Workstream</a>, infrastructure for work that
+              people and their AI agents do together. I also test the tests that AI
+              models are trained on.
             </p>
             <p className="row">
               <a className="button" href="#contact">
@@ -180,17 +181,36 @@ export default function HomePage() {
             <h2 id="ws-title">Workstream</h2>
             <div className="body">
               <p className="lead">
-                When people and AI agents work on the same project, someone has to
-                check the work and remember who did what. Workstream does that. I
-                designed it and lead it as a volunteer at Flow Research. I own the
-                architecture, the reviews and the merges, and direct coding agents
-                for the code, including the Go and Rust parts.
+                Workstream is infrastructure for work that people and their AI agents
+                do together. It takes a piece of work from what a project asks for to
+                a result the project has accepted, and keeps a permanent record of how
+                it got there.
               </p>
               <p>
-                It has a Go command line tool with 164 commands, for Linux, macOS and
-                Windows, and an MCP server with 164 tools, so people and agents get
-                the same controls. It’s an MVP. Full end-to-end testing is planned
-                for January 2027.
+                Each project sets its own rules: what to hand in, which checks to run,
+                and whether a person has to review it. People do the work with
+                whatever tools they like. The kind of work can change, but the path
+                stays the same.
+              </p>
+              <p>
+                The rules are locked before anyone starts, so they can’t change while
+                you’re working. If the project updates them, they apply to new tasks,
+                or to yours when it’s sent back for changes.
+              </p>
+              <p>
+                A person always answers for the work. Their agent signs in as them, so
+                it can only do what they’re allowed to do.
+              </p>
+              <p>
+                I designed it and lead it as a volunteer at Flow Research. I own the
+                architecture, the reviews and the merges, and direct coding agents for
+                the code, including the Go and Rust parts.
+              </p>
+              <p>
+                It’s in alpha. Small test projects have gone through the whole path on
+                a live server, with and without a human reviewer. You can use it
+                through an API, a command line tool or an MCP server. There’s no web
+                app yet, and full end-to-end testing is planned for January 2027.
               </p>
               <p className="row">
                 <a className="plain" href={WORKSTREAM.repo}>
@@ -215,17 +235,21 @@ export default function HomePage() {
           <h2 id="eval-title">Testing the tests</h2>
           <div className="body">
             <p className="lead">
-              For Snorkel AI I write and review the tasks that coding and engineering
-              agents are tested and trained on: terminal work, machine learning
-              research, science and physical engineering. I’ve reviewed more than
-              1,000 of them. Of the 150 to 200 I wrote, 70 to 80% were accepted. I
-              ask every task four questions.
+              AI agents learn from tests and are judged by them, so a weak test
+              teaches the wrong thing. On contract for an AI data company, I build and
+              review those tests: terminal work, machine learning research, science
+              and physical engineering.
+            </p>
+            <p>
+              Writing one means building a small world: a problem, the place the agent
+              works in, a solution that proves it can be solved, and a grader that’s
+              hard to fool.
             </p>
             <dl className="questions">
-              {QUESTIONS.map((q) => (
-                <div key={q.ask}>
-                  <dt>{q.ask}</dt>
-                  <dd>{q.why}</dd>
+              {TASK_CRAFT.map((t) => (
+                <div key={t.what}>
+                  <dt>{t.what}</dt>
+                  <dd>{t.how}</dd>
                 </div>
               ))}
             </dl>

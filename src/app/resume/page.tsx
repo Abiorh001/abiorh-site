@@ -6,7 +6,7 @@ import { PROFILE, WORKSTREAM } from "@/data/profile";
 export const metadata: Metadata = {
   title: "Resume",
   description:
-    "One-page resume of Abiola Adeshina, AI agent infrastructure engineer: OmniCoreAgent, Workstream at Flow Research, and evaluation work for Snorkel AI.",
+    "One-page resume of Abiola Adeshina, AI agent infrastructure engineer: OmniCoreAgent, Workstream at Flow Research, and contract evaluation work for an AI data company.",
 };
 
 const JOBS = [
@@ -28,19 +28,20 @@ const JOBS = [
     title: "Engineering Lead (volunteer)",
     org: "Flow Research (open source)",
     when: "Jun 2026 – Present",
-    what: "Workstream, a platform that checks and records work done by people and AI agents",
+    what: "Workstream, infrastructure for work that people and their AI agents do together",
     link: "github.com/Flow-Research/workstream",
     points: [
-      "Designed the system: work is checked in an isolated microVM against locked rules, accepted by a reviewer or policy, and kept in a permanent record (FastAPI, Celery, PostgreSQL). In alpha on AWS; a full end-to-end test is planned for January 2027.",
+      "Designed the system: rules locked before work starts, checks in an isolated microVM, acceptance by a reviewer or by policy, and a permanent record (FastAPI, Celery, PostgreSQL). In alpha on AWS; a full end-to-end test is planned for January 2027.",
       "Lead the architecture, review and merges, and direct the coding agents that write most of the code. The system includes a Go CLI, a Rust checker service and an MCP server that a teammate started and I extended.",
     ],
   },
   {
     title: "AI Evaluation Contributor and Technical Reviewer (contract)",
-    org: "Snorkel AI",
+    org: "AI data company",
     when: "Sep 2025 – Present",
     points: [
-      "Completed 1,000+ technical reviews of LLM evaluation tasks. Wrote 150–200 tasks of my own in software engineering, ML research reproduction, STEM and physical engineering, with 70–80% accepted.",
+      "Wrote and reviewed LLM evaluation tasks in software, machine learning research, science and physical engineering.",
+      "Designed graders that recalculate the result instead of trusting the agent’s own numbers, and tested them with fake passes and with correct work done in unusual ways.",
       "Built Docker environments, reference solutions and automated verifiers (pytest, Bash) for post-training tasks, and checked repeated runs for flaky graders and reward hacking.",
     ],
   },
@@ -137,7 +138,8 @@ export default function ResumePage() {
             spending limits, sandboxes and evaluation. I test my open source runtime,
             OmniCoreAgent, by killing an agent right after a test payment and restarting
             it. Version 0.8.2 paid once in each of 30 runs. I have 3+ years of
-            professional Python and have reviewed 1,000+ evaluation tasks for Snorkel AI.
+            professional Python. On contract for an AI data company, I build and review
+            tests for AI agents.
           </p>
         </section>
 
