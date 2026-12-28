@@ -68,6 +68,13 @@ export default function HomePage() {
               <a className="plain" href={PROFILE.linkedin}>
                 LinkedIn
               </a>
+              <Link className="plain" href="/resume">
+                Resume
+              </Link>
+            </p>
+            <p className="open">
+              Open to senior, staff and founding roles. Remote from Nigeria (UTC+1), or
+              relocating.
             </p>
           </div>
           <Image
@@ -104,7 +111,7 @@ export default function HomePage() {
                 <tr>
                   <th scope="col">Payments per run, 30 of 30 runs</th>
                   <th scope="col">Earlier release</th>
-                  <th scope="col">Now</th>
+                  <th scope="col">Current release</th>
                 </tr>
               </thead>
               <tbody>
@@ -115,8 +122,8 @@ export default function HomePage() {
                 </tr>
                 <tr>
                   <th scope="row">With an approval rule</th>
-                  <td>1</td>
-                  <td>1</td>
+                  <td>1, then it waits for a person</td>
+                  <td>1, then it waits for a person</td>
                 </tr>
               </tbody>
             </table>
@@ -172,9 +179,11 @@ export default function HomePage() {
                 most of them with the fix.
               </p>
               <p>
-                I also ran it with up to 100 users at once and hit it with 11 kinds of
-                failure, including killed servers and a killed database, using a
-                scripted model. No approved action ran twice.
+                I also hit it with 11 kinds of failure, including killed servers, a
+                killed database and a model provider that stopped answering. Across
+                1,406 runs, no approved action ran twice and none was left stuck. With
+                up to 100 users at once, it finished all 2,669 runs it let in. Both
+                were done in a support desk test app with a scripted model.
               </p>
               <p>
                 Then a real one. An agent was fixing a failing test in this project on
@@ -183,10 +192,11 @@ export default function HomePage() {
                 which I merged.
               </p>
               <p>
-                On 10 official{" "}
-                <a href={OMNICOREAGENT.terminalBench}>Terminal-Bench 2.0</a> tasks it
-                passed 9, level with Harbor’s own agent, Terminus-2, on the same model.
-                That’s one run per task, at about 1.3¢ more each.
+                Ten official{" "}
+                <a href={OMNICOREAGENT.terminalBench}>Terminal-Bench 2.0</a> tasks
+                exposed four problems. I fixed them, then it passed 9 of the 10, level
+                with Harbor’s own agent, Terminus-2, on the same model. That’s one run
+                per task, at about 1.3¢ more each.
               </p>
             </div>
           </div>
@@ -205,23 +215,14 @@ export default function HomePage() {
               </p>
               <p>
                 Each project sets its own rules: what to hand in, which checks to run,
-                and whether a person has to review it. People do the work with
-                whatever tools they like. The kind of work can change, but the path
-                stays the same.
-              </p>
-              <p>
-                The rules are locked before anyone starts, so they can’t change while
-                you’re working. If the project updates them, they apply to new tasks,
-                or to yours when it’s sent back for changes.
-              </p>
-              <p>
-                A person always answers for the work. Their agent signs in as them, so
-                it can only do what they’re allowed to do.
+                and whether a person has to review it. They’re locked before anyone
+                starts. A person always answers for the work, and their agent signs in
+                as them, so it can only do what they’re allowed to do.
               </p>
               <p>
                 I own the architecture: identity and permissions, locked project
-                rules, submissions nobody can alter, checks in isolated microVMs,
-                review and the permanent record. I also own the reviews and the merges
+                rules, a fixed copy of every submission, checks in isolated microVMs,
+                review and the permanent record. I also lead the reviews and the merges
                 across a Python API, a Go command line tool, a Rust checker service and
                 an MCP server, and direct the coding agents that build them.
               </p>
@@ -242,7 +243,7 @@ export default function HomePage() {
               <div className="talk">
                 <TalkVideo />
                 <p className="caption">
-                  I presented the whole design at SysConf 2026.
+                  I presented the design at SysConf 2026.
                 </p>
               </div>
             </div>
@@ -250,7 +251,7 @@ export default function HomePage() {
           <WorkFlow />
         </section>
 
-        <section className="band aside" aria-labelledby="eval-title">
+        <section id="testing" className="band aside" aria-labelledby="eval-title">
           <h2 id="eval-title">Testing the tests</h2>
           <div className="body">
             <p className="lead">
@@ -260,9 +261,9 @@ export default function HomePage() {
               machine learning, STEM and physical engineering.
             </p>
             <p>
-              I build the whole thing: the problem, a Docker environment that anyone
-              can reproduce, a solution that proves it can be solved, and verifiers
-              that score the work the same way every time. Then I attack my own
+              I build the whole thing: the problem, a reproducible Docker environment,
+              a solution that proves it can be solved, and verifiers that score the
+              work the same way every time. Then I attack my own
               graders, looking for reward hacking, flaky tests and good work that would
               be failed unfairly.
             </p>

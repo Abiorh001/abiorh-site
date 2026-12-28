@@ -3,10 +3,35 @@ import Link from "next/link";
 import { PrintButton } from "@/components/PrintButton";
 import { PROFILE, WORKSTREAM } from "@/data/profile";
 
+const description =
+  "One-page resume of Abiola Adeshina, AI agent infrastructure engineer: OmniCoreAgent, Workstream at Flow Research, and evaluation work as an independent contractor for Snorkel AI.";
+
+const PREVIEW = {
+  url: "/opengraph-image.png",
+  width: 1200,
+  height: 630,
+  alt: "Abiola Adeshina, AI agent infrastructure engineer: I build what AI agents run on, then crash it until it holds.",
+};
+
 export const metadata: Metadata = {
   title: "Resume",
-  description:
-    "One-page resume of Abiola Adeshina, AI agent infrastructure engineer: OmniCoreAgent, Workstream at Flow Research, and evaluation work as an independent contractor for Snorkel AI.",
+  description,
+  openGraph: {
+    title: "Resume, Abiola Adeshina",
+    description,
+    url: "https://abiorh.com/resume",
+    siteName: "Abiola Adeshina",
+    locale: "en_US",
+    type: "website",
+    images: [PREVIEW],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [PREVIEW],
+    title: "Resume, Abiola Adeshina",
+    description,
+    creator: "@abiorhmangana",
+  },
 };
 
 const JOBS = [
@@ -17,11 +42,11 @@ const JOBS = [
     what: "OmniCoreAgent, a Python runtime for AI agents",
     link: "github.com/omnirexflora-labs/omnicoreagent",
     points: [
-      "Designed and built the runtime: durable runs, a policy engine, budgets, sandboxed code execution, tools and MCP, sub-agents, background agents, memory, context management, tracing and an HTTP server. Works across LLM providers.",
-      "Durable execution: logs every tool call before it runs, with checkpoints in PostgreSQL, SQLite, Redis or MongoDB. I killed a live server right after an agent pushed a fix to GitHub: it resumed, didn’t push again, and opened one pull request, which I merged.",
+      "Reliability: in 1,406 test runs hit by 11 kinds of failure, like killed servers and a killed database, no approved action ran twice and none got stuck. Finished all 2,669 runs it admitted at up to 100 concurrent users. (Support desk test app, scripted model.)",
+      "Crash recovery: logs every tool call before it runs, with checkpoints in PostgreSQL, SQLite, Redis or MongoDB. I killed a live server right after an agent pushed a fix to GitHub: it resumed, didn’t push again, and opened one pull request, which I merged.",
+      "Evaluation: fixed four problems that 10 Terminal-Bench 2.0 tasks exposed, then passed 9 of them (one run each), level with Harbor’s Terminus-2 on the same model, at about 1.3 cents more a task.",
       "Governance: policies that allow a tool call, block it or ask a person, human approvals that can wait and resume in another process, and dollar and token budgets shared by concurrent runs and checked before every model call.",
-      "Evaluation and observability: traces every run, with export to OpenTelemetry, LangSmith and ATIF. Passed 9 of 10 Terminal-Bench 2.0 tasks (one run each), level with Harbor’s Terminus-2 on the same model, at about 1.3 cents more a task.",
-      "Reliability: load-tested with up to 100 concurrent users and 11 kinds of injected failure, including killed servers and databases (scripted model). No approved action ran twice. Published 69 findings, most with the fix.",
+      "Designed and built the whole runtime: sub-agents, background agents, sandboxed code execution, tools and MCP, memory, context management, an HTTP server, and traces for OpenTelemetry, LangSmith and ATIF. Keep a public log of 69 findings.",
     ],
   },
   {
@@ -74,23 +99,36 @@ const JOBS = [
 const SKILLS = [
   [
     "Agents",
-    "multi-agent systems, durable execution, human-in-the-loop, guardrails, tool calling, Model Context Protocol (MCP), RAG",
+    "agent frameworks, multi-agent orchestration, human-in-the-loop, guardrails, Model Context Protocol (MCP), RAG",
   ],
   [
     "Evaluation and observability",
     "Terminal-Bench, Harbor, post-training tasks (RLVR), pytest, OpenTelemetry, Prometheus, Grafana",
   ],
   [
-    "Backend",
-    "FastAPI, asyncio, PostgreSQL, Redis, MongoDB, Celery, RabbitMQ, Docker, AWS, Linux, GitHub Actions (CI/CD)",
+    "Systems and backend",
+    "concurrency, FastAPI, asyncio, PostgreSQL, Redis, MongoDB, Celery, RabbitMQ, Docker, AWS, CI/CD",
   ],
   [
     "Languages",
-    "Python (3+ years, professional), Bash; Go, Rust and TypeScript with coding agents",
+    "Python (3+ years, professional), Bash on Linux; Go, Rust and TypeScript with coding agents",
   ],
 ];
 
 const show = (url: string) => url.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "");
+
+// Keep hyphenated names on one line. Some software drops a hyphen at the end of
+// a line in a PDF, and "Terminal-Bench" would be read as "TerminalBench".
+const whole = (text: string) =>
+  text.split(/([\w/]+(?:-\w+)+)/).map((part, i) =>
+    i % 2 ? (
+      <span key={i} className="whole">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  );
 
 export default function ResumePage() {
   return (
@@ -136,9 +174,10 @@ export default function ResumePage() {
           <p>
             I build the systems that let AI agents do real work reliably, and the
             evaluations that show whether the work is correct. I created OmniCoreAgent,
-            an open source agent runtime, designed Workstream, infrastructure for people
-            and AI agents to work on the same projects, and author evaluation tasks for
-            Snorkel AI as an independent contractor. 3+ years of professional Python.
+            an open source agent runtime, designed Workstream, where people and AI agents
+            work on the same projects, and author evaluation tasks for Snorkel AI as an
+            independent contractor. My field: distributed systems and durable
+            execution.
           </p>
         </section>
 
@@ -159,7 +198,7 @@ export default function ResumePage() {
               )}
               <ul>
                 {job.points.map((point) => (
-                  <li key={point}>{point}</li>
+                  <li key={point}>{whole(point)}</li>
                 ))}
               </ul>
             </article>
@@ -170,7 +209,7 @@ export default function ResumePage() {
           <h2>Skills</h2>
           {SKILLS.map(([what, items]) => (
             <p key={what}>
-              <strong>{what}:</strong> {items}
+              <strong>{what}:</strong> {whole(items)}
             </p>
           ))}
         </section>

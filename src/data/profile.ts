@@ -24,11 +24,11 @@ export const OMNICOREAGENT = {
   does: [
     {
       what: "Durable runs.",
-      how: "Every tool call is written down before it runs, so a run can pause, resume, or carry on in another process after a crash. It works with PostgreSQL, SQLite, Redis or MongoDB.",
+      how: "Every tool call is written down before it runs. With that log in PostgreSQL, SQLite, Redis or MongoDB, a run can pause, resume, or carry on in another process after a crash.",
     },
     {
       what: "Policies.",
-      how: "Each tool call is allowed, blocked, or put to a person first.",
+      how: "You set the rules, and each tool call is allowed, blocked, or put to a person first.",
     },
     {
       what: "Budgets.",
@@ -66,11 +66,11 @@ export const OMNICOREAGENT = {
     },
     {
       broke: "Two processes spent from one budget, and some of the spending wasn’t counted.",
-      fix: "Now the one that loses the race waits its turn. In the test after that, two processes recorded 600 costs on one Postgres budget, and every one landed once.",
+      fix: "I made the one that loses the race wait its turn. In the test after that, two processes recorded 600 costs on one Postgres budget, and every one landed once. Since then, each change is a single guarded step.",
     },
     {
       broke: "A sandbox was killed, and it looked like a slow command.",
-      fix: "The runtime now asks whether the sandbox is still alive. If it isn’t, it opens a new one and tells the model.",
+      fix: "With Docker and E2B, the runtime now asks whether the sandbox is still alive. If it isn’t, it opens a new one and tells the model.",
     },
   ],
 } as const;
@@ -146,6 +146,12 @@ export const WRITING = [
 
 export const JOBS = [
   {
+    when: "Mar 2025 to now",
+    org: "OmniRexflora Labs",
+    role: "Creator and maintainer, OmniCoreAgent (open source)",
+    text: "I designed the runtime, I maintain it, and I test it by breaking it, then publish what I find and how I fixed it.",
+  },
+  {
     when: "Jun 2026 to now",
     org: "Flow Research",
     role: "Engineering lead, Workstream (volunteer)",
@@ -191,6 +197,6 @@ export const TOOLS = [
   {
     what: "Directing coding agents",
     items:
-      "Go, Rust, TypeScript and SQL. I own the design and the review.",
+      "Go, Rust and TypeScript. I own the design and the review.",
   },
 ] as const;

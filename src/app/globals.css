@@ -54,8 +54,12 @@ a {
 }
 html {
   background: var(--light);
-  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 body {
   margin: 0;
@@ -101,7 +105,8 @@ code {
   font-variant-ligatures: none;
 }
 :focus-visible {
-  outline: 3px solid currentColor;
+  /* The page's own colour, because a filled button's text is the background's. */
+  outline: 3px solid var(--front, var(--black));
   outline-offset: 4px;
 }
 ::selection {
@@ -218,6 +223,7 @@ code {
 }
 .black,
 .grey,
+.install,
 .lost {
   --front: var(--light);
   --back: var(--black);
@@ -288,10 +294,20 @@ code {
 .hero .row {
   margin-top: 24px;
 }
+.open {
+  margin-top: 16px;
+}
 .portrait {
   display: block;
   width: 100%;
   height: auto;
+}
+@media (max-width: 899px) {
+  .portrait {
+    max-height: 560px;
+    object-fit: cover;
+    object-position: 50% 0;
+  }
 }
 
 /* The headline is killed halfway. The empty space is the crash, and the second
@@ -334,11 +350,9 @@ code {
   padding: 0;
 }
 .versions legend {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
+  padding: 0;
+  font-weight: 650;
+  font-size: 1.25rem;
 }
 .versions label {
   display: inline-flex;
@@ -406,6 +420,10 @@ code {
   font: 400 1.125rem/1.4 var(--code);
   white-space: nowrap;
 }
+.burst em.before {
+  left: auto;
+  right: 64px;
+}
 @media (prefers-reduced-motion: no-preference) {
   .burst svg {
     animation: burst 0.35s cubic-bezier(0.2, 1.6, 0.4, 1);
@@ -450,6 +468,9 @@ code {
   max-width: 32em;
   font-size: 1.1875rem;
   line-height: 1.5;
+}
+.say p:focus {
+  outline: none;
 }
 .say .row {
   margin-top: 12px;
@@ -917,6 +938,9 @@ td.wrong {
 .resume section > p + p {
   margin-top: 6px;
 }
+.whole {
+  white-space: nowrap;
+}
 .resume strong {
   font-weight: 650;
 }
@@ -976,6 +1000,7 @@ td.wrong {
   .resume-job {
     display: flex;
     flex-wrap: wrap;
+    align-items: baseline;
     justify-content: space-between;
     gap: 0 12pt;
     margin-bottom: 1pt;
