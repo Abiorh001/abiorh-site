@@ -142,8 +142,8 @@ export default function HomePage() {
             </p>
             <p>
               It’s been used in a real product too. I built the food recognition and
-              inventory APIs for <a href={SANTRY}>Santry</a>, a kitchen app that’s now
-              on the App Store, with it.
+              inventory APIs on it for <a href={SANTRY}>Santry</a>, a kitchen app
+              that’s now on the App Store.
             </p>
             <div>
               <h3>What it does</h3>

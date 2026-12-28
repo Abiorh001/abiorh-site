@@ -44,7 +44,7 @@ const JOBS = [
     link: "github.com/omnirexflora-labs/omnicoreagent",
     points: [
       "Reliability: in 1,406 test runs hit by 11 kinds of failure, like killed servers and a killed database, no approved action ran twice and none got stuck. Finished all 2,669 runs it admitted at up to 100 concurrent users. (Support desk test app, scripted model.)",
-      "Used in a real product: built the food recognition and inventory APIs for Santry, a kitchen app now on the App Store, with it.",
+      "Used in a real product: built Santry’s food recognition and inventory APIs on it. The kitchen app is now on the App Store.",
       "Crash recovery: logs every tool call before it runs, with checkpoints in PostgreSQL, SQLite, Redis or MongoDB. I killed a live server right after an agent pushed a fix to GitHub: it resumed, didn’t push again, and opened one pull request, which I merged.",
       "Evaluation: fixed four problems that 10 Terminal-Bench 2.0 tasks exposed, then passed 9 of them (one run each), level with Harbor’s Terminus-2 on the same model, at about 1.3 cents more a task.",
       "Governance: policies that allow a tool call, block it or ask a person, human approvals that can wait and resume in another process, and dollar and token budgets shared by concurrent runs and checked before every model call.",
