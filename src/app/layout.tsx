@@ -30,7 +30,7 @@ const code = Fragment_Mono({
 
 const title = "Abiola Adeshina, AI agent infrastructure engineer";
 const description =
-  "AI agent infrastructure engineer. I created OmniCoreAgent, an open-source runtime for AI agents, and I build evaluations that show whether their work is correct.";
+  "AI agent infrastructure engineer. I created OmniCoreAgent, open-source infrastructure for building any kind of AI agent, and Workstream, governed contribution infrastructure for people and AI agents. I build evaluations that show whether an agent’s work is correct.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://abiorh.com"),

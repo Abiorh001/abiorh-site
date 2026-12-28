@@ -7,8 +7,8 @@ const PLAY_MS = 11600;
 const STOPS = [
   { name: "Rules", text: ["The project sets them,", "then they’re locked"] },
   { name: "Claim", text: ["A person takes the task,", "with or without an agent"] },
-  { name: "Submit", text: ["The exact files are", "kept and can’t change"] },
-  { name: "Checks", text: ["The project’s checks", "run on those files"] },
+  { name: "Submit", text: ["It passes a first check,", "then the files are saved"] },
+  { name: "Checks", text: ["The work itself is tested", "against the locked rules"] },
   { name: "Decision", text: ["A reviewer accepts it, or", "the project’s policy does"] },
   { name: "Record", text: ["Who did what, under", "which rules, for good"] },
 ];
@@ -54,7 +54,7 @@ function Drawing({ l, run }: { l: Layout; run: number }) {
       viewBox={l.box}
       className={`flow flow-${l.id}${run ? " flow-go" : ""}`}
       role="img"
-      aria-label="Every piece of work takes the same path. The project sets its rules and they’re locked. A person claims the task, with or without an agent. They submit, and the exact files are saved. The project’s own checks run on those files. A reviewer or the project’s policy accepts the work, and it goes on the permanent record. Work that isn’t right yet goes back for changes and is submitted again."
+      aria-label="Every piece of work takes the same path. The project sets its rules and they’re locked. A person claims the task, with or without an agent. They submit, and if the work passes a first check, the exact files are saved. The project’s own checks then test those files against the locked rules. A reviewer or the project’s policy accepts the work, and it goes on the permanent record. Work that isn’t right yet goes back for changes and is submitted again."
     >
       <path className="flow-back" d={l.back} />
       <path className="flow-line" d={l.path} />

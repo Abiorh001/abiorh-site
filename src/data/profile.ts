@@ -12,6 +12,9 @@ export const PROFILE = {
   x: "https://x.com/abiorhmangana",
 } as const;
 
+// The kitchen app Abiola built on OmniCoreAgent. They may have changed it since.
+export const SANTRY = "https://apps.apple.com/app/id6754903453";
+
 export const OMNICOREAGENT = {
   repo: "https://github.com/omnirexflora-labs/omnicoreagent",
   pypi: "https://pypi.org/project/omnicoreagent/",
@@ -24,14 +27,70 @@ export const OMNICOREAGENT = {
   realRun: "https://github.com/omnirexflora-labs/omnicoreagent/pull/252",
   terminalBench:
     "https://github.com/omnirexflora-labs/omnicoreagent/tree/main/benchmarks/terminal-bench",
+  steward: "https://github.com/omnirexflora-labs/omnicoreagent/tree/main/apps/steward",
+  // What a persistent agent needs. Sources: docs/core-concepts/background-agents,
+  // durable-runs, workspace-memory and docs/how-to-guides/outcomes-and-training.
+  stays: [
+    {
+      what: "It wakes up by itself.",
+      how: "On a schedule, at a set time, or when an event arrives. If it was down when a job was due, it runs the job when it’s back.",
+    },
+    {
+      what: "It survives a restart.",
+      how: "Connect a database, and its progress is saved there step by step. If the server dies, another worker carries on from the last saved step.",
+    },
+    {
+      what: "You can talk to it while it works.",
+      how: "Send it a message and it reads it at its next step. Or stop it there, and resume it later.",
+    },
+    {
+      what: "It can wait for you.",
+      how: "When it needs a person’s approval or more budget, it pauses and lets go of its worker. The answer can come hours later.",
+    },
+    {
+      what: "It can learn, and you approve what it learns.",
+      how: "Turn this on and it goes over its own runs at night, starting with what failed and what you corrected. It suggests changes to its memory, and by default a person approves them first.",
+    },
+    {
+      what: "Its results can come in later.",
+      how: "A pull request may be merged days after the run ended. You can add that result to the run that earned it, and use it for evaluation or training.",
+    },
+  ],
+  builds: [
+    {
+      what: "A vertical AI application.",
+      how: "A product for one field, with its own tools and rules. During a contract, I built the food recognition and inventory APIs of a kitchen app this way.",
+      link: { label: "See Santry on the App Store", href: SANTRY },
+    },
+    {
+      what: "An assistant people talk to.",
+      how: "The repo has a support desk as an example, where every refund waits for a person’s yes. It’s the app I run my failure tests on.",
+      link: {
+        label: "See the support desk",
+        href: "https://github.com/omnirexflora-labs/omnicoreagent/tree/main/apps/support_desk",
+      },
+    },
+    {
+      what: "An agent for one job in a terminal.",
+      how: "Give it an instruction from the command line or in CI. It does the job, saves the record of every step and exits. That’s how it ran on Terminal-Bench.",
+    },
+    {
+      what: "A persistent agent.",
+      how: "One that keeps a standing job and wakes up by itself to do it. More on that below.",
+    },
+  ],
   does: [
     {
       what: "Durable runs.",
-      how: "Keep the log of tool calls in PostgreSQL, SQLite, Redis or MongoDB, and a run can pause, resume, or carry on in another process after a crash.",
+      how: "Connect a database and every step is saved there. A run can pause, resume, or carry on in another process after a crash.",
+    },
+    {
+      what: "Memory.",
+      how: "Conversations can be kept in PostgreSQL, SQLite, Redis or MongoDB. Large results are moved out of the prompt, so long jobs still fit.",
     },
     {
       what: "Policies.",
-      how: "You set the rules, and each tool call is allowed, blocked, or sent to a person first.",
+      how: "You set the rules, and each tool call is allowed, blocked, or sent to a person first. The person can also correct the call before it runs.",
     },
     {
       what: "Budgets.",
@@ -39,19 +98,15 @@ export const OMNICOREAGENT = {
     },
     {
       what: "Sandboxes.",
-      how: "Commands run in Docker, E2B, Modal, Daytona or Vercel, with the network off by default, and code the model writes runs in its own sandbox, Monty.",
+      how: "Commands run in Docker, E2B, Modal, Daytona or Vercel, with the network off by default. A hosted sandbox is tested from inside, and refused if it can still reach the internet.",
     },
     {
-      what: "Models, tools and MCP.",
-      how: "It works across model providers. The agent gets your Python functions and MCP servers from one catalog.",
+      what: "Code mode.",
+      how: "The model can write one short program that calls your tools, instead of calling them one at a time. Each call inside it is still checked against your policy.",
     },
     {
       what: "Teams of agents.",
-      how: "A run can hand work to sub-agents, and background agents start on a schedule or an event.",
-    },
-    {
-      what: "Memory and context.",
-      how: "Agents keep session memory, and large tool results are moved out of the prompt.",
+      how: "A run can hand parts of the job to sub-agents. They share its budget, and each can have its own model, tools and tighter rules.",
     },
     {
       what: "A full record.",
@@ -78,13 +133,38 @@ export const OMNICOREAGENT = {
   ],
 } as const;
 
-// The kitchen app Abiola built on OmniCoreAgent. They may have changed it since.
-export const SANTRY = "https://apps.apple.com/app/id6754903453";
-
 export const WORKSTREAM = {
   repo: "https://github.com/Flow-Research/workstream",
   cli: "https://github.com/Flow-Research/workstream/blob/main/docs/cli_command_reference.md",
   example: "https://github.com/Flow-Research/garden/pull/287",
+  // Sources: README, docs/workstream_reference.md, docs/roadmap_status.md, and the
+  // hosted drills of 6 November, 5 December and 15 December 2026 in the repo.
+  trust: [
+    {
+      what: "The rules can’t move under you.",
+      how: "Each project’s rules are locked before the work starts, and every version handed in is judged by the rules it was made under. A later change to the rules never reaches back.",
+    },
+    {
+      what: "Broken work is stopped early.",
+      how: "A first round of checks runs before anything counts as submitted. If it fails, the contributor gets the reasons and can fix it, and no reviewer’s time is spent.",
+    },
+    {
+      what: "Checks don’t accept the work.",
+      how: "A second round runs on the saved files, in isolated microVMs. The checks are plain code, and a project can use a model as a judge too. Accepting the work is a separate step: a reviewer does it, or a policy the project approved.",
+    },
+    {
+      what: "A person answers for the work.",
+      how: "Agents can do as much of it as you like. But a person claims the task and is accountable for what’s handed in, and nobody reviews their own work.",
+    },
+    {
+      what: "Work can be sent back.",
+      how: "It goes back with specific findings. The next version can’t be accepted until the blocking ones are settled, and every version stays on record.",
+    },
+    {
+      what: "Agents can use it too.",
+      how: "There’s an API, a command line tool with its own terminal screen, and an MCP server. Working through a person’s login, an agent can read the rules, claim a task and hand in the work.",
+    },
+  ],
   talk: "https://youtu.be/1Y1q_zqmRu4",
   talkId: "1Y1q_zqmRu4",
   talkTitle: "Governed Contribution Infrastructure for Human Agent Work",
@@ -147,7 +227,7 @@ export const JOBS = [
     when: "Mar 2025 to now",
     org: "OmniRexflora Labs",
     role: "Founder. Creator and maintainer of OmniCoreAgent (open source)",
-    text: "I designed it, built most of it and maintain it.",
+    text: "Agent infrastructure for building any kind of agent. I designed it, built most of it and maintain it.",
   },
   {
     when: "Sep 2025 to now",
@@ -159,7 +239,7 @@ export const JOBS = [
     when: "Jun 2026 to now",
     org: "Flow Research",
     role: "Engineering lead, Workstream (volunteer)",
-    text: "I lead the architecture, the reviews and the merges.",
+    text: "Governed contribution infrastructure. I designed it from scratch, and I lead the architecture, the reviews and the merges.",
   },
   {
     when: "Aug 2025 to Mar 2026",
@@ -191,7 +271,7 @@ export const TOOLS = [
   {
     what: "For agents",
     items:
-      "Model Context Protocol, tool calling, durable runs, policies and approvals, Harbor, ATIF, OpenTelemetry, retrieval, and sandboxes: Docker, E2B, Modal, Monty and Smol microVM.",
+      "Model Context Protocol, tool calling, persistent agents, durable runs, policies and approvals, Harbor, ATIF, OpenTelemetry, retrieval, and sandboxes: Docker, E2B, Modal, Monty and Smol microVM.",
   },
   {
     what: "Coding agents",
