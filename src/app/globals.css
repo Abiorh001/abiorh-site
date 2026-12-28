@@ -165,9 +165,6 @@ code {
 .body > p + p {
   margin-top: -28px;
 }
-.body > p.row {
-  margin-top: -32px;
-}
 
 .intro {
   display: grid;
@@ -189,6 +186,9 @@ code {
 }
 .body p.row {
   margin-top: 12px;
+}
+.body > p.row {
+  margin-top: -32px;
 }
 .plain {
   display: inline-flex;
@@ -350,7 +350,13 @@ code {
 .versions input {
   width: 20px;
   height: 20px;
-  accent-color: var(--light);
+  margin: 0;
+  appearance: none;
+  border: 2px solid var(--light);
+  border-radius: 50%;
+}
+.versions input:checked {
+  background: radial-gradient(circle, var(--light) 5px, transparent 5.5px);
 }
 .versions input:checked + span {
   font-weight: 650;
@@ -808,7 +814,7 @@ td.wrong {
     padding: 24px 32px 56px var(--side);
   }
   .hero h1 {
-    font-size: clamp(4rem, 7.4vw, 7.25rem);
+    font-size: clamp(3.75rem, 6.9vw, 6.75rem);
   }
   .aside {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
