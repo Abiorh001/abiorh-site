@@ -61,15 +61,15 @@ export const WORKSTREAM = {
 export const TASK_CRAFT = [
   {
     what: "I make the grader redo the work.",
-    how: "It recalculates the result from what the agent actually made. The agent’s own numbers don’t count.",
+    how: "It recalculates the result from what the agent actually made, then checks the agent’s own numbers against that. Nothing is taken on trust.",
   },
   {
     what: "I try to cheat my own tests.",
-    how: "The right keywords shouldn’t be enough to pass, and honest work done in an unusual way shouldn’t fail. I try both on the grader.",
+    how: "The right keywords alone shouldn’t pass, and honest work done in an unusual way shouldn’t fail. If a list of random words can get through, I rebuild the check around numbers the grader can recalculate.",
   },
   {
     what: "I tune for real difficulty.",
-    how: "I read what the model did, step by step, to see whether it failed at the problem or at my wording.",
+    how: "I read the model’s steps to see whether it failed at the problem or at my wording. If it was my wording, I fix the task.",
   },
   {
     what: "I check that it holds up.",
