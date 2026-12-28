@@ -6,7 +6,7 @@ import { PROFILE, WORKSTREAM } from "@/data/profile";
 export const metadata: Metadata = {
   title: "Resume",
   description:
-    "One-page resume of Abiola Adeshina, AI agent infrastructure engineer: OmniCoreAgent, Workstream at Flow Research, and contract evaluation work for Snorkel AI.",
+    "One-page resume of Abiola Adeshina, AI agent infrastructure engineer: OmniCoreAgent, Workstream at Flow Research, and contract evaluation work for an AI data company.",
 };
 
 const JOBS = [
@@ -37,7 +37,7 @@ const JOBS = [
   },
   {
     title: "AI Evaluation Contributor and Technical Reviewer (contract)",
-    org: "Snorkel AI",
+    org: "AI data company",
     when: "Sep 2025 – Present",
     points: [
       "Wrote and reviewed LLM evaluation tasks in software, machine learning research, science and physical engineering.",
@@ -138,8 +138,8 @@ export default function ResumePage() {
             spending limits, sandboxes and evaluation. I test my open source runtime,
             OmniCoreAgent, by killing an agent right after a test payment and restarting
             it. Version 0.8.2 paid once in each of 30 runs. I have 3+ years of
-            professional Python. On contract for Snorkel AI, I build and review tests that
-            AI agents learn from.
+            professional Python. On contract for an AI data company, I build and review
+            tests for AI agents.
           </p>
         </section>
 

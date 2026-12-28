@@ -128,7 +128,7 @@ export const JOBS = [
   },
   {
     when: "Sep 2025 to now",
-    org: "Snorkel AI",
+    org: "An AI data company",
     role: "AI evaluation contributor and technical reviewer (contract)",
     text: "I write and review evaluation tasks for coding and engineering agents.",
   },
