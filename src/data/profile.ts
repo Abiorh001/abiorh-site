@@ -128,9 +128,9 @@ export const JOBS = [
   },
   {
     when: "Sep 2025 to now",
-    org: "An AI data company",
-    role: "AI evaluation contributor and technical reviewer (contract)",
-    text: "I write and review evaluation tasks for coding and engineering agents.",
+    org: "Snorkel AI",
+    role: "AI evaluation contributor and technical reviewer (independent contractor)",
+    text: "Project-based work through the Snorkel Expert Community. I build and review evaluation tasks for AI agents: Terminal-Bench-style terminal tasks, machine learning, STEM and physical engineering.",
   },
   {
     when: "Aug 2025 to Mar 2026",
