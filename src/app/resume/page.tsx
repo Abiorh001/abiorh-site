@@ -6,7 +6,7 @@ import { PROFILE, WORKSTREAM } from "@/data/profile";
 export const metadata: Metadata = {
   title: "Resume",
   description:
-    "One-page resume of Abiola Adeshina, AI agent infrastructure engineer: OmniCoreAgent, Workstream at Flow Research, and contract evaluation work for an AI data company.",
+    "One-page resume of Abiola Adeshina, AI agent infrastructure engineer: OmniCoreAgent, Workstream at Flow Research, and evaluation work as an independent contractor for Snorkel AI.",
 };
 
 const JOBS = [
@@ -36,13 +36,13 @@ const JOBS = [
     ],
   },
   {
-    title: "AI Evaluation Contributor and Technical Reviewer (contract)",
-    org: "AI data company",
+    title: "AI Evaluation Contributor and Technical Reviewer",
+    org: "Snorkel AI (independent contractor)",
     when: "Sep 2025 – Present",
     points: [
-      "Wrote and reviewed LLM evaluation tasks in software, machine learning research, science and physical engineering.",
+      "Wrote and reviewed LLM evaluation tasks: Terminal-Bench-style terminal tasks, machine learning, STEM and physical engineering. Project-based work through the Snorkel Expert Community.",
       "Designed graders that recalculate the result and check the agent’s own numbers against it, and tested them with fake passes and with correct work done in unusual ways.",
-      "Built Docker environments, reference solutions and automated verifiers (pytest, Bash) for post-training tasks, and checked repeated runs for flaky graders and reward hacking.",
+      "Built Docker environments, reference solutions and pytest verifiers, and checked for flaky graders and reward hacking.",
     ],
   },
   {
@@ -138,8 +138,8 @@ export default function ResumePage() {
             spending limits, sandboxes and evaluation. I test my open source runtime,
             OmniCoreAgent, by killing an agent right after a test payment and restarting
             it. Version 0.8.2 paid once in each of 30 runs. I have 3+ years of
-            professional Python. On contract for an AI data company, I build and review
-            tests for AI agents.
+            professional Python. I build and review AI agent tests for Snorkel AI as an
+            independent contractor.
           </p>
         </section>
 

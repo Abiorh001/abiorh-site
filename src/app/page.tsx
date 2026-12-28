@@ -236,9 +236,9 @@ export default function HomePage() {
           <div className="body">
             <p className="lead">
               AI agents learn from tests and are judged by them, so a weak test
-              teaches the wrong thing. On contract for an AI data company, I build and
-              review those tests: terminal work, machine learning research, science
-              and physical engineering.
+              teaches the wrong thing. As an independent contractor for Snorkel AI, I
+              build and review those tests: terminal tasks, machine learning, STEM and
+              physical engineering.
             </p>
             <p>
               Writing one means building a small world: a problem, the place the agent
