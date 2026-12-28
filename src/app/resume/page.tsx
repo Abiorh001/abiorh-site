@@ -6,7 +6,7 @@ import { PROFILE, WORKSTREAM } from "@/data/profile";
 export const metadata: Metadata = {
   title: "Resume",
   description:
-    "One-page resume of Abiola Adeshina, AI agent infrastructure engineer: OmniCoreAgent, Workstream at Flow Research, and evaluation work for Snorkel AI.",
+    "One-page resume of Abiola Adeshina, AI agent infrastructure engineer: OmniCoreAgent, Workstream at Flow Research, and contract evaluation work for Snorkel AI.",
 };
 
 const JOBS = [
