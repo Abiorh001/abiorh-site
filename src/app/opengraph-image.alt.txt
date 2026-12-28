@@ -1,1 +1,1 @@
-Abiola Adeshina, AI agent infrastructure engineer: I crash AI agents in the middle of a payment, then fix what breaks.
+Abiola Adeshina, AI agent infrastructure engineer: I build what AI agents run on, then crash it until it holds.

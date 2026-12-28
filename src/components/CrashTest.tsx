@@ -10,8 +10,8 @@ import { BURST } from "@/components/burst";
  *  - a cut-off call that is marked safe to repeat may simply run again;
  *  - a cut-off call that isn't marked safe is not repeated by the runtime. The
  *    model is told that the outcome is unknown.
- * Here, as in the real test, the model then asks to pay again. 0.8.2 puts that
- * to a person. 0.8.0, with no approval rule, ran it.
+ * Here, as in the real test, the model then asks to pay again. The runtime now
+ * puts that to a person. Up to 0.8.0, with no approval rule, it ran.
  */
 
 const CALLS = [
@@ -24,7 +24,7 @@ const RUN_MS = 7500;
 const DEAD_MS = 1500;
 const DEMO_KILL = 0.6;
 
-type Version = "0.8.2" | "0.8.0";
+type Version = "now" | "earlier";
 type Phase = "running" | "dead" | "resumed" | "asking" | "done";
 
 interface State {
@@ -51,7 +51,7 @@ type Action =
 
 // What people see before anything moves, and when motion is turned off.
 const STILL: State = {
-  version: "0.8.2",
+  version: "now",
   phase: "asking",
   first: DEMO_KILL,
   killed: true,
@@ -100,7 +100,7 @@ function reduce(s: State, a: Action): State {
       if (s.phase !== "dead") return s;
       const lost = cutOff(s);
       const from = lost ? lost.at : s.first;
-      const ask = lost === CHARGE && s.version === "0.8.2";
+      const ask = lost === CHARGE && s.version === "now";
       return { ...s, from, second: from, phase: ask ? "asking" : "resumed" };
     }
     case "answer":
@@ -115,7 +115,7 @@ function charges(s: State) {
   if (!s.killed) return paidFirst;
   if (cutOff(s) === CHARGE) {
     const again =
-      s.answer === "yes" || (s.version === "0.8.0" && s.phase !== "dead");
+      s.answer === "yes" || (s.version === "earlier" && s.phase !== "dead");
     return again ? 2 : 1;
   }
   return paidFirst || (s.second >= CHARGE.at ? 1 : 0);
@@ -165,7 +165,7 @@ function story(s: State): string {
       if (charges(s) === 2)
         return s.answer === "yes"
           ? "Two payments. The runtime can warn a person. It can’t know the answer for them."
-          : "Two payments. This is what 0.8.0 did when no approval rule was set.";
+          : "Two payments. This is what an earlier release did when no approval rule was set.";
       return lost === CHARGE
         ? "One payment, one receipt, one dead process."
         : "One payment. You killed it at a harmless moment. Try the middle.";
@@ -219,7 +219,7 @@ export function CrashTest() {
     <div className="crash" ref={box}>
       <fieldset className="versions">
         <legend>OmniCoreAgent version</legend>
-        {(["0.8.2", "0.8.0"] as const).map((v) => (
+        {(["now", "earlier"] as const).map((v) => (
           <label key={v}>
             <input
               type="radio"
@@ -227,7 +227,7 @@ export function CrashTest() {
               checked={s.version === v}
               onChange={() => send({ type: "version", version: v })}
             />
-            <span>{v === "0.8.2" ? "0.8.2, today" : "0.8.0, no approval rule"}</span>
+            <span>{v === "now" ? "Now" : "Earlier release, no approval rule"}</span>
           </label>
         ))}
       </fieldset>
