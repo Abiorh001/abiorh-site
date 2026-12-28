@@ -40,7 +40,8 @@ const JOBS = [
     org: "Snorkel AI",
     when: "Sep 2025 – Present",
     points: [
-      "Completed 1,000+ technical reviews of LLM evaluation tasks. Wrote 150–200 tasks of my own in software engineering, ML research reproduction, STEM and physical engineering, with 70–80% accepted.",
+      "Wrote and reviewed LLM evaluation tasks in software, machine learning research, science and physical engineering.",
+      "Designed graders that recalculate the result instead of trusting the agent’s own numbers, and tested them with fake passes and with correct work done in unusual ways.",
       "Built Docker environments, reference solutions and automated verifiers (pytest, Bash) for post-training tasks, and checked repeated runs for flaky graders and reward hacking.",
     ],
   },
@@ -137,7 +138,8 @@ export default function ResumePage() {
             spending limits, sandboxes and evaluation. I test my open source runtime,
             OmniCoreAgent, by killing an agent right after a test payment and restarting
             it. Version 0.8.2 paid once in each of 30 runs. I have 3+ years of
-            professional Python and have reviewed 1,000+ evaluation tasks for Snorkel AI.
+            professional Python. On contract for Snorkel AI, I build and review tests that
+            AI agents learn from.
           </p>
         </section>
 

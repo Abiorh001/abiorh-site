@@ -10,7 +10,7 @@ import {
   JOBS,
   OMNICOREAGENT,
   PROFILE,
-  QUESTIONS,
+  TASK_CRAFT,
   TOOLS,
   WORKSTREAM,
   WRITING,
@@ -235,17 +235,21 @@ export default function HomePage() {
           <h2 id="eval-title">Testing the tests</h2>
           <div className="body">
             <p className="lead">
-              For Snorkel AI I write and review the tasks that coding and engineering
-              agents are tested and trained on: terminal work, machine learning
-              research, science and physical engineering. I’ve reviewed more than
-              1,000 of them. Of the 150 to 200 I wrote, 70 to 80% were accepted. I
-              ask every task four questions.
+              AI agents learn from tests and are judged by them, so a weak test
+              teaches the wrong thing. On contract for Snorkel AI, I build and review
+              those tests: terminal work, machine learning research, science and
+              physical engineering.
+            </p>
+            <p>
+              Writing one means building a small world: a problem, the place the agent
+              works in, a solution that proves it can be solved, and a grader that’s
+              hard to fool.
             </p>
             <dl className="questions">
-              {QUESTIONS.map((q) => (
-                <div key={q.ask}>
-                  <dt>{q.ask}</dt>
-                  <dd>{q.why}</dd>
+              {TASK_CRAFT.map((t) => (
+                <div key={t.what}>
+                  <dt>{t.what}</dt>
+                  <dd>{t.how}</dd>
                 </div>
               ))}
             </dl>
