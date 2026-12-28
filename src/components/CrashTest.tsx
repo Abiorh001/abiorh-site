@@ -142,7 +142,7 @@ function story(s: State): string {
   switch (s.phase) {
     case "running":
       return s.demo
-        ? "The agent is working. Watch the payment."
+        ? "Watch this one. It gets killed during the payment. The next one is yours."
         : "The agent is working. Kill it whenever you like. The middle one hurts most.";
     case "dead":
       return lost === CHARGE
@@ -167,7 +167,7 @@ function story(s: State): string {
           ? "Two payments. The runtime can warn a person. It can’t know the answer for them."
           : "Two payments. This is what an earlier release did when no approval rule was set.";
       return lost === CHARGE
-        ? "One payment, one receipt, one dead process."
+        ? "One payment, and the receipt is saved, even though the first process died."
         : "One payment. You killed it at a harmless moment. Try the middle.";
   }
 }
@@ -175,6 +175,7 @@ function story(s: State): string {
 export function CrashTest() {
   const [s, send] = useReducer(reduce, STILL);
   const box = useRef<HTMLDivElement>(null);
+  const said = useRef<HTMLParagraphElement>(null);
   const moving = s.phase === "running" || s.phase === "resumed";
 
   // Play once, the first time it is properly on screen.
@@ -215,10 +216,17 @@ export function CrashTest() {
 
   const paid = charges(s);
 
+  // Both buttons go away once one is pressed, so the keyboard's place moves to
+  // the sentence that says what happened.
+  const answer = (a: "yes" | "no") => {
+    send({ type: "answer", answer: a });
+    said.current?.focus();
+  };
+
   return (
     <div className="crash" ref={box}>
       <fieldset className="versions">
-        <legend>OmniCoreAgent version</legend>
+        <legend>OmniCoreAgent</legend>
         {(["now", "earlier"] as const).map((v) => (
           <label key={v}>
             <input
@@ -227,7 +235,7 @@ export function CrashTest() {
               checked={s.version === v}
               onChange={() => send({ type: "version", version: v })}
             />
-            <span>{v === "now" ? "Now" : "Earlier release, no approval rule"}</span>
+            <span>{v === "now" ? "Current release" : "Earlier release, no approval rule"}</span>
           </label>
         ))}
       </fieldset>
@@ -243,7 +251,7 @@ export function CrashTest() {
               <svg viewBox="0 0 60 60" width="60" height="60">
                 <path d={BURST} />
               </svg>
-              <em>kill -9</em>
+              <em className={s.first > 0.64 ? "before" : undefined}>kill -9</em>
             </span>
           )}
           {s.killed && s.phase !== "dead" && (
@@ -268,21 +276,23 @@ export function CrashTest() {
 
       <div className="crash-foot">
         <div className="say">
-          <p aria-live="polite">{story(s)}</p>
+          <p ref={said} tabIndex={-1} aria-live="polite">
+            {story(s)}
+          </p>
           <div className="row">
             {s.phase === "asking" ? (
               <>
                 <button
                   type="button"
                   className="button"
-                  onClick={() => send({ type: "answer", answer: "no" })}
+                  onClick={() => answer("no")}
                 >
                   No, don’t pay again
                 </button>
                 <button
                   type="button"
                   className="button button-quiet"
-                  onClick={() => send({ type: "answer", answer: "yes" })}
+                  onClick={() => answer("yes")}
                 >
                   Yes, pay again
                 </button>
@@ -309,7 +319,7 @@ export function CrashTest() {
         </div>
         <p className={paid > 1 ? "bank bank-wrong" : "bank"}>
           <span>Charged to the test card</span>
-          <strong key={paid}>${paid * 420}</strong>
+          <strong key={paid}>${paid * 42}</strong>
           <span>{paid === 0 ? "nothing yet" : paid === 1 ? "once" : "twice"}</span>
         </p>
       </div>

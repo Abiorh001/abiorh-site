@@ -1,38 +1,54 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PrintButton } from "@/components/PrintButton";
-import { PROFILE, WORKSTREAM } from "@/data/profile";
+import { OMNICOREAGENT, PROFILE, WORKSTREAM } from "@/data/profile";
+
+const description =
+  "One-page resume of Abiola Adeshina, AI agent infrastructure engineer: OmniCoreAgent, Workstream at Flow Research, and evaluation work as an independent contractor for Snorkel AI.";
+
+const PREVIEW = {
+  url: "/opengraph-image.png",
+  width: 1200,
+  height: 630,
+  alt: "Abiola Adeshina, AI agent infrastructure engineer: I build what AI agents run on, then crash it until it holds.",
+};
 
 export const metadata: Metadata = {
   title: "Resume",
-  description:
-    "One-page resume of Abiola Adeshina, AI agent infrastructure engineer: OmniCoreAgent, Workstream at Flow Research, and evaluation work as an independent contractor for Snorkel AI.",
+  description,
+  alternates: { canonical: "/resume" },
+  openGraph: {
+    title: "Resume, Abiola Adeshina",
+    description,
+    url: "https://abiorh.com/resume",
+    siteName: "Abiola Adeshina",
+    locale: "en_US",
+    type: "website",
+    images: [PREVIEW],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [PREVIEW],
+    title: "Resume, Abiola Adeshina",
+    description,
+    creator: "@abiorhmangana",
+  },
 };
 
 const JOBS = [
   {
-    title: "Creator and Maintainer",
+    title: "Founder",
     org: "OmniRexflora Labs (open source)",
     when: "Mar 2025 – Present",
-    what: "OmniCoreAgent, a Python runtime for AI agents",
+    what: "Creator of OmniCoreAgent, a Python agent runtime with 250+ GitHub stars",
     link: "github.com/omnirexflora-labs/omnicoreagent",
     points: [
-      "Designed and built the runtime: durable runs, a policy engine, budgets, sandboxed code execution, tools and MCP, sub-agents, background agents, memory, context management, tracing and an HTTP server. Works across LLM providers.",
-      "Durable execution: logs every tool call before it runs, with checkpoints in PostgreSQL, SQLite, Redis or MongoDB. I killed a live server right after an agent pushed a fix to GitHub: it resumed, didn’t push again, and opened one pull request, which I merged.",
-      "Governance: policies that allow a tool call, block it or ask a person, human approvals that can wait and resume in another process, and dollar and token budgets shared by concurrent runs and checked before every model call.",
-      "Evaluation and observability: traces every run, with export to OpenTelemetry, LangSmith and ATIF. Passed 9 of 10 Terminal-Bench 2.0 tasks (one run each), level with Harbor’s Terminus-2 on the same model, at about 1.3 cents more a task.",
-      "Reliability: load-tested with up to 100 concurrent users and 11 kinds of injected failure, including killed servers and databases (scripted model). No approved action ran twice. Published 69 findings, most with the fix.",
-    ],
-  },
-  {
-    title: "Engineering Lead (volunteer)",
-    org: "Flow Research (open source)",
-    when: "Jun 2026 – Present",
-    what: "Workstream, infrastructure for work that people and their AI agents do together",
-    link: "github.com/Flow-Research/workstream",
-    points: [
-      "Designed the system from scratch: project rules locked before work starts, checks in isolated microVMs, acceptance by a reviewer or by policy, and a permanent record of what was accepted (FastAPI, Celery, PostgreSQL, AWS). In alpha.",
-      "Lead the architecture, code review and merges across a Python API, a Go CLI, a Rust checker service and an MCP server, and direct the coding agents that build them.",
+      "Crash recovery: every tool call is logged before it runs. In a kill -9 test anyone can rerun, the approved action ran once in each of 30 runs. I also killed a live server right after an agent pushed a fix: the agent resumed and didn’t push again.",
+      "Reliability: 1,406 test runs with 11 kinds of injected failure, like killed servers and a killed database. No approved action ran twice and no run got stuck. (Support desk test app, scripted model.)",
+      "Concurrency: in a load test with 100 simulated users, 46 runs failed on one shared budget. I replaced each read-then-write with a single guarded update, and the last test finished all 2,669 runs it admitted.",
+      "Evaluation: the runtime passed 9 of 10 Terminal-Bench 2.0 tasks (one run each) after I fixed four problems they exposed. Harbor’s Terminus-2 also passed 9 on the same model, at 1.9 cents a task against 3.1.",
+      "Governance: policies that allow a tool call, block it or ask a person, and dollar and token budgets shared by concurrent runs.",
+      "Designed and built most of the runtime: sub-agents, background agents, sandboxed code, MCP, memory, storage in four databases, an HTTP server and tracing. Merge work from other developers. Keep a public log of 69 test findings.",
     ],
   },
   {
@@ -46,11 +62,22 @@ const JOBS = [
     ],
   },
   {
+    title: "Engineering Lead (volunteer)",
+    org: "Flow Research (open source)",
+    when: "Jun 2026 – Present",
+    what: "Workstream checks, accepts and records work by people and their AI agents",
+    link: "github.com/Flow-Research/workstream",
+    points: [
+      "Designed it from scratch: each team’s rules lock before work starts, its checks run in isolated microVMs, a reviewer or policy accepts the result, and a permanent record shows who did what (FastAPI, Celery, PostgreSQL, AWS). In alpha.",
+      "Lead the architecture, code review and merges across a Python API, a Go CLI, a Rust checker service and an MCP server, working with other contributors and directing coding agents.",
+    ],
+  },
+  {
     title: "AI Engineer (contract)",
     org: "Santry Technologies, Hong Kong",
     when: "Aug 2025 – Mar 2026",
     points: [
-      "Built food recognition APIs (image and text) and recommendation jobs for a pre-launch product (FastAPI, Django, Celery).",
+      "Built food recognition, inventory APIs and recommendation jobs on OmniCoreAgent, for a kitchen app now on the App Store.",
     ],
   },
   {
@@ -66,7 +93,7 @@ const JOBS = [
     org: "GridFlow, Hong Kong",
     when: "Nov 2023 – Jun 2025",
     points: [
-      "Built the real-time WebSocket services that control EV chargers (OCPP) for a pre-launch product (FastAPI, Django, RabbitMQ, Celery). Rebuilt deployment on Docker Swarm with rolling updates and GitHub Actions, making releases 40% faster.",
+      "Built real-time WebSocket services (OCPP) to control EV chargers, for a product in pre-launch (FastAPI, Django, RabbitMQ, Celery). Rebuilt deployment on Docker Swarm with rolling updates and GitHub Actions: releases 40% faster.",
     ],
   },
 ];
@@ -74,23 +101,63 @@ const JOBS = [
 const SKILLS = [
   [
     "Agents",
-    "multi-agent systems, durable execution, human-in-the-loop, guardrails, tool calling, Model Context Protocol (MCP), RAG",
+    "LLM agents, tool calling, multi-agent orchestration, human-in-the-loop, guardrails, Model Context Protocol (MCP), RAG",
   ],
   [
     "Evaluation and observability",
-    "Terminal-Bench, Harbor, post-training tasks (RLVR), pytest, OpenTelemetry, Prometheus, Grafana",
+    "Terminal-Bench, Harbor, evals, pytest, OpenTelemetry, Prometheus, Grafana",
   ],
   [
-    "Backend",
-    "FastAPI, asyncio, PostgreSQL, Redis, MongoDB, Celery, RabbitMQ, Docker, AWS, Linux, GitHub Actions (CI/CD)",
+    "Systems",
+    "distributed systems, durable execution, concurrency, FastAPI, PostgreSQL, Redis, MongoDB, Docker, AWS, CI/CD",
   ],
   [
     "Languages",
-    "Python (3+ years, professional), Bash; Go, Rust and TypeScript with coding agents",
+    "Python (3+ years, professional), Bash on Linux; Go, Rust and TypeScript with coding agents",
   ],
 ];
 
 const show = (url: string) => url.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "");
+
+// Keep hyphenated names on one line. Some software drops a hyphen at the end of
+// a line in a PDF, and "Terminal-Bench" would be read as "TerminalBench".
+const whole = (text: string) =>
+  text.split(/([\w/]+(?:-\w+)+)/).map((part, i) =>
+    i % 2 ? (
+      <span key={i} className="whole">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  );
+
+// "Crash recovery: every tool call..." The words before the colon are the label.
+const labelled = (text: string) => {
+  const label = text.match(/^[A-Z][a-z]+( [a-z]+)?:/)?.[0];
+  // The test that anyone can rerun is one click away.
+  const rerun = "kill -9 test";
+  const link = (part: string) => {
+    const at = part.indexOf(rerun);
+    return at < 0 ? (
+      whole(part)
+    ) : (
+      <>
+        {whole(part.slice(0, at))}
+        <a href={OMNICOREAGENT.crashTest}>{rerun}</a>
+        {whole(part.slice(at + rerun.length))}
+      </>
+    );
+  };
+  return label ? (
+    <>
+      <strong>{label}</strong>
+      {link(text.slice(label.length))}
+    </>
+  ) : (
+    whole(text)
+  );
+};
 
 export default function ResumePage() {
   return (
@@ -126,8 +193,8 @@ export default function ResumePage() {
             </li>
           </ul>
           <p>
-            Nigeria (UTC+1). Remote, as a contractor or through an employer of record.
-            Open to relocation.
+            Nigeria (UTC+1). Open to full-time roles: remote, as a contractor or through
+            an employer of record, or with relocation.
           </p>
         </header>
 
@@ -136,9 +203,9 @@ export default function ResumePage() {
           <p>
             I build the systems that let AI agents do real work reliably, and the
             evaluations that show whether the work is correct. I created OmniCoreAgent,
-            an open source agent runtime, designed Workstream, infrastructure for people
-            and AI agents to work on the same projects, and author evaluation tasks for
-            Snorkel AI as an independent contractor. 3+ years of professional Python.
+            an open-source agent runtime. I designed Workstream, which checks, accepts
+            and records work done by people and their AI agents. I author evaluation
+            tasks for Snorkel AI as an independent contractor.
           </p>
         </section>
 
@@ -159,7 +226,7 @@ export default function ResumePage() {
               )}
               <ul>
                 {job.points.map((point) => (
-                  <li key={point}>{point}</li>
+                  <li key={point}>{labelled(point)}</li>
                 ))}
               </ul>
             </article>
@@ -170,13 +237,13 @@ export default function ResumePage() {
           <h2>Skills</h2>
           {SKILLS.map(([what, items]) => (
             <p key={what}>
-              <strong>{what}:</strong> {items}
+              <strong>{what}:</strong> {whole(items)}
             </p>
           ))}
         </section>
 
         <section>
-          <h2>Writing, talk and award</h2>
+          <h2>Publications, talks and awards</h2>
           <ul>
             <li>
               Article:{" "}
