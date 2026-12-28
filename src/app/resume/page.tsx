@@ -16,6 +16,7 @@ const PREVIEW = {
 export const metadata: Metadata = {
   title: "Resume",
   description,
+  alternates: { canonical: "/resume" },
   openGraph: {
     title: "Resume, Abiola Adeshina",
     description,
@@ -36,28 +37,18 @@ export const metadata: Metadata = {
 
 const JOBS = [
   {
-    title: "Creator and Maintainer",
+    title: "Founder",
     org: "OmniRexflora Labs (open source)",
     when: "Mar 2025 – Present",
-    what: "OmniCoreAgent, a Python runtime for AI agents",
+    what: "Creator and maintainer of OmniCoreAgent, a Python runtime for AI agents",
     link: "github.com/omnirexflora-labs/omnicoreagent",
     points: [
       "Reliability: in 1,406 test runs hit by 11 kinds of failure, like killed servers and a killed database, no approved action ran twice and none got stuck. Finished all 2,669 runs it admitted at up to 100 concurrent users. (Support desk test app, scripted model.)",
+      "Used in a real product: built the food recognition and inventory APIs for Santry, a kitchen app now on the App Store, with it.",
       "Crash recovery: logs every tool call before it runs, with checkpoints in PostgreSQL, SQLite, Redis or MongoDB. I killed a live server right after an agent pushed a fix to GitHub: it resumed, didn’t push again, and opened one pull request, which I merged.",
       "Evaluation: fixed four problems that 10 Terminal-Bench 2.0 tasks exposed, then passed 9 of them (one run each), level with Harbor’s Terminus-2 on the same model, at about 1.3 cents more a task.",
       "Governance: policies that allow a tool call, block it or ask a person, human approvals that can wait and resume in another process, and dollar and token budgets shared by concurrent runs and checked before every model call.",
       "Designed and built the whole runtime: sub-agents, background agents, sandboxed code execution, tools and MCP, memory, context management, an HTTP server, and traces for OpenTelemetry, LangSmith and ATIF. Keep a public log of 69 findings.",
-    ],
-  },
-  {
-    title: "Engineering Lead (volunteer)",
-    org: "Flow Research (open source)",
-    when: "Jun 2026 – Present",
-    what: "Workstream, infrastructure for work that people and their AI agents do together",
-    link: "github.com/Flow-Research/workstream",
-    points: [
-      "Designed the system from scratch: project rules locked before work starts, checks in isolated microVMs, acceptance by a reviewer or by policy, and a permanent record of what was accepted (FastAPI, Celery, PostgreSQL, AWS). In alpha.",
-      "Lead the architecture, code review and merges across a Python API, a Go CLI, a Rust checker service and an MCP server, and direct the coding agents that build them.",
     ],
   },
   {
@@ -71,11 +62,22 @@ const JOBS = [
     ],
   },
   {
+    title: "Engineering Lead (volunteer)",
+    org: "Flow Research (open source)",
+    when: "Jun 2026 – Present",
+    what: "Workstream, where teams get checked, accepted work from people and their AI agents",
+    link: "github.com/Flow-Research/workstream",
+    points: [
+      "Designed it from scratch: each team’s rules lock before work starts, its checks run in isolated microVMs, a reviewer or policy accepts the result, and a permanent record shows who did what (FastAPI, Celery, PostgreSQL, AWS). In alpha.",
+      "Lead the architecture, code review and merges across a Python API, a Go CLI, a Rust checker service and an MCP server, and direct the coding agents that build them.",
+    ],
+  },
+  {
     title: "AI Engineer (contract)",
     org: "Santry Technologies, Hong Kong",
     when: "Aug 2025 – Mar 2026",
     points: [
-      "Built food recognition APIs (image and text) and recommendation jobs for a pre-launch product (FastAPI, Django, Celery).",
+      "Built food recognition (image, text) and inventory APIs and recommendation jobs on OmniCoreAgent (FastAPI, Django, Celery).",
     ],
   },
   {
@@ -91,7 +93,7 @@ const JOBS = [
     org: "GridFlow, Hong Kong",
     when: "Nov 2023 – Jun 2025",
     points: [
-      "Built the real-time WebSocket services that control EV chargers (OCPP) for a pre-launch product (FastAPI, Django, RabbitMQ, Celery). Rebuilt deployment on Docker Swarm with rolling updates and GitHub Actions, making releases 40% faster.",
+      "Built the real-time WebSocket services that control EV chargers (OCPP), pre-launch at the time (FastAPI, Django, RabbitMQ, Celery). Rebuilt deployment on Docker Swarm with rolling updates and GitHub Actions, making releases 40% faster.",
     ],
   },
 ];
@@ -174,7 +176,7 @@ export default function ResumePage() {
           <p>
             I build the systems that let AI agents do real work reliably, and the
             evaluations that show whether the work is correct. I created OmniCoreAgent,
-            an open source agent runtime, designed Workstream, where people and AI agents
+            an open-source agent runtime, designed Workstream, where people and AI agents
             work on the same projects, and author evaluation tasks for Snorkel AI as an
             independent contractor. My field: distributed systems and durable
             execution.
@@ -215,7 +217,7 @@ export default function ResumePage() {
         </section>
 
         <section>
-          <h2>Writing, talk and award</h2>
+          <h2>Publications, talks and awards</h2>
           <ul>
             <li>
               Article:{" "}

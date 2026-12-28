@@ -861,15 +861,18 @@ td.wrong {
   .lanes {
     height: 200px;
   }
+  .say p {
+    min-height: 5em;
+  }
+}
+/* Below this the wide drawing's words get too small to read. */
+@media (min-width: 1100px) {
   .flow-wide {
     display: block;
   }
   .flow-tall,
   .flow-note {
     display: none;
-  }
-  .say p {
-    min-height: 5em;
   }
 }
 

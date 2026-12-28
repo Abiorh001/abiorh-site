@@ -10,6 +10,7 @@ import {
   JOBS,
   OMNICOREAGENT,
   PROFILE,
+  SANTRY,
   TASK_CRAFT,
   TOOLS,
   WORKSTREAM,
@@ -137,7 +138,12 @@ export default function HomePage() {
               Getting an agent to work once is easy. Getting it to keep going,
               survive a crash, stay inside its limits and leave a record you can trust
               is the hard part. OmniCoreAgent is the open-source Python runtime I
-              created for that, and I maintain it at OmniRexflora Labs.
+              created for that, at OmniRexflora Labs, the lab I founded.
+            </p>
+            <p>
+              It’s been used in a real product too. I built the food recognition and
+              inventory APIs for <a href={SANTRY}>Santry</a>, a kitchen app that’s now
+              on the App Store, with it.
             </p>
             <div>
               <h3>What it does</h3>
@@ -182,8 +188,10 @@ export default function HomePage() {
                 I also hit it with 11 kinds of failure, including killed servers, a
                 killed database and a model provider that stopped answering. Across
                 1,406 runs, no approved action ran twice and none was left stuck. With
-                up to 100 users at once, it finished all 2,669 runs it let in. Both
-                were done in a support desk test app with a scripted model.
+                up to 100 users at once, it finished all 2,669 runs it let in. One
+                server process takes about 24 at a time and turns the rest away before
+                they start, so they’re safe to try again. All of this was in a support
+                desk test app with a scripted model.
               </p>
               <p>
                 Then a real one. An agent was fixing a failing test in this project on
@@ -200,55 +208,6 @@ export default function HomePage() {
               </p>
             </div>
           </div>
-        </section>
-
-        <section id="workstream" className="band" aria-labelledby="ws-title">
-          <div className="aside">
-            <h2 id="ws-title">Workstream</h2>
-            <div className="body">
-              <p className="lead">
-                I designed Workstream from scratch and lead its engineering, as a
-                volunteer at Flow Research. It’s infrastructure for work that people
-                and their AI agents do together. It takes a piece of work from what a
-                project asks for to a result the project has accepted, and keeps a
-                permanent record of how it got there.
-              </p>
-              <p>
-                Each project sets its own rules: what to hand in, which checks to run,
-                and whether a person has to review it. They’re locked before anyone
-                starts. A person always answers for the work, and their agent signs in
-                as them, so it can only do what they’re allowed to do.
-              </p>
-              <p>
-                I own the architecture: identity and permissions, locked project
-                rules, a fixed copy of every submission, checks in isolated microVMs,
-                review and the permanent record. I also lead the reviews and the merges
-                across a Python API, a Go command line tool, a Rust checker service and
-                an MCP server, and direct the coding agents that build them.
-              </p>
-              <p>
-                It’s in alpha. Small test projects have gone through the whole path on
-                a live server, with and without a human reviewer, and you can use it
-                through an API, a command line tool or an MCP server. Full end-to-end
-                testing comes next.
-              </p>
-              <p className="row">
-                <a className="plain" href={WORKSTREAM.repo}>
-                  Code on GitHub
-                </a>
-                <a className="plain" href={WORKSTREAM.cli}>
-                  Command reference
-                </a>
-              </p>
-              <div className="talk">
-                <TalkVideo />
-                <p className="caption">
-                  I presented the design at SysConf 2026.
-                </p>
-              </div>
-            </div>
-          </div>
-          <WorkFlow />
         </section>
 
         <section id="testing" className="band aside" aria-labelledby="eval-title">
@@ -276,6 +235,56 @@ export default function HomePage() {
               ))}
             </dl>
           </div>
+        </section>
+
+        <section id="workstream" className="band" aria-labelledby="ws-title">
+          <div className="aside">
+            <h2 id="ws-title">Workstream</h2>
+            <div className="body">
+              <p className="lead">
+                Workstream is for teams whose work is done by many people and their AI
+                agents, like code, research or AI evaluation tasks. The team decides
+                what counts as done, Workstream checks every piece against that, and
+                the team gets work it can accept, with a permanent record of who did
+                what.
+              </p>
+              <p>
+                In one test project, the task was a change to another Flow Research
+                code base. The contributor claimed it, opened a pull request on GitHub
+                and handed in the proof. Workstream saw that the automated checks had
+                passed on that exact commit, accepted the work and put it on the
+                record.
+              </p>
+              <p>
+                I designed it from scratch and lead its engineering, as a volunteer at
+                Flow Research. I own the architecture: identity and permissions, locked project
+                rules, a fixed copy of every submission, checks in isolated microVMs,
+                review and the permanent record. I also lead the reviews and the merges
+                across a Python API, a Go command line tool, a Rust checker service and
+                an MCP server, and direct the coding agents that build them.
+              </p>
+              <p>
+                It’s in alpha. Small test projects have gone through the whole path on
+                a live server, with and without a human reviewer, and you can use it
+                through an API, a command line tool or an MCP server.
+              </p>
+              <p className="row">
+                <a className="plain" href={WORKSTREAM.repo}>
+                  Code on GitHub
+                </a>
+                <a className="plain" href={WORKSTREAM.cli}>
+                  Command reference
+                </a>
+              </p>
+              <div className="talk">
+                <TalkVideo />
+                <p className="caption">
+                  I presented the design at SysConf 2026.
+                </p>
+              </div>
+            </div>
+          </div>
+          <WorkFlow />
         </section>
 
         <section id="writing" className="band aside" aria-labelledby="writing-title">
@@ -321,6 +330,13 @@ export default function HomePage() {
                     <h3>{j.org}</h3>
                     <p className="role">{j.role}</p>
                     <p>{j.text}</p>
+                    {"link" in j && (
+                      <p className="row">
+                        <a className="plain" href={j.link.href}>
+                          {j.link.label}
+                        </a>
+                      </p>
+                    )}
                   </div>
                 </li>
               ))}

@@ -65,8 +65,8 @@ export const OMNICOREAGENT = {
       fix: "I cut the lock from five minutes to 30 seconds. Later the task store was rewritten so that it needs no store-wide lock at all.",
     },
     {
-      broke: "Two processes spent from one budget, and some of the spending wasn’t counted.",
-      fix: "I made the one that loses the race wait its turn. In the test after that, two processes recorded 600 costs on one Postgres budget, and every one landed once. Since then, each change is a single guarded step.",
+      broke: "At 100 users, 46 runs failed on one shared budget.",
+      fix: "Their changes to it were colliding. I made each change a single guarded step in the database, and the last test finished every run it let in.",
     },
     {
       broke: "A sandbox was killed, and it looked like a slow command.",
@@ -74,6 +74,9 @@ export const OMNICOREAGENT = {
     },
   ],
 } as const;
+
+// The kitchen app Abiola built on OmniCoreAgent. They may have changed it since.
+export const SANTRY = "https://apps.apple.com/app/id6754903453";
 
 export const WORKSTREAM = {
   repo: "https://github.com/Flow-Research/workstream",
@@ -133,7 +136,7 @@ export const WRITING = [
     kind: "Hackathon",
     title: "First place, Google track, Agentic Commerce on Arc",
     href: "https://community.arc.io/public/clubs/arc-studio-dofua/blogs/the-new-era-of-agentic-commerce-highlights-from-the-arc-hackathon",
-    text: "Won with OmniAgentPay, which later became OmniClaw at Omnuron AI: payment rules for agents that buy, and a hosted x402 settlement service for sellers, now in private alpha.",
+    text: "Won with OmniAgentPay, which later became OmniClaw at Omnuron AI: payment rules for agents that buy, and a hosted x402 settlement service for sellers, now in private alpha. The event brought together more than 1,200 developers.",
     more: [
       { label: "OmniClaw on GitHub", href: "https://github.com/omnuron/omniclaw" },
       {
@@ -148,14 +151,8 @@ export const JOBS = [
   {
     when: "Mar 2025 to now",
     org: "OmniRexflora Labs",
-    role: "Creator and maintainer, OmniCoreAgent (open source)",
+    role: "Founder. Creator and maintainer of OmniCoreAgent (open source)",
     text: "I designed the runtime, I maintain it, and I test it by breaking it, then publish what I find and how I fixed it.",
-  },
-  {
-    when: "Jun 2026 to now",
-    org: "Flow Research",
-    role: "Engineering lead, Workstream (volunteer)",
-    text: "I designed Workstream from scratch: infrastructure that takes work by people and their AI agents from a project’s rules to an accepted, recorded result. I lead the architecture, the reviews and the merges.",
   },
   {
     when: "Sep 2025 to now",
@@ -164,10 +161,17 @@ export const JOBS = [
     text: "Project-based work through the Snorkel Expert Community. I author and review complete evaluation tasks for AI agents, from the Docker environment and the reference solution to the verifiers that score the work: Terminal-Bench-style terminal tasks, machine learning, STEM and physical engineering.",
   },
   {
+    when: "Jun 2026 to now",
+    org: "Flow Research",
+    role: "Engineering lead, Workstream (volunteer)",
+    text: "I designed Workstream from scratch, and I lead the architecture, the reviews and the merges.",
+  },
+  {
     when: "Aug 2025 to Mar 2026",
     org: "Santry Technologies",
     role: "AI engineer (contract)",
-    text: "Built the APIs that recognise food from pictures and text and track the inventory, with recommendation jobs running in the background, for a pre-launch product. FastAPI, Django, Celery, Redis, PostgreSQL.",
+    text: "Built the APIs that recognise food from pictures and text and track the inventory, with recommendation jobs running in the background. I built them on OmniCoreAgent, my open-source runtime. The app is now on the App Store. FastAPI, Django, Celery, Redis, PostgreSQL.",
+    link: { label: "Santry on the App Store", href: SANTRY },
   },
   {
     when: "Feb 2024 to Apr 2025",
@@ -179,7 +183,7 @@ export const JOBS = [
     when: "Nov 2023 to Jun 2025",
     org: "GridFlow",
     role: "Backend infrastructure engineer (full-time)",
-    text: "Built the real-time services that control EV chargers over WebSockets (OCPP), for a pre-launch product. Rebuilt deployment on Docker Swarm with rolling updates and GitHub Actions, and made releases 40% faster.",
+    text: "Built the real-time services that control EV chargers over WebSockets (OCPP). The product was still pre-launch at the time. Rebuilt deployment on Docker Swarm with rolling updates and GitHub Actions, and made releases 40% faster.",
   },
 ] as const;
 
