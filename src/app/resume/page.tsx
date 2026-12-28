@@ -40,15 +40,15 @@ const JOBS = [
     title: "Founder",
     org: "OmniRexflora Labs (open source)",
     when: "Mar 2025 – Present",
-    what: "Creator of OmniCoreAgent, a Python agent runtime with 250+ GitHub stars",
+    what: "Creator of OmniCoreAgent, Python agent infrastructure, 250+ GitHub stars",
     link: "github.com/omnirexflora-labs/omnicoreagent",
     points: [
-      "Crash recovery: every tool call is logged before it runs. In a kill -9 test anyone can rerun, the approved action ran once in each of 30 runs. I also killed a live server right after an agent pushed a fix: the agent resumed and didn’t push again.",
+      "Building blocks for any kind of agent, from vertical AI applications to persistent agents: human approval, budgets, sub-agents, sandboxes, MCP, memory, an HTTP server and tracing. I built most of it, and merge work from other developers.",
+      "Crash recovery: every tool call is logged before it runs. In a public kill -9 test, the approved action ran once in 30 of 30 runs.",
+      "Persistent agents: they wake on schedules and events and take messages mid-run. One fixed a failing test in this project. Its server was killed after the push: it resumed and opened one pull request, now merged.",
       "Reliability: 1,406 test runs with 11 kinds of injected failure, like killed servers and a killed database. No approved action ran twice and no run got stuck. (Support desk test app, scripted model.)",
       "Concurrency: in a load test with 100 simulated users, 46 runs failed on one shared budget. I replaced each read-then-write with a single guarded update, and the last test finished all 2,669 runs it admitted.",
       "Evaluation: the runtime passed 9 of 10 Terminal-Bench 2.0 tasks (one run each) after I fixed four problems they exposed. Harbor’s Terminus-2 also passed 9 on the same model, at 1.9 cents a task against 3.1.",
-      "Governance: policies that allow a tool call, block it or ask a person, and dollar and token budgets shared by concurrent runs.",
-      "Designed and built most of the runtime: sub-agents, background agents, sandboxed code, MCP, memory, storage in four databases, an HTTP server and tracing. Merge work from other developers. Keep a public log of 69 test findings.",
     ],
   },
   {
@@ -65,11 +65,11 @@ const JOBS = [
     title: "Engineering Lead (volunteer)",
     org: "Flow Research (open source)",
     when: "Jun 2026 – Present",
-    what: "Workstream checks, accepts and records work by people and their AI agents",
+    what: "Workstream, governed contribution infrastructure",
     link: "github.com/Flow-Research/workstream",
     points: [
-      "Designed it from scratch: each team’s rules lock before work starts, its checks run in isolated microVMs, a reviewer or policy accepts the result, and a permanent record shows who did what (FastAPI, Celery, PostgreSQL, AWS). In alpha.",
-      "Lead the architecture, code review and merges across a Python API, a Go CLI, a Rust checker service and an MCP server, working with other contributors and directing coding agents.",
+      "Designed it from scratch to coordinate, verify and record work by humans, AI agents, or both: rules lock before work starts, checks run in isolated microVMs, a reviewer or policy accepts, and a permanent record shows who did what. In alpha.",
+      "Lead the architecture, code review and merges across a Python API (FastAPI, Celery, PostgreSQL, AWS), a Go CLI, a Rust checker service and an MCP server, working with other contributors and directing coding agents.",
     ],
   },
   {
@@ -101,7 +101,7 @@ const JOBS = [
 const SKILLS = [
   [
     "Agents",
-    "LLM agents, tool calling, multi-agent orchestration, human-in-the-loop, guardrails, Model Context Protocol (MCP), RAG",
+    "LLM agents, persistent agents, tool calling, multi-agent orchestration, guardrails, Model Context Protocol (MCP), RAG",
   ],
   [
     "Evaluation and observability",
@@ -203,9 +203,9 @@ export default function ResumePage() {
           <p>
             I build the systems that let AI agents do real work reliably, and the
             evaluations that show whether the work is correct. I created OmniCoreAgent,
-            an open-source agent runtime. I designed Workstream, which checks, accepts
-            and records work done by people and their AI agents. I author evaluation
-            tasks for Snorkel AI as an independent contractor.
+            open-source agent infrastructure. I designed Workstream,
+            governed contribution infrastructure for work done by humans and AI agents. I author
+            evaluation tasks for Snorkel AI as an independent contractor.
           </p>
         </section>
 
