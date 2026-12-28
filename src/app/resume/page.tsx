@@ -28,10 +28,10 @@ const JOBS = [
     title: "Engineering Lead (volunteer)",
     org: "Flow Research (open source)",
     when: "Jun 2026 – Present",
-    what: "Workstream, a platform that checks and records work done by people and AI agents",
+    what: "Workstream, infrastructure for work that people and their AI agents do together",
     link: "github.com/Flow-Research/workstream",
     points: [
-      "Designed the system: work is checked in an isolated microVM against locked rules, accepted by a reviewer or policy, and kept in a permanent record (FastAPI, Celery, PostgreSQL). In alpha on AWS; a full end-to-end test is planned for January 2027.",
+      "Designed the system: rules locked before work starts, checks in an isolated microVM, acceptance by a reviewer or by policy, and a permanent record (FastAPI, Celery, PostgreSQL). In alpha on AWS; a full end-to-end test is planned for January 2027.",
       "Lead the architecture, review and merges, and direct the coding agents that write most of the code. The system includes a Go CLI, a Rust checker service and an MCP server that a teammate started and I extended.",
     ],
   },

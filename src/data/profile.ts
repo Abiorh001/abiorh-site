@@ -124,7 +124,7 @@ export const JOBS = [
     when: "Jun 2026 to now",
     org: "Flow Research",
     role: "Engineering lead, Workstream (volunteer)",
-    text: "I designed Workstream and lead it: the architecture, the reviews and the merges.",
+    text: "I designed Workstream, infrastructure that takes work by people and their AI agents from a project’s rules to an accepted, recorded result. I lead the architecture, the reviews and the merges.",
   },
   {
     when: "Sep 2025 to now",

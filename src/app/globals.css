@@ -617,15 +617,17 @@ td.wrong {
   font: 400 16px var(--text);
 }
 .flow-pack {
+  fill: var(--black);
   offset-rotate: 0deg;
   offset-distance: 100%;
   stroke: var(--light);
   stroke-width: 3;
 }
-.flow-pack-good {
-  fill: var(--black);
+.flow-pack-path,
+.flow-pack-back {
+  opacity: 0;
 }
-.flow-pack-bad {
+.flow-pack-back {
   fill: var(--red);
 }
 .replay {
@@ -641,52 +643,62 @@ td.wrong {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .flow-go .flow-pack-bad {
-    animation: travel 3s linear both;
+  /* First try as far as Decision, back to Submit in red, then through to the end. */
+  .flow-go .flow-pack-path {
+    animation: first-try 5s both;
   }
-  .flow-go .flow-pack-good {
-    animation:
-      stages 6s 3s both,
-      appear 0.01s 3s both;
+  .flow-go .flow-pack-back {
+    animation: go-back 2.2s 5s linear both;
+  }
+  .flow-go .flow-pack-rest {
+    animation: second-try 4.4s 7.2s both;
   }
   .flow-go .flow-done {
-    animation: draw 6s 3s both;
+    animation: draw 11.6s both;
   }
   .flow-go .flow-stop {
     animation: light 0.25s both;
   }
-  .flow-go .flow-stop-0 { animation-delay: 3s; }
-  .flow-go .flow-stop-1 { animation-delay: 3.9s; }
-  .flow-go .flow-stop-2 { animation-delay: 5.1s; }
-  .flow-go .flow-stop-3 { animation-delay: 6.3s; }
-  .flow-go .flow-stop-4 { animation-delay: 7.5s; }
-  .flow-go .flow-stop-5 { animation-delay: 8.7s; }
-}
-@keyframes travel {
-  from { offset-distance: 0%; }
-}
-@keyframes appear {
-  from { opacity: 0; }
+  .flow-go .flow-stop-1 { animation-delay: 0.85s; }
+  .flow-go .flow-stop-2 { animation-delay: 2.1s; }
+  .flow-go .flow-stop-3 { animation-delay: 3.35s; }
+  .flow-go .flow-stop-4 { animation-delay: 4.5s; }
+  .flow-go .flow-stop-5 { animation-delay: 11.4s; }
 }
 @keyframes light {
   from { fill: #d3d2cc; }
 }
 /* Moves, waits at each stage, moves on. */
-@keyframes stages {
-  0% { offset-distance: 0%; }
-  15%, 20% { offset-distance: 20%; }
-  35%, 40% { offset-distance: 40%; }
-  55%, 60% { offset-distance: 60%; }
-  75%, 80% { offset-distance: 80%; }
-  95%, 100% { offset-distance: 100%; }
+@keyframes first-try {
+  0% { offset-distance: 0%; opacity: 1; }
+  17%, 25% { offset-distance: 20%; }
+  42%, 50% { offset-distance: 40%; }
+  67%, 75% { offset-distance: 60%; }
+  90% { offset-distance: 80%; }
+  99.9% { offset-distance: 80%; opacity: 1; }
+  100% { offset-distance: 80%; opacity: 0; }
+}
+@keyframes go-back {
+  0% { offset-distance: 0%; opacity: 0; }
+  0.1% { opacity: 1; }
+  99.9% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+@keyframes second-try {
+  0% { offset-distance: 0%; opacity: 0; }
+  0.1% { opacity: 1; }
+  12% { offset-distance: 0%; }
+  34%, 44% { offset-distance: 33.33%; }
+  64%, 74% { offset-distance: 66.67%; }
+  96%, 100% { offset-distance: 100%; opacity: 1; }
 }
 @keyframes draw {
   0% { stroke-dashoffset: 1; }
-  15%, 20% { stroke-dashoffset: 0.8; }
-  35%, 40% { stroke-dashoffset: 0.6; }
-  55%, 60% { stroke-dashoffset: 0.4; }
-  75%, 80% { stroke-dashoffset: 0.2; }
-  95%, 100% { stroke-dashoffset: 0; }
+  7.3%, 10.8% { stroke-dashoffset: 0.8; }
+  18.1%, 21.6% { stroke-dashoffset: 0.6; }
+  28.9%, 32.3% { stroke-dashoffset: 0.4; }
+  38.8%, 90.1% { stroke-dashoffset: 0.2; }
+  98.5%, 100% { stroke-dashoffset: 0; }
 }
 
 /* Questions, writing, jobs, contact */

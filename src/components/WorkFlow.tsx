@@ -3,12 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 
 const STOPS = [
-  { name: "Rules", text: ["The project’s rules", "are locked"] },
-  { name: "First checks", text: ["Is the package", "whole and safe?"] },
-  { name: "Saved", text: ["This exact copy", "is kept for good"] },
-  { name: "Tested", text: ["The project’s checks", "run in a microVM"] },
-  { name: "Reviewed", text: ["By a person, or by the", "rules if they allow it"] },
-  { name: "Recorded", text: ["Who did what,", "permanently"] },
+  { name: "Rules", text: ["The project sets them,", "then they’re locked"] },
+  { name: "Claim", text: ["A person takes the task,", "with or without an agent"] },
+  { name: "Submit", text: ["The exact files are", "kept and can’t change"] },
+  { name: "Checks", text: ["The project’s checks", "run on those files"] },
+  { name: "Decision", text: ["A reviewer accepts it, or", "the project’s policy does"] },
+  { name: "Record", text: ["Who did what, under", "which rules, for good"] },
 ];
 
 interface Layout {
@@ -16,18 +16,21 @@ interface Layout {
   box: string;
   stop: (i: number) => [number, number];
   label: (i: number) => [number, number];
-  good: string;
-  bad: string;
+  /** The whole path, the way back from Decision to Submit, and Submit to the end. */
+  path: string;
+  back: string;
+  rest: string;
   anchor: "middle" | "start";
 }
 
 const WIDE: Layout = {
   id: "wide",
-  box: "0 0 1200 290",
-  stop: (i) => [100 + i * 200, 50],
-  label: (i) => [100 + i * 200, 108],
-  good: "M100 50H1100",
-  bad: "M100 50H300C410 50 410 230 300 230H130",
+  box: "0 0 1200 230",
+  stop: (i) => [100 + i * 200, 116],
+  label: (i) => [100 + i * 200, 174],
+  path: "M100 116H1100",
+  back: "M900 116V60Q900 16 856 16H544Q500 16 500 60V116",
+  rest: "M500 116H1100",
   anchor: "middle",
 };
 
@@ -36,8 +39,9 @@ const TALL: Layout = {
   box: "0 0 360 640",
   stop: (i) => [44, 40 + i * 108],
   label: (i) => [96, 34 + i * 108],
-  good: "M44 40V580",
-  bad: "M44 40V148H14V44",
+  path: "M44 40V580",
+  back: "M44 472H30Q12 472 12 454V274Q12 256 30 256H44",
+  rest: "M44 256V580",
   anchor: "start",
 };
 
@@ -48,11 +52,11 @@ function Drawing({ l, run }: { l: Layout; run: number }) {
       viewBox={l.box}
       className={`flow flow-${l.id}${run ? " flow-go" : ""}`}
       role="img"
-      aria-label="A piece of work goes through six stages: the project’s rules are locked, first checks, an exact copy is saved, the project’s own checks run in a microVM, review, and a permanent record. A broken package is sent back at the first checks and nothing is saved."
+      aria-label="Every piece of work takes the same path. The project sets its rules and they’re locked. A person claims the task, with or without an agent. They submit, and the exact files are saved. The project’s own checks run on those files. A reviewer or the project’s policy accepts the work, and it goes on the permanent record. Work that isn’t right yet goes back for changes and is submitted again."
     >
-      <path className="flow-back" d={l.bad} />
-      <path className="flow-line" d={l.good} />
-      <path className="flow-done" d={l.good} pathLength={1} />
+      <path className="flow-back" d={l.back} />
+      <path className="flow-line" d={l.path} />
+      <path className="flow-done" d={l.path} pathLength={1} />
       {STOPS.map((s, i) => {
         const [x, y] = l.stop(i);
         const [lx, ly] = l.label(i);
@@ -71,26 +75,26 @@ function Drawing({ l, run }: { l: Layout; run: number }) {
         );
       })}
       {l.id === "wide" && (
-        <text className="flow-text" x={130} y={266}>
-          Broken package: sent back with the errors, nothing saved
-        </text>
+        <g className="flow-text" textAnchor="middle">
+          <text x={700} y={52}>
+            Not right yet? It goes back for changes.
+          </text>
+          <text x={700} y={74}>
+            The first version stays on record.
+          </text>
+        </g>
       )}
-      <rect
-        className="flow-pack flow-pack-bad"
-        x={-13}
-        y={-13}
-        width={26}
-        height={26}
-        style={{ offsetPath: `path("${l.bad}")` }}
-      />
-      <rect
-        className="flow-pack flow-pack-good"
-        x={-13}
-        y={-13}
-        width={26}
-        height={26}
-        style={{ offsetPath: `path("${l.good}")` }}
-      />
+      {(["path", "back", "rest"] as const).map((leg) => (
+        <rect
+          key={leg}
+          className={`flow-pack flow-pack-${leg}`}
+          x={-13}
+          y={-13}
+          width={26}
+          height={26}
+          style={{ offsetPath: `path("${l[leg]}")` }}
+        />
+      ))}
     </svg>
   );
 }
@@ -119,7 +123,7 @@ export function WorkFlow() {
       <Drawing l={WIDE} run={run} />
       <Drawing l={TALL} run={run} />
       <p className="flow-note" aria-hidden="true">
-        A broken package is sent back with the errors, and nothing is saved.
+        Work that isn’t right yet goes back for changes. The first version stays on record.
       </p>
       <button type="button" className="replay" onClick={() => setRun((n) => n + 1)}>
         Play it again
