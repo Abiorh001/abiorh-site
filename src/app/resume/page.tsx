@@ -41,7 +41,7 @@ const JOBS = [
     when: "Sep 2025 – Present",
     points: [
       "Wrote and reviewed LLM evaluation tasks in software, machine learning research, science and physical engineering.",
-      "Designed graders that recalculate the result instead of trusting the agent’s own numbers, and tested them with fake passes and with correct work done in unusual ways.",
+      "Designed graders that recalculate the result and check the agent’s own numbers against it, and tested them with fake passes and with correct work done in unusual ways.",
       "Built Docker environments, reference solutions and automated verifiers (pytest, Bash) for post-training tasks, and checked repeated runs for flaky graders and reward hacking.",
     ],
   },
