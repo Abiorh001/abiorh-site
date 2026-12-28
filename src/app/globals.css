@@ -886,7 +886,8 @@ td.wrong {
 .resume h3 {
   font-size: 1.125rem;
 }
-.resume-when {
+.resume-when,
+.resume-what {
   margin: 2px 0 8px;
 }
 .resume article ul,
@@ -904,7 +905,7 @@ td.wrong {
 
 @page {
   size: letter;
-  margin: 0.38in 0.5in 0.34in;
+  margin: 0.36in 0.5in 0.34in;
 }
 @media print {
   html,
@@ -920,34 +921,37 @@ td.wrong {
   .resume {
     max-width: none;
     margin: 0;
-    font-size: 8.5pt;
-    line-height: 1.25;
+    font-size: 10pt;
+    line-height: 1.2;
   }
   .resume h1 {
-    font-size: 25pt;
+    /* The poster font's narrow spaces run words together when software reads the PDF. */
+    font: 700 18pt/1.1 var(--text);
   }
   .resume .resume-role {
-    margin: 2pt 0 3pt;
-    font-size: 10.5pt;
+    margin: 3pt 0 2pt;
+    font-size: 12pt;
+    font-weight: 700;
   }
   .resume-contact {
     gap: 0 11pt;
     margin-bottom: 1pt;
   }
   .resume a {
-    text-decoration: none;
+    text-decoration-thickness: 0.5pt;
   }
   .resume h2 {
-    margin: 5pt 0 2pt;
-    padding-top: 3pt;
+    margin: 3pt 0 1pt;
+    padding-top: 2pt;
     border-top-width: 1.2pt;
-    font-size: 12.5pt;
+    font: 700 11pt/1.15 var(--text);
   }
   .resume article + article {
-    margin-top: 4pt;
+    margin-top: 3pt;
   }
   .resume h3 {
-    font-size: 9.2pt;
+    font-size: 10.2pt;
+    line-height: 1.2;
   }
   .resume-job {
     display: flex;
@@ -956,11 +960,12 @@ td.wrong {
     gap: 0 12pt;
     margin-bottom: 1pt;
   }
-  .resume-when {
+  .resume-when,
+  .resume-what {
     margin: 0;
   }
   .resume li + li,
   .resume section > p + p {
-    margin-top: 1pt;
+    margin-top: 0.5pt;
   }
 }

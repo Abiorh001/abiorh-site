@@ -5,7 +5,6 @@
 export const PROFILE = {
   name: "Abiola Adeshina",
   fullName: "Abiola Adedayo Adeshina",
-  phone: "+234 902 447 1634",
   email: "abiolaadeshinaadedayo@gmail.com",
   resumePdf: "/Abiola-Adeshina-Resume.pdf",
   github: "https://github.com/Abiorh001",
