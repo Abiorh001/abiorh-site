@@ -13,10 +13,8 @@ export const PROFILE = {
 } as const;
 
 export const OMNICOREAGENT = {
-  version: "0.8.2",
   repo: "https://github.com/omnirexflora-labs/omnicoreagent",
-  pypi: "https://pypi.org/project/omnicoreagent/0.8.2/",
-  pinned: "omnicoreagent==0.8.2",
+  pypi: "https://pypi.org/project/omnicoreagent/",
   crashTest:
     "https://github.com/omnirexflora-labs/omnicoreagent/blob/main/benchmarks/crash_after_approval.py",
   provingLog:
@@ -24,11 +22,38 @@ export const OMNICOREAGENT = {
   terminalBench:
     "https://github.com/omnirexflora-labs/omnicoreagent/tree/main/benchmarks/terminal-bench",
   does: [
-    "Writes every tool call down before it runs, so after a crash the next process knows what was in flight. This needs a store that outlives the process: PostgreSQL, SQLite, Redis or MongoDB.",
-    "Checks its budget, in dollars and tokens, before each call to the model.",
-    "Lets you allow a tool, block it, or have a person approve it each time.",
-    "Runs code in a sandbox: Monty, Docker, E2B or Modal.",
-    "Exports each run as an ATIF v2.0 trajectory, and runs under Harbor 0.31+.",
+    {
+      what: "Durable runs.",
+      how: "Every tool call is written down before it runs, so a run can pause, resume, or carry on in another process after a crash. It works with PostgreSQL, SQLite, Redis or MongoDB.",
+    },
+    {
+      what: "Policies.",
+      how: "Each tool call is allowed, blocked, or put to a person first.",
+    },
+    {
+      what: "Budgets.",
+      how: "Limits in dollars, tokens, calls and sandbox time, checked before every model call.",
+    },
+    {
+      what: "Sandboxes.",
+      how: "Commands run in Docker, E2B, Modal, Daytona or Vercel, with the network off by default, and code the model writes runs in Monty.",
+    },
+    {
+      what: "Tools and MCP.",
+      how: "Python functions and MCP servers sit in one catalog.",
+    },
+    {
+      what: "Teams of agents.",
+      how: "A run can hand work to sub-agents, and background agents start on a schedule or an event.",
+    },
+    {
+      what: "Memory and context.",
+      how: "Agents keep session memory, and large tool results are moved out of the prompt.",
+    },
+    {
+      what: "A full record.",
+      how: "Every run is traced, and exports to OpenTelemetry, LangSmith or ATIF for debugging, evaluation and training.",
+    },
   ],
   findings: [
     {
@@ -40,8 +65,8 @@ export const OMNICOREAGENT = {
       fix: "I cut the lock from five minutes to 30 seconds. Later the task store was rewritten so that it needs no store-wide lock at all.",
     },
     {
-      broke: "Two processes spent from one budget, and a charge went missing.",
-      fix: "Now the one that loses the race waits its turn. In the test after that, two processes made 600 charges on one Postgres budget, and every one landed once.",
+      broke: "Two processes spent from one budget, and some of the spending wasn’t counted.",
+      fix: "Now the one that loses the race waits its turn. In the test after that, two processes recorded 600 costs on one Postgres budget, and every one landed once.",
     },
     {
       broke: "A sandbox was killed, and it looked like a slow command.",
@@ -83,7 +108,7 @@ export const WRITING = [
     kind: "Article",
     title: "What Happens When You kill -9 a Persistent Agent Mid-Action",
     href: "https://abiorhtech.substack.com/p/what-happens-when-you-kill-9-a-persistent",
-    text: "How a crash charged a test card twice, how logging each tool call stopped the runtime from repeating it on resume, and why no agent runtime can promise a clean commit across somebody else’s API. My X post on persistent agents was reposted by Harrison Chase of LangChain.",
+    text: "How a crash made an agent do the same thing twice, how logging each tool call stopped the runtime from repeating it on resume, and why no agent runtime can promise a clean commit across somebody else’s API. My X post on persistent agents was reposted by Harrison Chase of LangChain.",
     more: [
       {
         label: "The same article on Medium",
@@ -124,31 +149,31 @@ export const JOBS = [
     when: "Jun 2026 to now",
     org: "Flow Research",
     role: "Engineering lead, Workstream (volunteer)",
-    text: "I designed Workstream, infrastructure that takes work by people and their AI agents from a project’s rules to an accepted, recorded result. I lead the architecture, the reviews and the merges.",
+    text: "I designed Workstream from scratch: infrastructure that takes work by people and their AI agents from a project’s rules to an accepted, recorded result. I lead the architecture, the reviews and the merges.",
   },
   {
     when: "Sep 2025 to now",
     org: "Snorkel AI",
     role: "AI evaluation contributor and technical reviewer (independent contractor)",
-    text: "Project-based work through the Snorkel Expert Community. I build and review evaluation tasks for AI agents: Terminal-Bench-style terminal tasks, machine learning, STEM and physical engineering.",
+    text: "Project-based work through the Snorkel Expert Community. I author and review complete evaluation tasks for AI agents, from the Docker environment and the reference solution to the verifiers that score the work: Terminal-Bench-style terminal tasks, machine learning, STEM and physical engineering.",
   },
   {
     when: "Aug 2025 to Mar 2026",
     org: "Santry Technologies",
     role: "AI engineer (contract)",
-    text: "Food recognition and inventory APIs that worked from pictures and text, with recommendation jobs in the background. The product hadn’t launched. FastAPI, Django, Celery, Redis, PostgreSQL.",
+    text: "Built the APIs that recognise food from pictures and text and track the inventory, with recommendation jobs running in the background, for a pre-launch product. FastAPI, Django, Celery, Redis, PostgreSQL.",
   },
   {
     when: "Feb 2024 to Apr 2025",
     org: "Contraview",
     role: "Backend AI systems engineer (contract)",
-    text: "Led the backend of a biotech research and claims tool: routing between several language models, and search over SNOMED, ICD-10 and biomedical texts, on AWS.",
+    text: "Led the backend of a biotech research and claims tool on AWS: routing between several language models, and retrieval (RAG) over SNOMED, ICD-10 and biomedical texts.",
   },
   {
     when: "Nov 2023 to Jun 2025",
     org: "GridFlow",
     role: "Backend infrastructure engineer (full-time)",
-    text: "Live control of EV chargers over WebSockets (OCPP), before the product launched. Moved deployments from Docker Compose to Docker Swarm with GitHub Actions, which made releases 40% faster.",
+    text: "Built the real-time services that control EV chargers over WebSockets (OCPP), for a pre-launch product. Rebuilt deployment on Docker Swarm with rolling updates and GitHub Actions, and made releases 40% faster.",
   },
 ] as const;
 
@@ -156,16 +181,16 @@ export const TOOLS = [
   {
     what: "What I use most",
     items:
-      "Python, professionally for 3+ years. Bash, regularly. FastAPI, SQLAlchemy 2.x, asyncio, Django REST, Celery, pytest, PostgreSQL, SQLite, Redis Streams, MongoDB, RabbitMQ, Docker, Docker Swarm, Linux, AWS, GitHub Actions, Prometheus and Grafana.",
+      "Python, professionally for 3+ years, and Bash. FastAPI, SQLAlchemy, asyncio, Django REST, Celery, pytest, PostgreSQL, SQLite, Redis Streams, MongoDB, RabbitMQ, Docker, Docker Swarm, Linux, AWS, GitHub Actions, Prometheus and Grafana.",
   },
   {
     what: "For agents",
     items:
-      "Model Context Protocol, tool calling, Harbor 0.31+, ATIF v2.0, retrieval, and sandboxes: Monty, Smol microVM, Docker, E2B and Modal.",
+      "Model Context Protocol, tool calling, durable runs, policies and approvals, Harbor, ATIF, OpenTelemetry, retrieval, and sandboxes: Docker, E2B, Modal, Monty and Smol microVM.",
   },
   {
-    what: "With a coding agent",
+    what: "Directing coding agents",
     items:
-      "Go, Rust, TypeScript and SQL. I direct the agent, and I own the design and the review.",
+      "Go, Rust, TypeScript and SQL. I own the design and the review.",
   },
 ] as const;

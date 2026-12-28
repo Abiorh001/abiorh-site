@@ -14,14 +14,14 @@ const JOBS = [
     title: "Creator and Maintainer",
     org: "OmniRexflora Labs (open source)",
     when: "Mar 2025 – Present",
-    what: "OmniCoreAgent, a Python runtime for AI agents, published on PyPI",
+    what: "OmniCoreAgent, a Python runtime for AI agents",
     link: "github.com/omnirexflora-labs/omnicoreagent",
     points: [
-      "Built durable execution: each tool call is logged before it runs, so an agent with a PostgreSQL, SQLite, Redis or MongoDB store can resume after a crash. In a scripted test that kills it right after a payment, version 0.8.0 with no approval rule paid twice every time. Version 0.8.2 paid once in 30 of 30 runs, and by default asks a person before repeating an interrupted call.",
-      "Ran an agent on my own server to fix a failing test, and killed the server process right after the agent pushed its fix to GitHub. The agent resumed, didn’t push again, and opened one pull request, which I merged.",
-      "Built guardrails: cost budgets, and rules that allow a tool call, block it or ask a person. When 46 runs on one budget failed in a 100-user load test (scripted model), I made each charge atomic. A test of 200 concurrent runs now adds up exactly.",
-      "Built the tool layer: Python functions and MCP servers in one catalog, sub-agents, and agent code run in Docker, E2B or Modal sandboxes or Pydantic’s Monty. Works with OpenAI, Anthropic and others through LiteLLM. Traces export to OpenTelemetry.",
-      "Evaluated it on 10 Terminal-Bench 2.0 tasks through a Harbor adapter, and fixed four problems they exposed. It then passed 9, one run each, as many as Harbor’s Terminus-2 agent on the same model, at $0.031 a task against $0.019.",
+      "Designed and built the runtime: durable runs, a policy engine, budgets, sandboxed code execution, tools and MCP, sub-agents, background agents, memory, context management, tracing and an HTTP server. Works across LLM providers.",
+      "Durable execution: logs every tool call before it runs, with checkpoints in PostgreSQL, SQLite, Redis or MongoDB. I killed a live server right after an agent pushed a fix to GitHub: it resumed, didn’t push again, and opened one pull request, which I merged.",
+      "Governance: policies that allow a tool call, block it or ask a person, human approvals that can wait and resume in another process, and dollar and token budgets shared by concurrent runs and checked before every model call.",
+      "Evaluation and observability: traces every run, with export to OpenTelemetry, LangSmith and ATIF. Passed 9 of 10 Terminal-Bench 2.0 tasks (one run each), level with Harbor’s Terminus-2 on the same model, at about 1.3 cents more a task.",
+      "Reliability: load-tested with up to 100 concurrent users and 11 kinds of injected failure, including killed servers and databases (scripted model). No approved action ran twice. Published 69 findings, most with the fix.",
     ],
   },
   {
@@ -31,8 +31,8 @@ const JOBS = [
     what: "Workstream, infrastructure for work that people and their AI agents do together",
     link: "github.com/Flow-Research/workstream",
     points: [
-      "Designed the system: rules locked before work starts, checks in an isolated microVM, acceptance by a reviewer or by policy, and a permanent record (FastAPI, Celery, PostgreSQL). In alpha on AWS; a full end-to-end test is planned for January 2027.",
-      "Lead the architecture, review and merges, and direct the coding agents that write most of the code. The system includes a Go CLI, a Rust checker service and an MCP server that a teammate started and I extended.",
+      "Designed the system from scratch: project rules locked before work starts, checks in isolated microVMs, acceptance by a reviewer or by policy, and a permanent record of what was accepted (FastAPI, Celery, PostgreSQL, AWS). In alpha.",
+      "Lead the architecture, code review and merges across a Python API, a Go CLI, a Rust checker service and an MCP server, and direct the coding agents that build them.",
     ],
   },
   {
@@ -40,9 +40,9 @@ const JOBS = [
     org: "Snorkel AI (independent contractor)",
     when: "Sep 2025 – Present",
     points: [
-      "Wrote and reviewed LLM evaluation tasks: Terminal-Bench-style terminal tasks, machine learning, STEM and physical engineering. Project-based work through the Snorkel Expert Community.",
-      "Designed graders that recalculate the result and check the agent’s own numbers against it, and tested them with fake passes and with correct work done in unusual ways.",
-      "Built Docker environments, reference solutions and pytest verifiers, and checked for flaky graders and reward hacking.",
+      "Author and review complete evaluation tasks for AI agents: Terminal-Bench-style terminal tasks, machine learning, STEM and physical engineering. Project-based work through the Snorkel Expert Community.",
+      "Build each task end to end: a reproducible Docker environment, a reference solution, and deterministic pytest and Bash verifiers that recalculate the result and check the agent’s own numbers against it.",
+      "Attack my own graders for reward hacking, flaky tests and good work failed unfairly, then tune each task’s difficulty.",
     ],
   },
   {
@@ -50,7 +50,7 @@ const JOBS = [
     org: "Santry Technologies, Hong Kong",
     when: "Aug 2025 – Mar 2026",
     points: [
-      "Built image and text recognition APIs for a pre-launch food product (FastAPI, Django, Celery, Redis, PostgreSQL).",
+      "Built food recognition APIs (image and text) and recommendation jobs for a pre-launch product (FastAPI, Django, Celery).",
     ],
   },
   {
@@ -58,7 +58,7 @@ const JOBS = [
     org: "Contraview, Boston",
     when: "Feb 2024 – Apr 2025",
     points: [
-      "Led backend design for a biotech research and claims tool on AWS: LLM routing, and RAG over SNOMED and ICD-10.",
+      "Led the backend of a biotech research and claims tool on AWS: multi-model LLM routing, and RAG over SNOMED and ICD-10.",
     ],
   },
   {
@@ -66,7 +66,7 @@ const JOBS = [
     org: "GridFlow, Hong Kong",
     when: "Nov 2023 – Jun 2025",
     points: [
-      "Built real-time WebSocket services to control EV chargers (OCPP) for a pre-launch product (FastAPI, Django, RabbitMQ, Celery). Moved deployments to Docker Swarm with rolling updates and GitHub Actions, which made releases 40% faster.",
+      "Built the real-time WebSocket services that control EV chargers (OCPP) for a pre-launch product (FastAPI, Django, RabbitMQ, Celery). Rebuilt deployment on Docker Swarm with rolling updates and GitHub Actions, making releases 40% faster.",
     ],
   },
 ];
@@ -74,7 +74,7 @@ const JOBS = [
 const SKILLS = [
   [
     "Agents",
-    "durable execution, human-in-the-loop, guardrails, tool calling, Model Context Protocol (MCP), sandboxes, RAG",
+    "multi-agent systems, durable execution, human-in-the-loop, guardrails, tool calling, Model Context Protocol (MCP), RAG",
   ],
   [
     "Evaluation and observability",
@@ -134,12 +134,11 @@ export default function ResumePage() {
         <section>
           <h2>Summary</h2>
           <p>
-            I build the infrastructure AI agents run on: crash recovery, approvals,
-            spending limits, sandboxes and evaluation. I test my open source runtime,
-            OmniCoreAgent, by killing an agent right after a test payment and restarting
-            it. Version 0.8.2 paid once in each of 30 runs. I have 3+ years of
-            professional Python. I build and review AI agent tests for Snorkel AI as an
-            independent contractor.
+            I build the systems that let AI agents do real work reliably, and the
+            evaluations that show whether the work is correct. I created OmniCoreAgent,
+            an open source agent runtime, designed Workstream, infrastructure for people
+            and AI agents to work on the same projects, and author evaluation tasks for
+            Snorkel AI as an independent contractor. 3+ years of professional Python.
           </p>
         </section>
 
@@ -198,7 +197,7 @@ export default function ResumePage() {
             </li>
             <li>
               Award: first place, Google track, Agentic Commerce on Arc hackathon (Jan
-              2026), for AI agent payment rules
+              2026)
             </li>
           </ul>
         </section>

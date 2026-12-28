@@ -40,22 +40,23 @@ export default function HomePage() {
           <div className="hero-words">
             {/* The headline gets killed halfway, then picks up where it stopped. */}
             <h1>
-              I crash AI agents in the middle of{" "}
+              I build what AI agents run on, then crash{" "}
               <span className="cut">
-                a
+                it
                 <svg viewBox="0 0 60 60" aria-hidden="true">
                   <path d={BURST} />
                 </svg>
               </span>{" "}
-              <span className="after-crash">payment, then fix what breaks.</span>
+              <span className="after-crash">until it holds.</span>
             </h1>
             <p className="lead">
-              I’m Abiola, an AI agent infrastructure engineer in Nigeria. I make{" "}
-              <a href="#projects">OmniCoreAgent</a>, an open-source runtime that
-              picks up an agent’s work after a crash. As a volunteer I lead{" "}
-              <a href="#workstream">Workstream</a>, infrastructure for work that
-              people and their AI agents do together. I also test the tests that AI
-              models are trained on.
+              I’m Abiola, an AI agent infrastructure engineer in Nigeria. I created{" "}
+              <a href="#projects">OmniCoreAgent</a>, an open-source runtime that lets
+              agents do long-running work, recover from a crash and stay inside their
+              limits.
+              I designed <a href="#workstream">Workstream</a>, where people and their
+              AI agents contribute to the same projects. And I build the evaluations
+              that show whether an agent’s work is correct.
             </p>
             <p className="row">
               <a className="button" href="#contact">
@@ -102,8 +103,8 @@ export default function HomePage() {
               <thead>
                 <tr>
                   <th scope="col">Payments per run, 30 of 30 runs</th>
-                  <th scope="col">0.8.0</th>
-                  <th scope="col">0.8.2</th>
+                  <th scope="col">Earlier release</th>
+                  <th scope="col">Now</th>
                 </tr>
               </thead>
               <tbody>
@@ -126,28 +127,32 @@ export default function HomePage() {
           <h2 id="oca-title">OmniCoreAgent</h2>
           <div className="body">
             <p className="lead">
-              An open-source Python runtime for agents that work for a long time. I
-              started it in March 2025 and maintain it at OmniRexflora Labs.
+              Getting an agent to work once is easy. Getting it to keep going,
+              survive a crash, stay inside its limits and leave a record you can trust
+              is the hard part. OmniCoreAgent is the open-source Python runtime I
+              created for that, and I maintain it at OmniRexflora Labs.
             </p>
             <div>
               <h3>What it does</h3>
               <ul className="does">
-                {OMNICOREAGENT.does.map((line) => (
-                  <li key={line}>{line}</li>
+                {OMNICOREAGENT.does.map((d) => (
+                  <li key={d.what}>
+                    <strong>{d.what}</strong> {d.how}
+                  </li>
                 ))}
               </ul>
               <div className="install">
                 <code>
-                  pip install <span>{OMNICOREAGENT.pinned}</span>
+                  pip install <span>omnicoreagent</span>
                 </code>
-                <CopyButton value={`pip install ${OMNICOREAGENT.pinned}`} label="Copy" />
+                <CopyButton value="pip install omnicoreagent" label="Copy" />
               </div>
               <p className="row">
                 <a className="plain" href={OMNICOREAGENT.repo}>
                   Code on GitHub
                 </a>
                 <a className="plain" href={OMNICOREAGENT.pypi}>
-                  Version {OMNICOREAGENT.version} on PyPI
+                  Package on PyPI
                 </a>
               </p>
             </div>
@@ -167,10 +172,21 @@ export default function HomePage() {
                 most of them with the fix.
               </p>
               <p>
-                On a 10-task part of{" "}
-                <a href={OMNICOREAGENT.terminalBench}>Terminal-Bench 2.0</a> it
-                passed 9, the same as Harbor’s Terminus-2 on the same model. That’s
-                one run per task, and mine cost about 1.3¢ more per task.
+                I also ran it with up to 100 users at once and hit it with 11 kinds of
+                failure, including killed servers and a killed database, using a
+                scripted model. No approved action ran twice.
+              </p>
+              <p>
+                Then a real one. An agent was fixing a failing test in this project on
+                my server, and I killed the server right after it pushed the fix to
+                GitHub. It came back, didn’t push again, and opened one pull request,
+                which I merged.
+              </p>
+              <p>
+                On 10 official{" "}
+                <a href={OMNICOREAGENT.terminalBench}>Terminal-Bench 2.0</a> tasks it
+                passed 9, level with Harbor’s own agent, Terminus-2, on the same model.
+                That’s one run per task, at about 1.3¢ more each.
               </p>
             </div>
           </div>
@@ -181,10 +197,11 @@ export default function HomePage() {
             <h2 id="ws-title">Workstream</h2>
             <div className="body">
               <p className="lead">
-                Workstream is infrastructure for work that people and their AI agents
-                do together. It takes a piece of work from what a project asks for to
-                a result the project has accepted, and keeps a permanent record of how
-                it got there.
+                I designed Workstream from scratch and lead its engineering, as a
+                volunteer at Flow Research. It’s infrastructure for work that people
+                and their AI agents do together. It takes a piece of work from what a
+                project asks for to a result the project has accepted, and keeps a
+                permanent record of how it got there.
               </p>
               <p>
                 Each project sets its own rules: what to hand in, which checks to run,
@@ -202,15 +219,17 @@ export default function HomePage() {
                 it can only do what they’re allowed to do.
               </p>
               <p>
-                I designed it and lead it as a volunteer at Flow Research. I own the
-                architecture, the reviews and the merges, and direct coding agents for
-                the code, including the Go and Rust parts.
+                I own the architecture: identity and permissions, locked project
+                rules, submissions nobody can alter, checks in isolated microVMs,
+                review and the permanent record. I also own the reviews and the merges
+                across a Python API, a Go command line tool, a Rust checker service and
+                an MCP server, and direct the coding agents that build them.
               </p>
               <p>
                 It’s in alpha. Small test projects have gone through the whole path on
-                a live server, with and without a human reviewer. You can use it
-                through an API, a command line tool or an MCP server. There’s no web
-                app yet, and full end-to-end testing is planned for January 2027.
+                a live server, with and without a human reviewer, and you can use it
+                through an API, a command line tool or an MCP server. Full end-to-end
+                testing comes next.
               </p>
               <p className="row">
                 <a className="plain" href={WORKSTREAM.repo}>
@@ -223,7 +242,7 @@ export default function HomePage() {
               <div className="talk">
                 <TalkVideo />
                 <p className="caption">
-                  I walked through the whole design at SysConf 2026, in October.
+                  I presented the whole design at SysConf 2026.
                 </p>
               </div>
             </div>
@@ -237,13 +256,15 @@ export default function HomePage() {
             <p className="lead">
               AI agents learn from tests and are judged by them, so a weak test
               teaches the wrong thing. As an independent contractor for Snorkel AI, I
-              build and review those tests: terminal tasks, machine learning, STEM and
-              physical engineering.
+              author and review those tests: Terminal-Bench-style terminal tasks,
+              machine learning, STEM and physical engineering.
             </p>
             <p>
-              Writing one means building a small world: a problem, the place the agent
-              works in, a solution that proves it can be solved, and a grader that’s
-              hard to fool.
+              I build the whole thing: the problem, a Docker environment that anyone
+              can reproduce, a solution that proves it can be solved, and verifiers
+              that score the work the same way every time. Then I attack my own
+              graders, looking for reward hacking, flaky tests and good work that would
+              be failed unfairly.
             </p>
             <dl className="questions">
               {TASK_CRAFT.map((t) => (
@@ -318,10 +339,10 @@ export default function HomePage() {
       <footer id="contact" className="band grey">
         <h2>Hiring? Write to me</h2>
         <p className="lead">
-          I’m looking for senior or founding roles in AI infrastructure, agent
-          platforms and evaluation. I’m in Nigeria (UTC+1). I can work remotely for
-          teams in EMEA, the UK or anywhere else, as a contractor or through an EOR,
-          and I’m open to relocating.
+          I’m open to senior, staff and founding roles in AI infrastructure, agent
+          platforms and evaluation. I’ve built for teams in the US and Hong Kong. I’m
+          in Nigeria (UTC+1), working remotely as a contractor or through an EOR, and
+          I’m open to relocating.
         </p>
         <p className="mail">
           <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
