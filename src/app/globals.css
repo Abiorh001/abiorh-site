@@ -964,6 +964,8 @@ td.wrong {
   .resume h3 {
     font-size: 10.2pt;
     line-height: 1.2;
+    /* Some PDF readers drop the narrow space after a y. */
+    word-spacing: 0.08em;
   }
   .resume-job {
     display: flex;
