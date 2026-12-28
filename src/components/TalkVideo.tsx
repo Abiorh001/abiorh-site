@@ -10,7 +10,7 @@ export function TalkVideo() {
         alt="Abiola on camera next to a slide that asks what connects every kind of work"
         width={1280}
         height={720}
-        sizes="(min-width: 900px) 560px, 92vw"
+        sizes="(min-width: 900px) 672px, 92vw"
       />
       <span className="talk-play">Watch the talk on YouTube</span>
     </a>

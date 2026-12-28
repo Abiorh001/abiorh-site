@@ -24,93 +24,104 @@ export default function HomePage() {
         Skip to the content
       </a>
 
-      <div className="hero">
-        <header className="top">
-          <Link href="/" className="name">
-            Abiola Adeshina
-          </Link>
-          <nav aria-label="Main">
-            <a href="#projects">Projects</a>
-            <a href="#writing">Writing</a>
-            <a href="#experience">Experience</a>
-            <Link href="/resume">Resume</Link>
-          </nav>
-        </header>
-
-        <div className="hero-body">
-          <div className="hero-words">
-            {/* The headline gets killed halfway, then picks up where it stopped. */}
-            <h1>
-              I build what AI agents run on, then crash{" "}
-              <span className="cut">
-                it
-                <svg viewBox="0 0 60 60" aria-hidden="true">
-                  <path d={BURST} />
-                </svg>
-              </span>{" "}
-              <span className="after-crash">until it holds.</span>
-            </h1>
-            <p className="lead">
-              I’m Abiola, an AI agent infrastructure engineer in Nigeria. I created{" "}
-              <a href="#projects">OmniCoreAgent</a>, an open-source runtime that lets
-              agents do long-running work, recover from a crash and stay inside their
-              limits.
-              I designed <a href="#workstream">Workstream</a>, where people and their
-              AI agents contribute to the same projects. And I build the evaluations
-              that show whether an agent’s work is correct.
-            </p>
-            <p className="row">
-              <a className="button" href="#contact">
-                Get in touch
-              </a>
-              <a className="plain" href={PROFILE.github}>
-                GitHub
-              </a>
-              <a className="plain" href={PROFILE.linkedin}>
-                LinkedIn
-              </a>
-              <Link className="plain" href="/resume">
-                Resume
-              </Link>
-            </p>
-            <p className="open">
-              Open to senior, staff and founding roles. Remote from Nigeria (UTC+1), or
-              relocating.
-            </p>
-          </div>
-          <Image
-            className="portrait"
-            src={portrait}
-            alt="Abiola Adeshina in a dark jacket and a pink shirt"
-            sizes="(min-width: 900px) 46vw, 100vw"
-            preload
-          />
-        </div>
-      </div>
+      <header className="top">
+        <Link href="/" className="name">
+          Abiola Adeshina
+        </Link>
+        <nav aria-label="Main">
+          <a href="#projects">Projects</a>
+          <a href="#writing">Writing</a>
+          <a href="#experience">Experience</a>
+          <Link href="/resume">Resume</Link>
+        </nav>
+      </header>
 
       <main id="main">
+        <div className="hero">
+          <div className="hero-body">
+            <div className="hero-words">
+              {/* The headline gets killed halfway, then picks up where it stopped. */}
+              <h1>
+                I build what AI agents run on, then crash{" "}
+                <span className="cut">
+                  it
+                  <svg viewBox="0 0 60 60" aria-hidden="true">
+                    <path d={BURST} />
+                  </svg>
+                </span>{" "}
+                <span className="after-crash">until it holds.</span>
+              </h1>
+              <p className="lead">
+                I’m Abiola, an AI agent infrastructure engineer in Nigeria. I created{" "}
+                <a href="#projects">OmniCoreAgent</a>, an open-source runtime that lets
+                agents do long-running work, recover from a crash and stay inside their
+                limits.
+                I designed <a href="#workstream">Workstream</a>, which checks the work
+                that people and their AI agents do for a team and keeps a record of it.
+                And I build the evaluations that show whether an agent’s work is correct.
+              </p>
+              <p className="row">
+                <a className="button" href="#contact">
+                  Get in touch
+                </a>
+                <a className="plain" href={PROFILE.github}>
+                  GitHub
+                </a>
+                <a className="plain" href={PROFILE.linkedin}>
+                  LinkedIn
+                </a>
+                <Link className="plain" href="/resume">
+                  Resume
+                </Link>
+              </p>
+              <p className="open">
+                Open to full-time senior, staff and founding roles. Remote from Nigeria
+                (UTC+1), or I can relocate.
+              </p>
+            </div>
+            <Image
+              className="portrait"
+              src={portrait}
+              alt="Abiola Adeshina in a dark jacket and a pink shirt"
+              sizes="(min-width: 900px) 46vw, 100vw"
+              preload
+            />
+          </div>
+        </div>
+
         <section className="band black" aria-labelledby="crash-title">
           <div className="intro">
             <h2 id="crash-title">Go on, kill it</h2>
             <p>
               This agent has three things to do: read an invoice, charge a card
-              $420, and save the receipt. Kill it halfway and a second process has
+              $42, and save the receipt. Kill it halfway and a second process has
               to finish the job without paying twice.
             </p>
           </div>
           <CrashTest />
           <div className="proof">
-            <p>
-              That’s a drawing. The real test kills a real process right after a
-              payment, and its model is scripted to ask to pay again. I ran it 30
-              times per case on my own machine.{" "}
-              <a href={OMNICOREAGENT.crashTest}>Run the test yourself</a>, no API key
-              needed.
-            </p>
+            <div>
+              <p>
+                The demo is an animation of a test I ran 30 times per case on my own
+                machine. It kills a running process right after a test payment, and the
+                model is scripted to ask to pay again.{" "}
+                <a href={OMNICOREAGENT.crashTest}>Run it yourself</a>, no API key
+                needed.
+              </p>
+              <p>
+                No runtime can promise “exactly once” on its own across somebody else’s
+                API. So after a crash OmniCoreAgent doesn’t guess. It tells the model
+                that the outcome is unknown. If the model wants to make the call again,
+                it asks a person first, unless you marked that tool as safe to repeat.
+                The price is that some runs have to wait. When the model checks for the
+                payment first, nobody is asked a second time: in the same test, 30 of 30
+                runs finished with one payment.
+              </p>
+            </div>
             <table>
               <thead>
                 <tr>
-                  <th scope="col">Payments per run, 30 of 30 runs</th>
+                  <th scope="col">Payments made, the same in all 30 runs</th>
                   <th scope="col">Earlier release</th>
                   <th scope="col">Current release</th>
                 </tr>
@@ -118,13 +129,13 @@ export default function HomePage() {
               <tbody>
                 <tr>
                   <th scope="row">No approval rule</th>
-                  <td className="wrong">2</td>
-                  <td>1, then it waits for a person</td>
+                  <td className="wrong">Two</td>
+                  <td>One, then it waits for a person</td>
                 </tr>
                 <tr>
                   <th scope="row">With an approval rule</th>
-                  <td>1, then it waits for a person</td>
-                  <td>1, then it waits for a person</td>
+                  <td>One, then it waits for a person</td>
+                  <td>One, then it waits for a person</td>
                 </tr>
               </tbody>
             </table>
@@ -141,19 +152,16 @@ export default function HomePage() {
               created for that, at OmniRexflora Labs, the lab I founded.
             </p>
             <p>
-              It’s been used in a real product too. I built the food recognition and
-              inventory APIs on it for <a href={SANTRY}>Santry</a>, a kitchen app
-              that’s now on the App Store.
+              It runs the agent, writes down each tool call before it happens, holds it
+              to your rules and budget, and picks the job up again after a crash. It has
+              more than 250 stars on GitHub, and I’ve merged work from other developers.
+            </p>
+            <p>
+              I’ve used it in a real product: <a href={SANTRY}>Santry</a>, a kitchen app
+              that’s now on the App Store. I built the food recognition and inventory
+              APIs on OmniCoreAgent during my contract there.
             </p>
             <div>
-              <h3>What it does</h3>
-              <ul className="does">
-                {OMNICOREAGENT.does.map((d) => (
-                  <li key={d.what}>
-                    <strong>{d.what}</strong> {d.how}
-                  </li>
-                ))}
-              </ul>
               <div className="install">
                 <code>
                   pip install <span>omnicoreagent</span>
@@ -162,11 +170,62 @@ export default function HomePage() {
               </div>
               <p className="row">
                 <a className="plain" href={OMNICOREAGENT.repo}>
-                  Code on GitHub
+                  OmniCoreAgent on GitHub
                 </a>
                 <a className="plain" href={OMNICOREAGENT.pypi}>
                   Package on PyPI
                 </a>
+              </p>
+            </div>
+            <div>
+              <h3>How it held up</h3>
+              <table className="held">
+                <tbody>
+                  <tr>
+                    <th scope="row">Test runs with a failure thrown in, of 11 kinds</th>
+                    <td>1,406</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Approved actions that ran twice</th>
+                    <td>0</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Runs left stuck</th>
+                    <td>0</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Runs finished, with up to 100 users at once</th>
+                    <td>2,669 of the 2,669 let in</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Errors in 30 minutes with 20 users</th>
+                    <td>0 in 8,234 requests</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>
+                The failures included killed servers, a killed database and a model
+                provider that stopped answering. In 426 more runs with nobody on call, the
+                server recovered every crashed run by itself. One server process takes about 24 runs
+                at a time. It turns the rest away before they start, so it’s safe to try
+                them again. All of this was in a support desk test app with a scripted
+                model. The <a href={OMNICOREAGENT.results}>results table</a> also shows
+                where it fell short.
+              </p>
+              <p>
+                I’ve also tried it on real work. An agent on my server was fixing a failing
+                test in OmniCoreAgent. Right after it pushed the fix to GitHub, I killed
+                the server. The agent picked up where it had stopped and didn’t push
+                again. It opened{" "}
+                <a href={OMNICOREAGENT.realRun}>one pull request</a>, and I merged it.
+              </p>
+              <p>
+                I also ran it on ten official{" "}
+                <a href={OMNICOREAGENT.terminalBench}>Terminal-Bench 2.0</a> tasks. They
+                exposed four problems, and I fixed them. After that it passed 9 of the
+                10, and so did Terminus-2, Harbor’s own agent, on the same model. That was
+                one run per task. OmniCoreAgent cost about 3.1¢ a task and Terminus-2
+                about 1.9¢.
               </p>
             </div>
             <div>
@@ -180,32 +239,20 @@ export default function HomePage() {
                 ))}
               </dl>
               <p>
-                These four come from{" "}
-                <a href={OMNICOREAGENT.provingLog}>a public log of 69 findings</a>,
-                most of them with the fix.
+                These four are from{" "}
+                <a href={OMNICOREAGENT.provingLog}>a public log of 69 findings</a>. Most
+                have the fix next to them.
               </p>
-              <p>
-                I also hit it with 11 kinds of failure, including killed servers, a
-                killed database and a model provider that stopped answering. Across
-                1,406 runs, no approved action ran twice and none was left stuck. With
-                up to 100 users at once, it finished all 2,669 runs it let in. One
-                server process takes about 24 at a time and turns the rest away before
-                they start, so they’re safe to try again. All of this was in a support
-                desk test app with a scripted model.
-              </p>
-              <p>
-                Then a real one. An agent was fixing a failing test in this project on
-                my server, and I killed the server right after it pushed the fix to
-                GitHub. It came back, didn’t push again, and opened one pull request,
-                which I merged.
-              </p>
-              <p>
-                Ten official{" "}
-                <a href={OMNICOREAGENT.terminalBench}>Terminal-Bench 2.0</a> tasks
-                exposed four problems. I fixed them, then it passed 9 of the 10, level
-                with Harbor’s own agent, Terminus-2, on the same model. That’s one run
-                per task, at about 1.3¢ more each.
-              </p>
+            </div>
+            <div>
+              <h3>What it does</h3>
+              <ul className="does">
+                {OMNICOREAGENT.does.map((d) => (
+                  <li key={d.what}>
+                    <strong>{d.what}</strong> {d.how}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>
@@ -242,53 +289,48 @@ export default function HomePage() {
             <h2 id="ws-title">Workstream</h2>
             <div className="body">
               <p className="lead">
-                Workstream is for teams whose work is done by many people and their AI
-                agents, like code, research or AI evaluation tasks. The team decides
-                what counts as done, Workstream checks every piece against that, and
-                the team gets work it can accept, with a permanent record of who did
-                what.
-              </p>
-              <p>
-                In one test project, the task was a change to another Flow Research
-                code base. The contributor claimed it, opened a pull request on GitHub
-                and handed in the proof. Workstream saw that the automated checks had
-                passed on that exact commit, accepted the work and put it on the
-                record.
+                Some teams get their work from many people and their AI agents: code,
+                research, AI evaluation tasks. With Workstream, the team says what counts
+                as done before anyone starts. Each piece is checked against that. Then a
+                reviewer or the project’s policy accepts it, or it goes back for changes.
+                There’s a permanent record of who did what.
               </p>
               <p>
                 I designed it from scratch and lead its engineering, as a volunteer at
-                Flow Research. I own the architecture: identity and permissions, locked project
-                rules, a fixed copy of every submission, checks in isolated microVMs,
-                review and the permanent record. I also lead the reviews and the merges
-                across a Python API, a Go command line tool, a Rust checker service and
-                an MCP server, and direct the coding agents that build them.
+                Flow Research. I own the architecture: identity and permissions, locked
+                project rules, a fixed copy of every submission, checks in isolated
+                microVMs, review and the permanent record. I lead the reviews and the
+                merges across a Python API, a Go command line tool, a Rust checker
+                service and an MCP server. I work with other contributors on it, and I
+                direct coding agents.
               </p>
               <p>
-                It’s in alpha. Small test projects have gone through the whole path on
-                a live server, with and without a human reviewer, and you can use it
-                through an API, a command line tool or an MCP server.
+                It’s in alpha. Small test projects have gone through the whole path on a
+                live server, with and without a human reviewer. In one of them, the task
+                was a documentation change to another Flow Research codebase. I opened{" "}
+                <a href={WORKSTREAM.example}>the pull request</a>. Workstream saw that
+                the automated checks had passed on the exact commit in it, accepted the
+                work and put it on the record.
               </p>
               <p className="row">
                 <a className="plain" href={WORKSTREAM.repo}>
-                  Code on GitHub
+                  Workstream on GitHub
                 </a>
                 <a className="plain" href={WORKSTREAM.cli}>
                   Command reference
                 </a>
               </p>
-              <div className="talk">
-                <TalkVideo />
-                <p className="caption">
-                  I presented the design at SysConf 2026.
-                </p>
-              </div>
             </div>
           </div>
           <WorkFlow />
+          <div className="aside talk">
+            <p>I presented the design at SysConf 2026.</p>
+            <TalkVideo />
+          </div>
         </section>
 
         <section id="writing" className="band aside" aria-labelledby="writing-title">
-          <h2 id="writing-title">Writing and a win</h2>
+          <h2 id="writing-title">Writing, a paper and a win</h2>
           <ul className="rows">
             {WRITING.map((w) => (
               <li key={w.title}>
@@ -300,6 +342,7 @@ export default function HomePage() {
                     <a href={w.href}>{w.title}</a>
                   </h3>
                   <p>{w.text}</p>
+                  {"note" in w && <p className="note">{w.note}</p>}
                   {w.more.length > 0 && (
                     <p className="row">
                       {w.more.map((m) => (
@@ -329,7 +372,7 @@ export default function HomePage() {
                   <div>
                     <h3>{j.org}</h3>
                     <p className="role">{j.role}</p>
-                    <p>{j.text}</p>
+                    {j.text && <p>{j.text}</p>}
                     {"link" in j && (
                       <p className="row">
                         <a className="plain" href={j.link.href}>
@@ -356,10 +399,10 @@ export default function HomePage() {
       <footer id="contact" className="band grey">
         <h2>Hiring? Write to me</h2>
         <p className="lead">
-          I’m open to senior, staff and founding roles in AI infrastructure, agent
-          platforms and evaluation. I’ve built for teams in the US and Hong Kong. I’m
-          in Nigeria (UTC+1), working remotely as a contractor or through an EOR, and
-          I’m open to relocating.
+          I’m open to full-time senior, staff and founding roles in AI infrastructure,
+          agent platforms and evaluation. I’ve built for teams in the US and Hong Kong.
+          I work remotely from Nigeria (UTC+1), as a contractor or through an employer
+          of record, and I can relocate.
         </p>
         <p className="mail">
           <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>

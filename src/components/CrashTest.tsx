@@ -142,7 +142,7 @@ function story(s: State): string {
   switch (s.phase) {
     case "running":
       return s.demo
-        ? "The agent is working. Watch the payment."
+        ? "Watch this one. It gets killed during the payment. The next one is yours."
         : "The agent is working. Kill it whenever you like. The middle one hurts most.";
     case "dead":
       return lost === CHARGE
@@ -167,7 +167,7 @@ function story(s: State): string {
           ? "Two payments. The runtime can warn a person. It can’t know the answer for them."
           : "Two payments. This is what an earlier release did when no approval rule was set.";
       return lost === CHARGE
-        ? "One payment, one receipt, one dead process."
+        ? "One payment, and the receipt is saved, even though the first process died."
         : "One payment. You killed it at a harmless moment. Try the middle.";
   }
 }
@@ -251,7 +251,7 @@ export function CrashTest() {
               <svg viewBox="0 0 60 60" width="60" height="60">
                 <path d={BURST} />
               </svg>
-              <em className={s.first > 0.75 ? "before" : undefined}>kill -9</em>
+              <em className={s.first > 0.64 ? "before" : undefined}>kill -9</em>
             </span>
           )}
           {s.killed && s.phase !== "dead" && (
@@ -319,7 +319,7 @@ export function CrashTest() {
         </div>
         <p className={paid > 1 ? "bank bank-wrong" : "bank"}>
           <span>Charged to the test card</span>
-          <strong key={paid}>${paid * 420}</strong>
+          <strong key={paid}>${paid * 42}</strong>
           <span>{paid === 0 ? "nothing yet" : paid === 1 ? "once" : "twice"}</span>
         </p>
       </div>

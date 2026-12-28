@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
+const PLAY_MS = 11600;
+
 const STOPS = [
   { name: "Rules", text: ["The project sets them,", "then they’re locked"] },
   { name: "Claim", text: ["A person takes the task,", "with or without an agent"] },
@@ -101,7 +103,19 @@ function Drawing({ l, run }: { l: Layout; run: number }) {
 
 export function WorkFlow() {
   const box = useRef<HTMLDivElement>(null);
+  // 0 is the finished drawing. Any other number plays it from the start.
   const [run, setRun] = useState(0);
+  const count = useRef(0);
+  const play = () => {
+    count.current += 1;
+    setRun(count.current);
+  };
+
+  useEffect(() => {
+    if (!run) return;
+    const t = setTimeout(() => setRun(0), PLAY_MS);
+    return () => clearTimeout(t);
+  }, [run]);
 
   useEffect(() => {
     const el = box.current;
@@ -110,7 +124,7 @@ export function WorkFlow() {
       (entries) => {
         if (!entries.some((e) => e.isIntersecting)) return;
         seen.disconnect();
-        setRun(1);
+        play();
       },
       { threshold: 0.5 },
     );
@@ -125,8 +139,12 @@ export function WorkFlow() {
       <p className="flow-note" aria-hidden="true">
         Work that isn’t right yet goes back for changes. The first version stays on record.
       </p>
-      <button type="button" className="replay" onClick={() => setRun((n) => n + 1)}>
-        Play it again
+      <button
+        type="button"
+        className="replay"
+        onClick={() => (run ? setRun(0) : play())}
+      >
+        {run ? "Stop" : "Play it again"}
       </button>
     </div>
   );
